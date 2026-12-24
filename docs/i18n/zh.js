@@ -393,6 +393,7 @@
         '- **[Solstice](https://github.com/cavearr/solstice-pdf)** （作者 [@cavearr](https://x.com/cavearr)）：自研 Rust 引擎（MIT 或 Apache-2.0），不用 MuPDF 也不用 PDFium，没有外部依赖；Cargo 按 `medir/arena.py` 里锁定的标签从它的仓库下载并编译，它的 `solstice` 二进制本身就是适配器。解析器、并行 Deflate 解压、字体引擎和解析式光栅化器都是自己写的；绘制时用上所有核心，在 macOS 上用 GPU（系统自带的 Metal）加速 Type 4 PostScript 函数，没有 GPU 时由 CPU 等价完成。',
         '- **[Corchete](https://github.com/Gmarcoel/corchete)**：用 Brainfuck 写的阅读器，不用 MuPDF 也不用 PDFium：Python 生成器写出程序（2.5 GB），程序读取 PDF、解析颜色、字体和着色并绘制页面，再由自带的翻译器转成 C 运行。它只用八条指令，但并不是纯 Brainfuck：乘法、除法和一部分内存访问写成标记（在普通解释器里什么也不计算的序列），由翻译器替换成 C 运算。仓库包含 Python 生成器、未压缩并分成 48 个可用 SHA-256 校验的块的 Brainfuck，以及宿主。宿主不解析也不改写 PDF：能走经典方式就走经典方式，否则就通过范围协议读取原文件。`construir.sh` 组装并校验这些块、翻译程序并编译引擎和宿主。按 `medir/arena.py` 里固定的 commit 克隆。',
         '- **ASSCII**（作者 [@LarryWalters_](https://x.com/LarryWalters_)）：一款恶搞阅读器，C 写的，基于 MuPDF 1.28.7，在 `medir/adaptadores/asscii/`。MuPDF 负责解释页面，再由一个自制设备把它转成 80 × 40 个 ASCII 字符，每个字符两种 ANSI 256 色；从头到尾不光栅化。为了参赛，每个字符用它的 8 × 8 字形画出来再放大到 1000 px，所以它所有测试都是 N/A：这是 ASCII 艺术，不是页面的图像。',
+        '- **[BloodPDF](https://github.com/ikurotime/blood-pdf)**：用 Blood 0.0.19（MIT）从规范写起的自研引擎，不依赖 MuPDF 或 PDFium；解析器基于 Anomaly 的 `pkg/pdf`（MIT），并加入 RC4/AES-128 加密和限制，唯一依赖是 Anomaly 的 `pkg/image`（MIT，用于 JPEG）。CMake 从固定提交下载源码，并用 Blood 0.0.19（PATH 中的版本或 GitHub 官方二进制，SHA-256 已固定）编译；其 `bloodpdf` 二进制本身就是适配器。使用所有核心绘制，只有检查条件满足时才走快速路径，否则回到通用路径。未嵌入的 14 种标准字体用其真实度量以方框近似。',
         '',
       ].join('\n'),
     },
