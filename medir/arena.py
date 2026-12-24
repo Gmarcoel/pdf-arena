@@ -100,8 +100,8 @@ CENTOLLO_COMMIT = '1e6718372807dd08475c462927cb569b37f0c6d1'
 TESEO_COMMIT = '3e96b466704d2cec63f74f3c5300fd9dcfbc329b'
 # Etiqueta de tinta que se compila (ver compilar).
 TINTA_TAG = 'v0.4.0'
-# Etiqueta de goPDF que se compila (ver compilar), commit e27490a.
-GOPDF_TAG = 'v0.1.2'
+# Etiqueta de goPDF que se compila (ver compilar), commit d5675ea.
+GOPDF_TAG = 'v0.1.5'
 # Etiqueta de Legio que se compila (ver compilar), commit 7c1124f; su binario `legio` ya es el adaptador.
 LEGIO_TAG = 'v0.1.0'
 # Etiqueta de reader-core que se compila (ver compilar), commit f77655a.
