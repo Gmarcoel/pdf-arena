@@ -333,6 +333,7 @@
       h1st0ry: 'Rust 自研引擎，零依赖',
       cobolpdf: "COBOL 自研引擎",
       bloodpdf: "Blood 自研引擎",
+      sangria: "Blood 自研引擎，零依赖",
       gopdf: '纯 Go 自研引擎，不用 cgo',
       zigzagpdf: 'Zig 自研引擎',
       legio: "自研 C 引擎，MuPDF 作后备",
@@ -394,6 +395,7 @@
         '- **[Fiuu-Boom](https://github.com/javieratomic/fiuu-boom)** （作者 [javieratomic](https://github.com/javieratomic)）：自研引擎，用 AS/400 的语言 RPG IV 写成（MIT），不用 MuPDF 也不用 PDFium，无任何依赖。macOS 上没有 RPG 编译器，所以仓库自带一个：`rpgc.py` 把自由格式 RPG IV 的一个子集翻译成 C，再由 clang 编译。按 `medir/arena.py` 里锁定的标签克隆，它的二进制文件本身就是适配器。解压、解释和绘制都用上全部核心，不用 GPU 也不用 JIT。它的快速路径（巨大的内容流、连环裁剪、成堆的点、嵌套平铺、重复的组、带重复步骤的 PostScript 函数和取模轮次）会根据 PDF 里的内容检查条件，不满足就走通用路径。一页超过 35 秒时钟时间且 15 秒 CPU 时间就报错放弃。内含 Adobe 的 CMap 和字形列表（BSD-3-Clause），以及 pdf.js 的 Symbol 和 ZapfDingbats 编码（Apache-2.0）。',
         '- **[H1st0ry PDF](https://github.com/felipe9962/h1st0ry-pdf)**（MIT 或 Apache-2.0）：Rust 自研引擎，照着规范从头写起，不用 MuPDF 也不用 PDFium，零依赖（只用标准库）：解析器、Deflate、解释器、字体（Type 1、CFF、TrueType、Type 3）、图像（JPEG、JPEG 2000、JBIG2、CCITT）、颜色、底纹、透明度，以及按覆盖面积计算的光栅化器。Cargo 从它的仓库下载 `medir/arena.py` 里锁定的标签并编译；它的二进制 `h1st0ry` 本身就是适配器。绘制时用上所有核心：巨大的 Deflate 流一边绘制一边分块解压和读取，页面则按条带分工。远小于一个像素的东西（线条、字形、图案）按墨量积分。PostScript 函数（类型 4）编译成向量内核（ARM64 上用 NEON，x86-64 上用 AVX2）。绘制时它会统计有多少条不同的边落在同一批像素里，如果很多而且页面画得快，就按 4 × 4 重画一遍再缩小（两遍合计最多 20 秒；来不及就用第一遍）。未嵌入的 14 种标准字体用自带的 TeX Gyre 绘制。\n',
         "- **[COBOL PDF](https://github.com/ddmr2811/cobol-pdf)** （作者 ddmr2811）：COBOL 自研引擎（AGPL-3.0），不用 MuPDF、PDFium，也不用任何压缩、图像、字体或加密库。按 `medir/arena.py` 里固定的标签克隆；它的 `terceros/gnucobol.sh` 下载 GnuCOBOL 3.2 和 GMP 6.3.0，核对 SHA-256，并在自己的文件夹里编译。它的二进制 `cobolpdf` 本身就是适配器。重的页面用多个进程分给各个核心。重复间隔只有几个像素以下的图案用平均颜色填充，重复很多次的小组只画一次，再缩小粘贴。自带自由字体（Liberation、DejaVu 和 Droid Sans Fallback）以及 Adobe 的 CMap。\n",
+        "- **[Sangría](https://github.com/Nsttt/sangria)**（作者 [Nsttt](https://github.com/Nsttt)）：用 [Blood](https://blood-lang.org) 写的自研引擎（MIT），不用 MuPDF 也不用 PDFium，零依赖。按 `medir/arena.py` 里锁定的标签克隆，用官方 Blood（SHA-256 锁定）编译；它的程序 `sangria` 本身就是适配器。解析器、并行 Deflate、字体、编解码器、精确覆盖率光栅化器和透明度都是自己写的。页面只解释一遍，再用所有核心分条绘制。较长的 PostScript（4 型）函数会编译成 ARM64 代码；如果整数轮数特别多，就把各点分给 GPU（Metal）和 CPU 核心；GPU 失败或太慢时，全由核心完成。它的快速路径（连续的点和多边形、连环裁剪、看不见的虚线带、平铺单元、嵌套的组、边解压边读取的巨大内容和图像）会检查数据的某个性质，不满足就走通用路径；`AUDIT.md` 说明了每条路径检查什么、近似到什么程度。没有嵌入字体的文字用 Mac 上同名的字体绘制，没有的话就用 PDFium 附带的 Foxit 字体（BSD），这些字体就内置在程序里；CMYK 则用一张从 PDFium 输出测得的颜色表。\n",
         '- **[Thorpedf](https://github.com/devruso-php-caca/pdf-arena/tree/main/medir/adaptadores/thorpedf)**（[imadp7](https://github.com/imadp7)）：自研 C11 引擎（MIT），不用 MuPDF 也不用 PDFium，只用 zlib。代码在 `medir/adaptadores/thorpedf/`。每类内容各有一个绘制器，按内容大小和页面开头出现的操作符来挑选。',
         '- **[Solstice](https://github.com/cavearr/solstice-pdf)** （作者 [@cavearr](https://x.com/cavearr)）：自研 Rust 引擎（MIT 或 Apache-2.0），不用 MuPDF 也不用 PDFium，没有外部依赖；Cargo 按 `medir/arena.py` 里锁定的标签从它的仓库下载并编译，它的 `solstice` 二进制本身就是适配器。解析器、并行 Deflate 解压、字体引擎和解析式光栅化器都是自己写的；绘制时用上所有核心，在 macOS 上用 GPU（系统自带的 Metal）加速 Type 4 PostScript 函数，没有 GPU 时由 CPU 等价完成。',
         '- **[Corchete](https://github.com/Gmarcoel/corchete)**：用 Brainfuck 写的阅读器，不用 MuPDF 也不用 PDFium：Python 生成器写出程序（2.5 GB），程序读取 PDF、解析颜色、字体和着色并绘制页面，再由自带的翻译器转成 C 运行。它只用八条指令，但并不是纯 Brainfuck：乘法、除法和一部分内存访问写成标记（在普通解释器里什么也不计算的序列），由翻译器替换成 C 运算。仓库包含 Python 生成器、未压缩并分成 48 个可用 SHA-256 校验的块的 Brainfuck，以及宿主。宿主不解析也不改写 PDF：能走经典方式就走经典方式，否则就通过范围协议读取原文件。`construir.sh` 组装并校验这些块、翻译程序并编译引擎和宿主。按 `medir/arena.py` 里固定的 commit 克隆。',
@@ -550,6 +552,7 @@
     },
 
     notasEst: {
+      sangria: "v0.1.1（PR #76）扛住了全部 74 个用例和 fuzzing（150/150）。审查中发现、尚无专门用例：一串 3 型函数，每个的许多段都是下一个函数，它每次都完整加载，内存无上限地增长（res.blood）；自称边长 32,000 像素的 JPEG 2000 或渐进式 JPEG 会让它直接分配好多 GB，而不看实际有多少数据。",
       teseo: "会卡死在 diccionario_ancho（页面资源里有 400,000 个名称）。",
       tinta: "v0.4.0 修好了 guion_q 和 clip_hondo。在专门针对它的 smask_recursiva 上崩溃（SIGABRT，栈溢出）：它到页面的资源里去找 SMask 组的资源，要是两边的 ExtGState 同名，就没完没了地重入。在 guion_lejano 上爆内存（整条线都切成短划，连页面外的部分也不放过），在 motas_colores 和 puntos_grosor（各一百万个点）上卡死。另外在 guion_absurdo 上耗尽内存。",
       asscii: '测试结果：扛住全部 74 个用例。分配器上限 512 MiB。审查时记录在案：pages.c 会改写 MuPDF 的内部结构（fwd_page_map、map_page_count）来遍历超过 8192 页的页面树，在 1.28.7 下没问题，换个版本就危险了。',
