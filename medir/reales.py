@@ -30,6 +30,7 @@ import signal
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 
@@ -102,6 +103,17 @@ def bajar(_args=None):
     print("%d PDFs en %s" % (len(pdfs()), os.path.relpath(CORPUS, RAIZ)))
 
 
+def vigilar(proc, terminado):
+    """Mata al lector (y a sus hijos) si pasa del tope de memoria de la arena: cuenta como `cierre`."""
+    while not terminado.wait(0.25):
+        if arena.huella_grupo(proc.pid) > arena.MEMORIA_GB * 2**30:
+            try:
+                os.killpg(proc.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            return
+
+
 def dibujar(lector, ruta, limite=LIMITE):
     """Dibuja la primera página y devuelve (clase provisional, segundos, error, bloques, medidas en píxeles). Los bloques son la imagen
     reducida a la media de cada cuadro de 8x8 píxeles, o None si no dibujó nada."""
@@ -110,13 +122,15 @@ def dibujar(lector, ruta, limite=LIMITE):
         if cmd is None:
             return None
         t0 = time.time()
-        # La memoria no se vigila: son PDFs pequeños y conocidos, no los hostiles.
         p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, cwd=tmp, start_new_session=True)
         clase = None
+        terminado = threading.Event()
+        threading.Thread(target=vigilar, args=(p, terminado), daemon=True).start()
         try:
             salida = p.communicate(timeout=limite)[0]
         except subprocess.TimeoutExpired:
             clase = "cuelgue"
+        terminado.set()
         try:  # también los hijos que dejen vivos
             os.killpg(p.pid, signal.SIGKILL)
         except (ProcessLookupError, PermissionError):
