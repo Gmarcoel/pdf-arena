@@ -83,6 +83,8 @@ function main(array $argv): int {
         $pdf = new Pdf($fichero);
         $n = $pdf->numPaginas();
         $nat = Bloste::nueva();
+        // el resto del motor que usan todas las páginas; lo demás (fuentes, imágenes, patrones...), cuando salga
+        foreach (['Capa', 'Interp', 'EspacioColor', 'Capas', 'PintorSombra', 'Fuente', 'TrueType'] as $c) class_exists($c);
     } catch (Throwable $e) {
         evento(['paso' => 'abrir', 'error' => $e->getMessage()]);
         return 1;
