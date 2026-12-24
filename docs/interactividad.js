@@ -301,7 +301,7 @@ window.ARENA_INTERACTIVIDAD = {
   },
   {
    "id": "fiuuboom",
-   "nombre": "Fiuu-Boom 0.1.0",
+   "nombre": "Fiuu-Boom 0.2.0",
    "nota": "BobMaxxing y gracias Claude por hacer que RPG funcione en Mac",
    "autor": "javieratomic",
    "emoji": null
@@ -1238,21 +1238,21 @@ window.ARENA_INTERACTIVIDAD = {
    "dibujo": {}
   },
   "fiuuboom": {
-   "inter": 0.961,
+   "inter": 0.9946,
    "ms": {
-    "scroll": 2.92,
-    "salto": 4.36,
-    "zoom": 8.75,
-    "gigante": 348.6
+    "scroll": 1.22,
+    "salto": 2.62,
+    "zoom": 7.34,
+    "gigante": 326.24
    },
    "notas": {
-    "scroll": 0.8824,
+    "scroll": 1.0,
     "salto": 1.0,
     "zoom": 1.0,
-    "gigante": 0.9616
+    "gigante": 0.9786
    },
-   "abrir": 1.81,
-   "zoom1000": 4.36,
+   "abrir": 0.97,
+   "zoom1000": 2.62,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",
