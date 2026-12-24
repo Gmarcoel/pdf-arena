@@ -279,6 +279,13 @@ window.ARENA_INTERACTIVIDAD = {
    "emoji": null
   },
   {
+   "id": "bloodpdf",
+   "nombre": "BloodPDF 0.1.0",
+   "nota": "motor propio en Blood",
+   "autor": "ikurotime",
+   "emoji": null
+  },
+  {
    "id": "cobolpdf",
    "nombre": "COBOL PDF 0.4.0",
    "nota": "motor propio en COBOL",
@@ -1153,6 +1160,29 @@ window.ARENA_INTERACTIVIDAD = {
      "motivo": "La manzana más grande no sale con sus guiones en su sitio (bien en 0 de 52 tramos): no hace caso del patrón de guiones o deforma los lados"
     }
    }
+  },
+  "bloodpdf": {
+   "inter": 0.387,
+   "ms": {
+    "scroll": 27.78,
+    "salto": 20.15,
+    "zoom": 251.33,
+    "gigante": 3457.03
+   },
+   "notas": {
+    "scroll": 0.1826,
+    "salto": 0.794,
+    "zoom": 0.1962,
+    "gigante": 0.3752
+   },
+   "abrir": 1.28,
+   "zoom1000": 19.62,
+   "estados": {
+    "scroll": "ok",
+    "zoom": "ok",
+    "gigante": "ok"
+   },
+   "dibujo": {}
   },
   "cobolpdf": {
    "inter": 0.579,
