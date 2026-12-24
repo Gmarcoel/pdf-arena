@@ -233,6 +233,9 @@
       lista: "listes de couleurs",
       estado: "état graphique",
       escala: "échelles et trous",
+      masa: "paths bondés",
+      lote: "découpes en série",
+      suelto: "points isolés",
     },
 
     // PDFs reales
@@ -677,6 +680,9 @@
       lista: "Ombrages de fonction qui choisissent la couleur dans une liste.",
       estado: "Police, lignes et alpha fixés par un état graphique, et des espaces qui ne peignent rien.",
       escala: "Coordonnées minuscules, traits plus larges que leur figure et trous vus à travers une découpe.",
+      masa: "Un seul path de plus de 200 000 segments : un terrain de triangles minuscules et des figures isolées.",
+      lote: "Une cinquantaine de découpes à la suite, chacune avec sa couleur.",
+      suelto: "De gros points isolés, entre des traits et des remplissages.",
     },
 
     subpruebas: {

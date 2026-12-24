@@ -233,6 +233,9 @@
       lista: "Farblisten",
       estado: "Grafikzustand",
       escala: "Maßstäbe und Löcher",
+      masa: "überfüllte Paths",
+      lote: "Beschnitte in Serie",
+      suelto: "lose Punkte",
     },
 
     // PDFs reales
@@ -677,6 +680,9 @@
       lista: "Funktionsschattierungen, die jede Farbe aus einer Liste wählen.",
       estado: "Schrift, Linien und Alpha über einen Grafikzustand gesetzt, und Leerzeichen, die nichts malen.",
       escala: "Winzige Koordinaten, Striche breiter als ihre Figur und Löcher, durch einen Beschnitt gesehen.",
+      masa: "Ein einziger Path mit mehr als 200.000 Segmenten: ein Gelände aus winzigen Dreiecken und lose Figuren.",
+      lote: "Rund fünfzig Beschnitte hintereinander, jeder mit eigener Farbe.",
+      suelto: "Dicke lose Punkte zwischen Strichen und Füllungen.",
     },
 
     subpruebas: {

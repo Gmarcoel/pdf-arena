@@ -41,13 +41,14 @@ DOCS = os.path.join(RAIZ, "docs")
 RESULTADOS = os.path.join(MEDIR, "paginas_corrientes.jsonl")
 LIMITE = 30             # segundos por página: son diminutas, sobra
 A_LA_VEZ = 4            # el tiempo no se mide
-MUESTRA = 14            # páginas que se enseñan en la web
-POR_FILA = 7
+MEMORIA_GB = 6          # por página: van cuatro a la vez, y ninguna necesita ni uno
+MUESTRA = 16            # páginas que se enseñan en la web
+POR_FILA = 8
 MINI = 240              # y su lado, en píxeles
 
 
 def muestra():
-    """Las páginas que se enseñan: en cada paso, la que lleva más tipos de los que aún faltan. Salen los 28."""
+    """Las páginas que se enseñan: en cada paso, la que lleva más tipos de los que aún faltan. Salen todos."""
     faltan, sale, plan = set(corrientes.TIPOS), [], corrientes.plan()
     while len(sale) < MUESTRA:
         i = max((i for i in range(len(plan)) if i not in sale), key=lambda i: (len(faltan & set(plan[i][0])), i))
@@ -60,7 +61,7 @@ def dibujar(lector, i, umbral, corpus):
     """(clase, % de bloques distintos, el dibujo o None) de la página i."""
     with tempfile.TemporaryDirectory(prefix="corrientes_") as tmp:
         cmd = arena.comando(lector, os.path.join(corpus, "p%02d.pdf" % i), os.path.join(tmp, "c"), [1])
-        estado = estabilidad.ejecutar(cmd, LIMITE)[0]
+        estado = estabilidad.ejecutar(cmd, LIMITE, MEMORIA_GB)[0]
         if estado in ("cierre", "cuelgue", "memoria"):
             return estado, None, None
         try:

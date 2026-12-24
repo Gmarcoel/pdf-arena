@@ -235,6 +235,9 @@
       lista: "listas de colores",
       estado: "estado gráfico",
       escala: "escalas y huecos",
+      masa: "mucho en un path",
+      lote: "ristras de recortes",
+      suelto: "puntos sueltos",
     },
 
     // PDFs reales

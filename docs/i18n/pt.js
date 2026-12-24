@@ -233,6 +233,9 @@
       lista: "listas de cores",
       estado: "estado gráfico",
       escala: "escalas e furos",
+      masa: "paths apinhados",
+      lote: "fiadas de recortes",
+      suelto: "pontos soltos",
     },
 
     // PDFs reales
@@ -677,6 +680,9 @@
       lista: "Sombreados de função que escolhem a cor de uma lista.",
       estado: "Fonte, linhas e alfa definidos por um estado gráfico, e espaços que não pintam nada.",
       escala: "Coordenadas minúsculas, traços mais largos que a figura e furos vistos através de um recorte.",
+      masa: "Um único path com mais de 200 000 segmentos: um terreno de triângulos minúsculos e figuras soltas.",
+      lote: "Meia centena de recortes seguidos, cada um com a sua cor.",
+      suelto: "Pontos gordos soltos, entre traços e preenchimentos.",
     },
 
     subpruebas: {

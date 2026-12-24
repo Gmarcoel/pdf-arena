@@ -233,6 +233,9 @@
       lista: "liste di colori",
       estado: "stato grafico",
       escala: "scale e buchi",
+      masa: "path affollati",
+      lote: "ritagli in serie",
+      suelto: "punti sparsi",
     },
 
     // PDFs reales
@@ -677,6 +680,9 @@
       lista: "Ombreggiature di funzione che scelgono il colore da una lista.",
       estado: "Font, linee e alfa impostati con uno stato grafico, e spazi che non dipingono nulla.",
       escala: "Coordinate minuscole, tratti più larghi della figura e buchi visti attraverso un ritaglio.",
+      masa: "Un solo path con più di 200.000 segmenti: un terreno di triangoli minuscoli e figure sparse.",
+      lote: "Una cinquantina di ritagli di fila, ognuno con il suo colore.",
+      suelto: "Punti grossi sparsi, tra tratti e riempimenti.",
     },
 
     subpruebas: {

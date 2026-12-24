@@ -37,9 +37,9 @@ import generar  # noqa: E402
 
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 SALIDA = os.path.join(RAIZ, "out", "corrientes")
-PAGINAS = 200
+PAGINAS = 224
 MUESTRAS = 4            # por píxel y eje
-INTENTOS = 24           # en las 56 últimas, el doble: se les pide más
+INTENTOS = 24           # desde la 144, el doble: se les pide más
 
 
 def umbral(tipos):
@@ -255,7 +255,8 @@ class Escena:
     def __init__(self, r, w, h, base, i=0):
         self.i = i
         # cuántas páginas van ya de su tipo nuevo: elige la variante
-        self.vez = (i - 144) // (len(TIPOS) - SEGUNDOS) if i >= 144 else max(0, i - 96) // (SEGUNDOS - DE_SIEMPRE)
+        self.vez = ((i - 200) // (len(TIPOS) - TERCEROS) if i >= 200 else (i - 144) // (TERCEROS - SEGUNDOS) if i >= 144
+                    else max(0, i - 96) // (SEGUNDOS - DE_SIEMPRE))
         self.mal = False                        # la respuesta de quien cae en la trampa de su tipo nuevo (no cambia el PDF)
         self.r, self.base = r, base             # base: del espacio de la página a las muestras
         self.lienzo = Lienzo(w, h, (1, 1, 1))
@@ -1395,6 +1396,115 @@ class Escena:
             t = [_derecho(q) for l in lineas for q in contorno_trazo(aplica(por(m, self.base), l), ancho * k, 2, 0)]
             self.lienzo.pinta(zona(t, self.lienzo.w, self.lienzo.h), c, 0.5 if self.mal else 1)
 
+    def _suelta(self, curvas):
+        """Una figura al azar: solo de rectas o con curvas. Todas en sentido antihorario, para sumarlas en un mismo path."""
+        path, pol = (self.f_curva if curvas else self.f_poligono)()
+        return path, [_derecho(pol[0])]
+
+    def e_masa(self, m):
+        """Un solo path con más de 200.000 segmentos, como los que sacan los programas de mapas y de planos: un terreno hecho de
+        triángulos o de cuadritos diminutos que encajan y, en el mismo path, cuatro figuras sueltas (solo de rectas, o con curvas)."""
+        r, clase = self.r, self.vez % 4
+        c, k = self.color([self.fondo]), math.hypot(m[0], m[1])
+        nx, ny = (330, 110) if clase % 2 == 0 else (420, 125)
+        x = np.round(np.linspace(-92, 92, nx + 1), 3)
+        y = np.round(np.linspace(-20, 20, ny + 1), 3)
+        giro = r.choice([0, 1])
+        X, Y = np.meshgrid(x, y, indexing="ij")
+        Y = np.round(Y + 8 * np.sin(X / r.uniform(14, 22) + r.uniform(0, 6)), 3)            # el terreno ondula
+        a, b, d, e = (np.stack([X[i:nx + i, j:ny + j], Y[i:nx + i, j:ny + j]], -1).reshape(-1, 2) for i, j in ((0, 0), (1, 0), (1, 1), (0, 1)))
+        if clase % 2 == 0:
+            celdas = np.concatenate([np.stack([a, b, d], 1), np.stack([a, d, e], 1)] if giro else [np.stack([a, b, e], 1), np.stack([b, d, e], 1)])
+        else:
+            celdas = np.stack([a, b, d, e], 1)
+        celdas = celdas[np.array(r.sample(range(len(celdas)), len(celdas)))]
+        n = celdas.shape[1]
+        fmt = " ".join(["%.3f %.3f m"] + ["%.3f %.3f l"] * (n - 1)) + " h"
+        trozos = [fmt % tuple(q) for q in celdas.reshape(-1, 2 * n).tolist()]
+        polis, sueltas = [], []
+        for cx, cy in ((-54, 60), (54, 60), (-54, -60), (54, -60)):
+            path, pol = self._suelta(clase >= 2)
+            mi = (0.44, 0, 0, 0.44, cx, cy)
+            pts = [np.round(aplica(mi, q), 3) for q in pol]
+            sueltas += [_derecho(q) for q in pts]
+            trozos.insert(r.randrange(len(trozos)), self._path_mov(path, mi))
+        self.ops.append(f"q {self.cm(m)} {self.pon_color(c)}\n" + "\n".join(trozos) + "\nf Q")
+        borde = [np.concatenate([np.stack([X[:, 0], Y[:, 0]], 1), np.stack([X[::-1, -1], Y[::-1, -1]], 1)])]
+        self.lienzo.pinta(self.zona([_derecho(q) for q in borde] + ([] if self.mal else sueltas), m), c)
+
+    def _path_mov(self, path, m):
+        """El path escrito, con sus puntos movidos por `m` (de escala y traslación)."""
+        out, i = [], 0
+        for t in path.split():
+            try:
+                v = float(t)
+            except ValueError:
+                out.append(t)
+                continue
+            out.append(num(v * m[0] + m[4 + i]))
+            i ^= 1
+        return " ".join(out)
+
+    def e_lote(self, m):
+        """Muchos recortes seguidos, cada uno dentro de su `q` y su `Q` y pintado entero de otro color: así trocean los fondos
+        y las fotos los programas de maquetación. Con rectángulos, polígonos, curvas o un agujero, y algo pintado entre medias."""
+        r, clase = self.r, self.vez % 4
+        n = 7
+        paso, ops, cs = 190 / n, [], [self.color([self.fondo])]
+        cs.append(self.color([self.fondo, cs[0]]))
+        cs.append(self.color([self.fondo, cs[1]]))
+        for i in range(n * n):
+            x, y = red(-95 + paso * (i % n + 0.5)), red(-95 + paso * (i // n + 0.5))
+            lado = red(paso * r.uniform(0.38, 0.46))
+            c, par = cs[r.randrange(3)], ""
+            if clase == 0:
+                txt = f"{nums(x - lado, y - lado, 2 * lado, 2 * lado)} re"
+                pol = [np.array([(x - lado, y - lado), (x + lado, y - lado), (x + lado, y + lado), (x - lado, y + lado)])]
+            elif clase == 3:                    # con agujero: par-impar
+                h = red(lado * 0.4)
+                txt = f"{nums(x - lado, y - lado, 2 * lado, 2 * lado)} re {nums(x - h, y - h, 2 * h, 2 * h)} re"
+                pol = [np.array([(x - q, y - q), (x + q, y - q), (x + q, y + q), (x - q, y + q)]) for q in (lado, h)]
+                par = "*"
+            else:
+                path, pol = self.f_poligono() if clase == 1 else self.f_curva()
+                mi = (red(lado / 90), 0, 0, red(lado / 90), x, y)
+                txt, pol = self._path_mov(path, mi), [aplica(mi, q) for q in pol]
+            ops.append(f"q {txt} W{par} n {self.pon_color(c)} -120 -120 240 240 re f Q")
+            if not self.mal or i == 0:
+                self.lienzo.pinta(self.zona(pol, m, bool(par)), c)
+        self.ops.append(f"q {self.cm(m)} " + "\n".join(ops) + " Q")
+
+    def e_suelto(self, m):
+        """Puntos: trazos de longitud cero con remate redondo, gordos y de grosores distintos, entre trazos y rellenos normales."""
+        r = self.r
+        k = math.hypot(m[0], m[1]) * self.escala
+        c, c2 = self.color([self.fondo]), None
+        c2 = self.color([self.fondo, c])
+        ops, mt = [f"q {self.cm(m)} 1 J 1 j"], por(m, self.base)
+        filas = [(-70, 1), (-24, 0), (24, 1), (70, 0)]
+        for y, puntos in filas:
+            if puntos:
+                n = r.choice([5, 6, 7])
+                ancho = red(r.uniform(18, 25))
+                ops.append(f"{self.pon_color(c, True)} {num(ancho)} w")
+                for i in range(n):
+                    x = red(-82 + 164 * i / (n - 1))
+                    ops.append(f"{nums(x, y)} m {nums(x, y)} l S" if self.vez % 2 == 0 else f"{nums(x, y)} m {nums(x, y)} l")
+                    self.lienzo.pinta(zona([_derecho(_disco(aplica(mt, [(x, y)])[0], ancho * k / 2))], self.lienzo.w, self.lienzo.h), c)
+                if self.vez % 2:
+                    ops.append("S")
+            elif self.vez % 4 < 2:              # detrás de los puntos, un relleno
+                q = [(red(-88), red(y - 14)), (red(r.uniform(60, 88)), red(y - 14)), (88, red(y + 14)), (red(r.uniform(-88, -60)), red(y + 14))]
+                ops.append(f"{self.pon_color(c2)} {self._path_lineas(q)} f")
+                if not self.mal:
+                    self.lienzo.pinta(self.zona([np.array(q)], m), c2)
+            else:                               # o un trazo
+                a, b, ancho = (-78, red(y + r.uniform(-6, 6))), (78, red(y + r.uniform(-6, 6))), red(r.uniform(19, 25))
+                ops.append(f"{self.pon_color(c2, True)} {num(ancho)} w {nums(*a)} m {nums(*b)} l S")
+                if not self.mal:
+                    self.lienzo.pinta(zona(contorno_trazo(aplica(mt, [a, b]), ancho * k, 1, 1), self.lienzo.w, self.lienzo.h), c2)
+        self.ops.append(" ".join(ops) + " Q")
+
 
 @functools.lru_cache(maxsize=2)
 def _escaneo(ancho, alto, ondas, jpg):
@@ -1458,9 +1568,13 @@ TIPOS = {
     "lista": "Sombreados de función que eligen el color de una lista.",
     "estado": "Fuente, líneas y alfa fijados con un estado gráfico, y espacios que no pintan.",
     "escala": "Coordenadas diminutas, trazos más anchos que su figura y huecos a través de un recorte.",
+    "masa": "Un solo path con más de 200.000 segmentos: un terreno de triángulos diminutos y figuras sueltas.",
+    "lote": "Medio centenar de recortes seguidos, cada uno con su color.",
+    "suelto": "Puntos gordos sueltos, entre trazos y rellenos.",
 }
 DE_SIEMPRE = 15         # los primeros tipos, en las 96 primeras páginas
-SEGUNDOS = 21           # los seis siguientes (24-12-2026), en las 48 siguientes, y los otros siete, en las 56 últimas
+SEGUNDOS = 21           # los seis siguientes (24-12-2026), en las 48 siguientes, y otros siete, en las 56 siguientes
+TERCEROS = 28           # los tres últimos (24-12-2026, por BloodPDF), en las 24 últimas
 ENVOLTORIOS = ("normal", "partido", "stream", "girada", "caja", "heredada", "ascii85", "lzw", "form", "incremental", "girada_stream", "unidad")
 
 
@@ -1481,7 +1595,7 @@ def plan():
             break
     # las otras: un tipo nuevo, ocho veces cada uno, y dos de siempre, con el nuevo en cualquiera de los tres sitios
     paginas = list(zip(tr, env))
-    for clave, nuevos, n in ((2, todos[DE_SIEMPRE:SEGUNDOS], 48), (3, todos[SEGUNDOS:], 56)):
+    for clave, nuevos, n in ((2, todos[DE_SIEMPRE:SEGUNDOS], 48), (3, todos[SEGUNDOS:TERCEROS], 56), (4, todos[TERCEROS:], 24)):
         r = random.Random(f"pdf-arena:corrientes:plan:{clave}")
         while True:
             bolsa = [t for _ in range(-(-2 * n // DE_SIEMPRE)) for t in r.sample(todos[:DE_SIEMPRE], DE_SIEMPRE)]
@@ -1514,7 +1628,7 @@ def distintos(a, b):
 
 def pagina(semilla, i):
     """El PDF de la página i y su respuesta (alto x ancho x 3, de 0 a 255). Se sortea hasta que cada elemento se nota: si
-    falta uno cualquiera, la página cambia bastante más de lo que se perdona (`umbral`). En las 56 últimas se tiene que notar
+    falta uno cualquiera, la página cambia bastante más de lo que se perdona (`umbral`). Desde la 144 se tiene que notar
     también el fallo típico del tipo nuevo (`Escena.mal`)."""
     mejor, minimo = None, umbral(plan()[i][0]) + 0.02
     for intento in range(INTENTOS * (2 if i >= 144 else 1)):

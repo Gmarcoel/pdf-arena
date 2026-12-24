@@ -233,6 +233,9 @@
       lista: "color lists",
       estado: "graphics state",
       escala: "scales and holes",
+      masa: "crowded paths",
+      lote: "strings of clips",
+      suelto: "loose dots",
     },
 
     // PDFs reales
@@ -677,6 +680,9 @@
       lista: "Function shadings that pick each color from a list.",
       estado: "Font, lines and alpha set through a graphics state, and spaces that paint nothing.",
       escala: "Tiny coordinates, strokes wider than their shape and holes seen through a clip.",
+      masa: "A single path with more than 200,000 segments: a terrain of tiny triangles plus a few loose shapes.",
+      lote: "Some fifty clips in a row, each one with its own color.",
+      suelto: "Fat loose dots among strokes and fills.",
     },
 
     subpruebas: {
