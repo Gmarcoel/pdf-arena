@@ -668,7 +668,7 @@ window.ARENA_ESTABILIDAD = {
   },
   {
    "id": "cobolpdf",
-   "nombre": "COBOL PDF 0.4.0",
+   "nombre": "COBOL PDF 0.6.0",
    "nota": "motor propio en COBOL",
    "autor": "ddmr2811",
    "emoji": null,
@@ -24317,49 +24317,49 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.007,
+    "real": 0.006,
     "stderr": ""
    },
    "arbol_hondo": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.02,
+    "real": 0.022,
     "stderr": ""
    },
    "prev_bucle": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.009,
+    "real": 0.007,
     "stderr": ""
    },
    "xrefstm_bucle": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.007,
+    "real": 0.006,
     "stderr": ""
    },
    "indice_desborde": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.007,
+    "real": 0.006,
     "stderr": ""
    },
    "longitud_enorme": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.007,
+    "real": 0.006,
     "stderr": ""
    },
    "objeto_circular": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.007,
     "stderr": ""
    },
    "ancho_gigante": {
@@ -24373,70 +24373,70 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.96,
+    "real": 0.873,
     "stderr": "aviso: demasiados datos descomprimidos"
    },
    "flate_roto": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.007,
+    "real": 0.006,
     "stderr": "aviso: datos Flate danados"
    },
    "ps4_pila": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.019,
+    "real": 0.016,
     "stderr": ""
    },
    "clip_hondo": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.084,
+    "real": 0.081,
     "stderr": "aviso: demasiados q anidados"
    },
    "contenidos_pegados": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.007,
+    "real": 0.006,
     "stderr": ""
    },
    "nombre_largo": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.007,
+    "real": 0.006,
     "stderr": ""
    },
    "xobject_recursivo": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.007,
+    "real": 0.006,
     "stderr": "aviso: formularios demasiado anidados"
    },
    "indice_signo": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.032,
+    "real": 0.033,
     "stderr": ""
    },
    "cmap_enorme": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.061,
+    "real": 0.055,
     "stderr": ""
    },
    "funcion_enorme": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.045,
+    "real": 0.034,
     "stderr": ""
    },
    "ccitt_gigante": {
@@ -24450,28 +24450,28 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.015,
+    "real": 0.014,
     "stderr": ""
    },
    "jpx_componente_vacio": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.008,
+    "real": 0.007,
     "stderr": "aviso: JPEG 2000 demasiado grande"
    },
    "guion_q": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.017,
+    "real": 0.016,
     "stderr": "aviso: demasiados q anidados"
    },
    "longitud_propia": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.007,
+    "real": 0.006,
     "stderr": ""
    },
    "xref_negativa": {
@@ -24492,112 +24492,112 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.23,
+    "real": 0.207,
     "stderr": ""
    },
    "nombre_hex": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.014,
+    "real": 0.015,
     "stderr": ""
    },
    "motas_colores": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 1.201,
+    "real": 1.984,
     "stderr": ""
    },
    "fuente_directa": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.623,
+    "real": 0.27,
     "stderr": ""
    },
    "punto_guion": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.008,
+    "real": 0.006,
     "stderr": ""
    },
    "smask_recursiva": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.029,
+    "real": 0.027,
     "stderr": ""
    },
    "union_enorme": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.008,
+    "real": 0.007,
     "stderr": ""
    },
    "ps4_vacia": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.323,
+    "real": 0.318,
     "stderr": ""
    },
    "ps4_negada": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.223,
+    "real": 0.221,
     "stderr": ""
    },
    "fase_guion": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.009,
+    "real": 0.007,
     "stderr": ""
    },
    "guion_lejano": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.016,
+    "real": 0.017,
     "stderr": ""
    },
    "longitud_cadena": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.026,
+    "real": 0.027,
     "stderr": ""
    },
    "contenido_inflado": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.639,
+    "real": 0.869,
     "stderr": ""
    },
    "puntos_grosor": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 2.523,
+    "real": 4.761,
     "stderr": ""
    },
    "diccionario_ancho": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.345,
+    "real": 0.282,
     "stderr": ""
    },
    "fuentes_alias": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.661,
+    "real": 0.265,
     "stderr": ""
    },
    "jbig2_ciclo": {
@@ -24618,28 +24618,28 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.007,
+    "real": 0.006,
     "stderr": ""
    },
    "mascara_negativa": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.025,
+    "real": 0.023,
     "stderr": "aviso: medidas de imagen no admitidas"
    },
    "jpx_caja_corta": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.007,
+    "real": 0.006,
     "stderr": "aviso: JPEG 2000 sin datos de imagen"
    },
    "glifo_uni": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.007,
+    "real": 0.006,
     "stderr": ""
    },
    "indexed_ciclo": {
@@ -24653,7 +24653,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 1.462,
+    "real": 1.307,
     "stderr": ""
    },
    "ccitt_tramos_cero": {
@@ -24674,35 +24674,35 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.017,
+    "real": 0.016,
     "stderr": ""
    },
    "ps4_cuadrados": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.331,
+    "real": 0.33,
     "stderr": ""
    },
    "jpx_componentes": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.007,
+    "real": 0.008,
     "stderr": "aviso: medidas JPEG 2000 no admitidas"
    },
    "funciones_lista": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.037,
+    "real": 0.032,
     "stderr": ""
    },
    "espacio_propio": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.016,
+    "real": 0.015,
     "stderr": ""
    },
    "objstm_propio": {
@@ -24716,105 +24716,105 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.669,
+    "real": 0.658,
     "stderr": ""
    },
    "predictor_colores": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.016,
+    "real": 0.014,
     "stderr": ""
    },
    "guion_nulo": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.007,
+    "real": 0.006,
     "stderr": ""
    },
    "guion_absurdo": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.018,
+    "real": 0.016,
     "stderr": ""
    },
    "xref_salto": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.007,
+    "real": 0.006,
     "stderr": ""
    },
    "arbol_ciclo_ancho": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.005,
+    "real": 0.004,
     "stderr": ""
    },
    "capas_ciclo": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.007,
+    "real": 0.006,
     "stderr": ""
    },
    "trailer_miles": {
-    "estado": "cuelgue",
+    "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 45.005,
-    "stderr": "termination (signal)"
+    "real": 0.101,
+    "stderr": ""
    },
    "ancho_negativo": {
-    "estado": "cierre",
-    "senal": "SIGSEGV",
+    "estado": "aguanta",
+    "senal": null,
     "sanitizer": false,
-    "real": 0.022,
-    "stderr": "attempt to reference invalid memory address (signal)"
+    "real": 0.006,
+    "stderr": ""
    },
    "indexed_hival": {
     "estado": "cierre",
     "senal": "SIGSEGV",
     "sanitizer": false,
-    "real": 0.028,
+    "real": 0.027,
     "stderr": "attempt to reference invalid memory address (signal)"
    },
    "form_doble": {
-    "estado": "cuelgue",
+    "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 45.006,
-    "stderr": "termination (signal)"
+    "real": 0.006,
+    "stderr": "aviso: formularios demasiado anidados"
    },
    "patron_propio": {
-    "estado": "cierre",
-    "senal": "SIGSEGV",
+    "estado": "aguanta",
+    "senal": null,
     "sanitizer": false,
-    "real": 0.045,
+    "real": 0.008,
     "stderr": ""
    },
    "glifo_compuesto": {
-    "estado": "cuelgue",
+    "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 45.006,
-    "stderr": "termination (signal)"
+    "real": 0.063,
+    "stderr": ""
    },
    "inflado_doble": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.743,
+    "real": 0.831,
     "stderr": ""
    },
    "recursos_cadena": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.632,
+    "real": 0.768,
     "stderr": ""
    },
    "bbox_referencias": {
@@ -24828,7 +24828,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.033,
+    "real": 0.032,
     "stderr": ""
    }
   },
@@ -28102,7 +28102,7 @@ window.ARENA_ESTABILIDAD = {
   "corchete": "El 0.14 aguanta 68 de los 74 casos y 148 de las 150 mutaciones: no se cae nunca, pero se queda pensando más de 45 s en motas_colores, fuente_directa, ps4_negada, puntos_grosor y fuentes_alias. Es un intérprete de un solo hilo, así que lo que cuesta mucho no lo termina. Se cuelga además en ps4_ramas (64 `if` anidados).",
   "thorpedf": "Aguanta el fuzzing (150/150) y 71 de los 74 casos: en union_enorme, bajo UBSan, convierte a entero una coordenada que no cabe (thp_trazador_2d.c:2268), callado en la versión normal. Aparte, en el corpus de PDFs reales se cae en 36 de las 815 páginas. Anotado en la revisión: ASCII85 con la abreviatura z y los Forms anidados. Bajo UBSan cae además en guion_absurdo, callado en la versión normal. Se cierra además en patron_propio.",
   "bloodpdf": "Aguanta 70 de los 74 casos y el fuzzing (150/150). Desborda la pila con un espacio de color y con un JBIG2 que se tienen a sí mismos como base (indexed_ciclo, jbig2_ciclo) y con un mosaico relleno de sí mismo (patron_propio), y se cuelga con un Form que se llama dos veces (form_doble), porque solo corta por profundidad.",
-  "cobolpdf": "La v0.4.0 (PR n.º 74) aguanta 68 de los 74 casos y el fuzzing (150/150). Se cuelga en trailer_miles (300.000 `trailer(` sin cerrar) y cae en los cinco nacidos de su revisión: escribe antes de su tabla de anchos (ancho_negativo) y lee fuera de la paleta (indexed_hival), desborda la pila con un mosaico que se rellena consigo mismo (patron_propio), y se cuelga con un Form que se llama dos veces (form_doble) y con un glifo compuesto de sí mismo (glifo_compuesto), porque solo corta por profundidad.",
+  "cobolpdf": "La v0.6.0 (PR n.º 87) aguanta 73 de los 74 casos y el fuzzing (150/150); la v0.4.0, 68. Solo cae en indexed_hival: lee fuera de la paleta. De la revisión, sin caso propio: con recortes encadenados dentro de un Form y un contenido de más de 4 MB lee fuera de su tabla de máscaras (aplazados.cpy).",
   "colibri": "La v1.2.2 aguanta los 74 casos y el fuzzing (150/150). En union_enorme, el caso dirigido a ella, la 1.2.1 partía el arco en infinitos segmentos y reservaba unos 10 GB; la 1.2.2 limita el grosor y acaba en milisegundos. También pone tope a los glifos compuestos y a las cadenas de object streams, anotados en la revisión anterior. Su adaptador sigue abandonando por su cuenta a los 42 s o a los 16 GB, por debajo de los límites de la arena, pero ningún caso ha dependido de eso.",
   "fiuuboom": "Aguanta el fuzzing (150/150, también con ASan y UBSan) y 66 de los 74 casos (70 sin ASan). Cae en los cinco nacidos de su revisión: jpx_componentes (apunta /Decode en un array con sitio para 32 componentes; imagen.rpgle), funciones_lista (comprueba cuántas salidas da una función después de escribirlas; color.rpgle), espacio_propio y objstm_propio (recursión sin fin; color.rpgle y xref.rpgle) y ps4_ramas, que es un PDF válido (cada `if` guarda en la pila del hilo una tanda entera de píxeles; ps.rpgle). Con ASan, además, escribe fuera del búfer en ccitt_tramos_cero (codecs.rpgle) y suma a un puntero nulo en malla_fila_enorme. Se cierra además en patron_propio.",
   "h1st0ry": "La v0.1.1 (PR n.º 73) aguanta 69 de los 74 casos y el fuzzing (150/150). Cae en los nacidos de su revisión: agota la memoria con una xref que salta a un número de objeto altísimo (reserva hasta el más alto; doc.rs) y con una línea de guiones de 2·10^16 puntos (stroke.rs), y se cuelga con un árbol de páginas en ciclo si la xref dice tener miles de millones de objetos, con una capa cuya expresión se contiene a sí misma (interp.rs) y con 300.000 `trailer(` sin cerrar (doc.rs).",

@@ -7,7 +7,7 @@ window.ARENA = {
  "memoria_gb": 24,
  "semilla": 524751867,
  "actualizado": "2026-12-22",
- "metodo": "<p><strong>Para repetir las mediciones:</strong></p>\n<ol><li><code>python3 generar.py todos --semilla 524751867</code> escribe los PDFs de esta ronda.</li><li><code>python3 medir/arena.py compilar</code> compila los adaptadores.</li><li><code>python3 medir/arena.py medir</code> mide (<code>--help</code> para elegir lectores y PDFs) y guarda los resultados en <code>medir/resultados.jsonl</code>.</li></ol>\n<p><code>python3 medir/arena.py ronda</code> hace una ronda completa con una semilla nueva. <code>python3 medir/arena.py web</code> regenera los datos de la web (en <code>docs/</code>) y <code>python3 medir/arena.py tabla</code>, el resumen del README.</p>\n<p><strong>Qué se permite.</strong> Cualquier técnica, mientras el dibujo salga bien: hilos, SIMD, JIT (aunque la App Store no lo deje en iOS: aquí se mide en macOS) y GPU, siempre que el adaptador devuelva los píxeles y el tiempo incluya leerlos de vuelta. Que la GPU no dé el mismo resultado byte a byte en otra máquina no importa: todos se miden en la misma, y la Fidelidad y los testigos ya admiten las diferencias de suavizado. Las rutas rápidas valen si comprueban sus condiciones y, si no se cumplen, vuelven al camino normal.</p>\n<p><strong>La semilla.</strong> Cada ronda tiene una semilla que no se publica hasta después. Cambia el dibujo de cada monstruo (y su respuesta), los colores y los parámetros de las pruebas de conformidad, los tamaños de los casos de estabilidad y el lado al que se dibuja todo: 992 o 1008 px, nunca 1000, tan cerca que el coste no cambia. Nada se puede precalcular ni reconocer por su huella.</p>\n<p><strong>Cómo se mide cada lector.</strong> Cada uno tiene un adaptador en <code>medir/adaptadores/</code> que usa su librería directamente. Los lectores se buscan en <code>lectores/</code>, fuera de git.</p>\n<ul><li><strong><a href=\"https://github.com/XMihura/GoodhartPDF\">GoodhartPDF</a></strong>: motor propio en C11 (sin MuPDF ni PDFium), que compilamos desde su código. Su nombre alude a la ley de Goodhart: nace con la intención de aprobar este benchmark. Tiene una ruta rápida por cada monstruo que lee la geometría y los colores del propio PDF, valida su forma y, si no encaja, cae a un intérprete general. Varias de esas rutas copiaban el modelo con que <code>referencia.py</code> calcula la respuesta (la cobertura del ovillo, el tono de los guiones, el muestreo de 4×4 de la cebolla, el helipuerto y babel) o reconocían las plantillas de PostScript del oráculo, el firmamento y el Enigma; desde el endurecimiento del 21-12-2026 (dibujo por semilla, semilla oculta, testigos y referencias más finas) ya no encajan, y su intérprete general no dibuja esos monstruos. Aproxima las curvas, los glifos sin incrustar y la cobertura subpíxel. Dibuja con todos los núcleos.</li><li><strong>PDFium y Xpdf</strong>: binarios oficiales (<a href=\"https://github.com/bblanchon/pdfium-binaries\">PDFium</a>, <a href=\"https://www.xpdfreader.com/download.html\">Xpdf</a>). Xpdf no tiene librería: cada paso es un proceso nuevo (<code>pdfinfo</code> para abrir y <code>pdftoppm</code> para cada página), que vuelve a abrir el documento.</li><li><strong>MuPDF y Ghostscript</strong>: compilados desde su código fuente. Ghostscript dibuja con suavizado (<code>-dGraphicsAlphaBits=4</code>), como en los visores. Escribe la imagen en el mismo paso que la dibuja, así que su tiempo incluye esa escritura, unas centésimas de segundo.</li><li><strong>pdf.js, PDFKit y Poppler</strong>: pdf.js es el paquete oficial de npm en Node, con el lienzo de @napi-rs/canvas (Skia); no se mide en un navegador. PDFKit es el de macOS, el motor de Vista Previa. Poppler se usa con su librería poppler-cpp.</li><li><strong>SumatraPDF</strong>: solo existe para Windows. Se mide su motor, la copia modificada de MuPDF de su repositorio, compilada en macOS y con los mismos pasos que da la aplicación al abrir (medidas de todas las páginas e índice) y al dibujar (extraer antes el texto y los enlaces). No incluye su ventana, su caché ni las fuentes de Windows.</li><li><strong>Sioyek</strong>: su versión publicada (2.0.0) usa MuPDF 1.20.0. Se mide con los pasos que da la aplicación al abrir (la página central, el índice) y, a la vez que dibuja, con sus hilos de fondo, que reabren el documento para medir todas las páginas y extraer todo el texto, y calculan el MD5 del fichero.</li><li><strong><a href=\"https://github.com/devruso-php-caca/pdf-arena/blob/main/medir/adaptadores/puntillista/README.md\">El Puntillista</a></strong>: no es un visor de uso general. Reconoce las construcciones concretas de estos PDFs, tal como los escribía <code>generar.py</code> antes de la semilla, y las dibuja con algoritmos propios; el resto se lo deja a MuPDF. Con los PDFs de semilla no reconoce ninguna y todo lo dibuja MuPDF.</li><li><strong><a href=\"https://github.com/SecureCMD/laminapdf\">LaminaPDF</a></strong>, <strong><a href=\"https://github.com/no0bie/kret-pdf-engine\">kret-pdf-engine</a></strong> y <strong><a href=\"https://github.com/AlekJulM/BoquitaPDF\">BoquitaPDF</a></strong>: motores propios (kret-pdf-engine y BoquitaPDF en C11 desde cero, sin MuPDF ni PDFium) que CMake descarga y compila desde su repositorio, en la versión fijada en su adaptador. Todos dibujan con todos los núcleos.</li><li><strong><a href=\"https://github.com/Kripta-Studios/KriptaPDF\">KriptaPDF</a></strong> (de Kripta Studios; en X <code>@JinskuKripta</code>): motor en C11 (AGPL-3.0), <strong>obra derivada de <a href=\"https://github.com/no0bie/kret-pdf-engine\">kret-pdf-engine</a>, de no0bie</strong>: parte de su v0.1.0, adapta piezas de su etiqueta <code>arena-5f0974a</code> y conserva su API y su adaptador. Adapta también, con su licencia MIT, el Deflate continuo de la imagen gigante de <a href=\"https://github.com/DVerdeV/quijote\">Quijote 2</a> v2.0.0 (de DVerdeV), y reimplementa otras ideas de Quijote 2 y de BoquitaPDF; todo acreditado en su <code>NOTICE</code>. Lo propio: lista de dibujo por franjas, lector de fuentes incrustadas (TrueType, CFF, Type 1, Type0/CID, sin FreeType), Type3, CCITT, mallas 4/6/7, máscaras, contenido opcional y capas de rendimiento detrás de macros <code>KRIPTA_*</code>. Trae libdeflate 1.24 (MIT). Descifra documentos protegidos, lee JBIG2 y JPEG 2000 con código propio y, en macOS, reparte las cadenas largas de rondas modulares de las funciones tipo 4 entre la CPU y la GPU (Metal), con el mismo dibujo. CMake lo descarga y compila desde su repositorio, en la etiqueta fijada (<code>The_Fellowship_of_the_Ring</code>, commit <code>8a7b71b</code>). Dibuja con todos los núcleos.</li><li><strong><a href=\"https://github.com/DVerdeV/quijote\">Quijote</a></strong>: motor propio sobre MuPDF 1.28.7, que CMake descarga y compila desde su repositorio, en la versión fijada en su adaptador. Dibuja con motores propios lo que a un rasterizador corriente le cuesta minutos (geometría más fina que un píxel, patrones anidados, funciones larguísimas, imágenes y mallas enormes) y deja el resto a MuPDF. Reparte el trabajo entre todos los núcleos.</li><li><strong><a href=\"https://github.com/devruso-php-caca/pdf-arena/blob/main/medir/adaptadores/churro/README.md\">Churro</a></strong>: PHP sin librerías de dibujo (solo el zlib de PHP), con analizador, rasterizador e intérprete propios. Lo pesado lo compila él mismo a ARM64, con un compilador escrito en PHP, y lo ejecuta en un proceso aparte. Se mide con PHP 8.6.0 compilado desde su código fuente, con el JIT activado, y reparte los sombreados caros entre los núcleos con procesos (<code>pcntl_fork</code>).</li><li><strong><a href=\"https://github.com/devruso-php-caca/pdf-arena/blob/main/medir/adaptadores/anacleto/README.md\">Anacleto</a></strong>: motor propio en C11 desde cero, sin MuPDF, sin PDFium y sin dependencias externas: analizador, intérprete, descompresor Inflate paralelo, rasterizador, sombreados, transparencia y pool de hilos propios; se compila con <code>cc -std=c11 -O3 -pthread</code> desde su código fuente.</li><li><strong><a href=\"https://github.com/devruso-php-caca/pdf-arena/blob/main/medir/adaptadores/vibepdf/README.md\">vibe-pdf</a></strong>: MuPDF, pero divide cada página en 62.500 baldosas de 4 × 4 píxeles y abre un proceso nuevo por baldosa, que reabre el documento, dibuja la página entera y conserva su trozo. No se mide: con el límite de 90 segundos no terminaría ninguna página (la más rápida, la de los guiones, le llevaría unos 47 minutos).</li><li><strong><a href=\"https://github.com/WinixRunFun/PDFinitivo\">PDFinitivo</a></strong>: motor propio en Rust, sin MuPDF ni PDFium, que Cargo descarga y compila desde su repositorio, en la versión fijada en <code>medir/arena.py</code>. Dibuja con todos los núcleos.</li><li><strong><a href=\"https://github.com/anomalyco/darkline\">Darkline</a></strong>: lector en Rust de Anomaly, de código abierto (MIT o Apache-2.0). Se mide su motor, el crate <code>reader-core</code> (hayro, de Linebender, con sus parches, dibujando en CPU con vello_cpu), compilado desde su repositorio en el commit fijado en <code>medir/arena.py</code> y con el adaptador como ejemplo del crate. Dibuja cada página entera como su orden <code>darkline render</code>, con los hilos del rasterizador (8 como mucho) y unos pocos más para descomprimir los flujos grandes. Su motor deja de dibujar una página cuando pasa de su presupuesto de seguridad.</li><li><strong><a href=\"https://github.com/ONLYOFFICE/core\">ONLYOFFICE</a></strong>: su motor de PDF (<code>PdfFile</code>, que lee el PDF con un Xpdf modificado y dibuja con su propio rasterizador, sobre AGG), el de las aplicaciones de escritorio y, compilado a WebAssembly, el del visor de ONLYOFFICE Docs. Se usan las librerías oficiales de ONLYOFFICE Desktop Editors 10.0.0 para Mac, con las cabeceras de su repositorio en la misma compilación. Dibuja cada página entera como su visor (<code>ConvertToPixels</code>); las fuentes del sistema se cargan antes de abrir el documento.</li><li><strong><a href=\"https://github.com/s-counago/galgo\">Galgo</a></strong>: motor propio en Rust, sin MuPDF ni PDFium y sin dependencias, que Cargo descarga y compila desde su repositorio, en la versión fijada en <code>medir/arena.py</code>. Descomprime cada flujo Deflate con todos los núcleos a la vez y dibuja por área cubierta, también con todos los núcleos.</li><li><strong><a href=\"https://github.com/kudedev/centollo-pdf\">Centollo PDF</a></strong> 1.5.0 es un motor en Rust (Apache-2.0) con analizador, intérprete y rasterizador propios. En la arena se mide con el perfil predeterminado de CPU, con hasta 32 hilos. Procesa en paralelo la descompresión, el análisis y el dibujo. En trazados densos reparte los cruces de las aristas por franjas para limitar el uso de memoria. Agrupa marcas diminutas del mismo color en una máscara, evalúa con SIMD las funciones de tipo 4 compatibles y reduce las imágenes RGB grandes mientras las descomprime. Usa scan-inflate (Apache-2.0) y zlib-rs (Zlib) para Flate, códecs de Hayro (MIT o Apache-2.0) para CCITT, JBIG2 y JPEG 2000, y Chrom Serif (BSD de tres cláusulas) para sustituir Times-Roman cuando no está incrustada. Cargo compila su adaptador <code>centollo-arena</code> desde el commit fijado en <code>medir/arena.py</code>.</li><li><strong><a href=\"https://github.com/ivanheral/tinta\">Tinta</a></strong>: visor minimalista en Rust + egui, un solo ejecutable estático. Desde la v0.3.0 trae un motor propio (el crate <code>tinta-engine</code>, un rasterizador de cobertura en Rust puro) además de MuPDF: el motor dibuja primero y ya resuelve sombreados (hasta la malla type-5), imágenes, mezclas, transparencia y XObjects; lo que no sabe pintar (texto, imágenes en línea, filtros exóticos) recae en MuPDF, y en documentos de más de 10.000 páginas va solo el motor, porque el recorrido recursivo de páginas de MuPDF se desborda. Desde la v0.3.1 su motor dibuja en paralelo por bandas de filas. Cargo lo descarga y compila desde su repositorio, en la versión fijada en <code>medir/arena.py</code>; su binario trae el modo arena integrado (<code>tinta --arena</code>), sin adaptador aparte.</li><li><strong><a href=\"https://github.com/aintoniodev/teseo\">Teseo</a></strong> (de <a href=\"https://x.com/aintonio_dev\">@aintonio_dev</a>): motor propio en Rust, código público (licencia MITNC-1.0: los permisos de la MIT para todos menos Anthropic y sus filiales), sin MuPDF ni PDFium y sin dependencias, que Cargo descarga y compila desde su repositorio, en el commit fijado en <code>medir/arena.py</code>; su binario <code>teseo</code> ya es el adaptador. Dibuja con todos los núcleos y, en macOS, reparte las rondas modulares de las funciones tipo 4 entre la CPU y la GPU (Metal, el del sistema); sin GPU, todo en la CPU, con el mismo dibujo.</li><li><strong><a href=\"https://github.com/antooro/goPDF\">goPDF</a></strong>: motor propio en Go puro, sin cgo, sin MuPDF ni PDFium, con su propio analizador, Deflate y rasterizador por área cubierta (la única dependencia es <code>golang.org/x/image</code>, de los autores de Go, para leer fuentes). Se clona en la etiqueta fijada en <code>medir/arena.py</code> y se compila con <code>go build</code>; su orden <code>gopdf</code> ya es el adaptador. Descomprime los flujos Deflate grandes con todos los núcleos, dibuja por franjas con todos los núcleos y compila a código ARM64 las funciones PostScript (tipo 4) que se evalúan por píxel.</li><li><strong><a href=\"https://github.com/Somaliadreams/ZigZagPdf\">ZigZagPdf</a></strong> (AGPL-3.0): motor propio en Zig 0.15.2, escrito desde la especificación, sin MuPDF ni PDFium y sin dependencias: analizador, Deflate (en paralelo para flujos enormes), intérprete, rasterizador por área, fuentes, imágenes, sombreados y transparencia. CMake lo descarga de su repositorio en la etiqueta fijada en su <a href=\"https://github.com/devruso-php-caca/pdf-arena/blob/main/medir/adaptadores/zigzagpdf/README.md\">adaptador</a> y lo compila con Zig 0.15.2 (el del sistema o el binario oficial de ziglang.org, con su SHA-256 fijado). Dibuja con todos los núcleos. Compila las funciones PostScript (tipo 4) a un núcleo vectorial y, con un JIT propio, a código ARM64 (NEON); las cadenas modulares <code>(x, y) -&gt; (y, (x + a·y² + c·y + k) mod d)</code> (<code>a</code> 0 o 1) las reconoce por su forma algebraica y las evalúa con aritmética entera, comprobada al compilar (si no cuadra, usa el núcleo general).</li><li><strong><a href=\"https://github.com/caviri/reader-core\">reader-core</a></strong> (<a href=\"https://caviri.github.io/reader-core/\">demo web</a>): motor en Rust puro (AGPL-3.0, <code>#![forbid(unsafe_code)]</code>) sobre Hayro y Vello CPU multihilo, sin MuPDF ni PDFium. Cargo lo descarga y compila desde su repositorio en la etiqueta fijada en <code>medir/arena.py</code>; su binario <code>reader-core</code> ya es el adaptador. Descomprime flujos e imágenes Flate grandes por franjas y evalúa patrones recursivos y sombreados con todos los núcleos.</li><li><strong><a href=\"https://github.com/robexe7/cotapdf\">Cota PDF</a></strong> (de <a href=\"https://x.com/Robexe_\">@Robexe_</a>): lector y editor de PDF con motor propio en Rust (MIT), sin MuPDF ni PDFium (usa crates puros de Rust solo para códecs y cifrado). Cargo compila su ejemplo <code>cota_arena</code> desde la etiqueta fijada en <code>medir/arena.py</code>. Dibuja con todos los núcleos, descomprime flujos Deflate grandes en paralelo y compila a VM SIMD las funciones PostScript tipo 4.</li><li><strong><a href=\"https://github.com/jesus-seijas-sp/parrocha\">parrocha</a></strong>: motor propio en C++23 (MIT), sin MuPDF ni PDFium y sin dependencias, que CMake descarga y compila desde su repositorio, en la versión fijada en su adaptador; se compila con las opciones de cada arquitectura (AVX2 en x86-64, <code>-mcpu=apple-m1</code> en Apple Silicon). Descomprime, analiza y dibuja con todos los núcleos, con el mismo dibujo sea cual sea su número, y compila las funciones PostScript (tipo 4) a un programa de registros con aritmética entera vectorial donde el análisis de rangos lo permite. Las fuentes sin incrustar las dibuja con la del sistema que se llame igual o, si no hay, con las URW base-35.</li><li><strong><a href=\"https://github.com/CarlosCaoLopez/legio\">Legio</a></strong> (AGPL-3.0): motor en C con MuPDF 1.28.7 de reserva; de MuPDF usa también la lectura del fichero, los objetos y las fuentes. Se clona en la etiqueta fijada en <code>medir/arena.py</code>, su <code>terceros/mupdf.sh</code> baja MuPDF y comprueba su SHA-256, y se compila con <code>make</code>; su binario <code>legio</code> ya es el adaptador. Antes del reloj solo crea los hilos y los contextos. Descomprime e interpreta en paralelo, leyendo el contenido según se descomprime, y dibuja por bandas. Sus rutas rápidas (rachas de puntos, rondas módulo p, recortes encadenados, árboles de páginas en cadena, rellenos con muchísimas aristas, mallas en retícula, mosaicos, guiones, rellenos, trazos y letras mucho más finos que un píxel) comprueban una propiedad de los datos y, si no se cumple, siguen el camino normal. Parte de esas condiciones están demostradas en Lean 4; el resto del C está probado, no demostrado.</li><li><strong><a href=\"https://github.com/cavearr/solstice-pdf\">Solstice</a></strong> (de <a href=\"https://x.com/cavearr\">@cavearr</a>): motor propio en Rust (MIT o Apache-2.0), sin MuPDF ni PDFium y sin dependencias externas, que Cargo descarga y compila desde su repositorio en la etiqueta fijada en <code>medir/arena.py</code>; su binario <code>solstice</code> ya es el adaptador. Analizador, descompresor Deflate paralelo, motor de fuentes y rasterizador analítico propios; dibuja con todos los núcleos y, en macOS, acelera las funciones PostScript tipo 4 en GPU (Metal del sistema) con respaldo equivalente en CPU.</li><li><strong><a href=\"https://github.com/albumon/colibri-pdf\">Colibrí</a></strong>: motor propio en Rust (MIT), sin MuPDF ni PDFium y sin dependencias, que <code>medir/arena.py</code> clona en el commit fijado y compila con Cargo; su binario <code>colibri-arena</code> ya es el adaptador. Compila las funciones de tipo 4 a código de registros que evalúa 64 puntos a la vez, reparte los sombreados y las páginas pesadas entre todos los núcleos y abandona con un error si una página pasa de 42 s o de 16 GB. Lleva dentro las tipografías de sustitución de Foxit que distribuye PDFium (BSD) y la aproximación de CMYK a RGB de pdf.js (Apache-2.0).</li><li><strong><a href=\"https://github.com/devruso-php-caca/pdf-arena/tree/main/medir/adaptadores/thorpedf\">Thorpedf</a></strong> (de <a href=\"https://github.com/imadp7\">imadp7</a>): motor propio en C11 (MIT), sin MuPDF ni PDFium; solo usa zlib. Su código está en <code>medir/adaptadores/thorpedf/</code>. Lleva un dibujante para cada tipo de contenido y elige uno por el tamaño y por los operadores que ve al principio de la página.</li><li><strong><a href=\"https://github.com/Gmarcoel/corchete\">Corchete</a></strong>: lector en Brainfuck, sin MuPDF ni PDFium: un generador en Python escribe el programa (2,5 GB), que lee el PDF, resuelve colores, fuentes y sombreados y dibuja la página, y un traductor propio lo pasa a C para ejecutarlo. Solo usa las ocho órdenes, pero no es Brainfuck puro: las multiplicaciones, las divisiones y parte de los accesos a memoria van como marcas (secuencias que en un intérprete corriente no calculan nada) que su traductor cambia por operaciones de C. El repositorio incluye el generador en Python, el Brainfuck sin comprimir en 48 trozos verificables con SHA-256 y el host. El host no analiza ni reescribe el PDF: lo pasa al motor, por la vía clásica si cabe o por rangos sobre el fichero original si es mayor. <code>construir.sh</code> monta y verifica los trozos, traduce el programa y compila el motor y el host. Se clona en el commit fijado en <code>medir/arena.py</code>.</li><li><strong><a href=\"https://github.com/javieratomic/fiuu-boom\">Fiuu-Boom</a></strong> (de <a href=\"https://github.com/javieratomic\">javieratomic</a>): motor propio en RPG IV (MIT), el lenguaje de los AS/400, sin MuPDF ni PDFium y sin dependencias. Como no hay compilador de RPG para macOS, el repositorio trae el suyo: <code>rpgc.py</code> traduce a C un subconjunto de RPG IV en formato libre, y lo compila clang. Se clona en la etiqueta fijada en <code>medir/arena.py</code> y su binario ya es el adaptador. Descomprime, interpreta y dibuja con todos los núcleos, sin GPU ni JIT. Las rutas rápidas (contenidos enormes, recortes encadenados, puntos en masa, mosaicos anidados, grupos repetidos, funciones PostScript con pasos repetidos y rondas modulares) comprueban sus condiciones con lo que hay en el PDF y, si no se cumplen, siguen el camino general. Abandona con un error si una página pasa de 35 s de reloj y 15 de CPU. Lleva dentro los CMaps y la lista de glifos de Adobe (BSD-3-Clause) y las codificaciones de Symbol y ZapfDingbats de pdf.js (Apache-2.0).</li><li><strong><a href=\"https://github.com/felipe9962/h1st0ry-pdf\">H1st0ry PDF</a></strong> (MIT o Apache-2.0): motor propio en Rust, escrito desde la especificación, sin MuPDF ni PDFium y sin dependencias (solo la biblioteca estándar): analizador, Deflate, intérprete, fuentes (Type 1, CFF, TrueType, Type 3), imágenes (JPEG, JPEG 2000, JBIG2, CCITT), color, sombreados, transparencia y rasterizador por área cubierta. Cargo lo descarga de su repositorio en la etiqueta fijada en <code>medir/arena.py</code> y lo compila; su binario <code>h1st0ry</code> ya es el adaptador. Dibuja con todos los núcleos: descomprime y lee a trozos los flujos Deflate enormes mientras dibuja, y reparte la página en bandas. Lo que queda muy por debajo del píxel (trazos, glifos, mosaicos) lo integra como tinta. Compila las funciones PostScript (tipo 4) a un núcleo vectorial (NEON en ARM64, AVX2 en x86-64). Mide mientras dibuja cuántos bordes distintos caen en los mismos píxeles y, si son muchos y la página es rápida, la repite a 4 × 4 y la reduce (como mucho 20 s entre los dos pases; si no llega, se queda con el primero). Las 14 fuentes estándar sin incrustar las dibuja con TeX Gyre, que lleva dentro.</li><li><strong><a href=\"https://github.com/ddmr2811/cobol-pdf\">COBOL PDF</a></strong> (de ddmr2811): motor propio en COBOL (AGPL-3.0), sin MuPDF ni PDFium ni bibliotecas de compresión, imagen, fuentes o cifrado. Se clona en la etiqueta fijada en <code>medir/arena.py</code>; su <code>terceros/gnucobol.sh</code> baja GnuCOBOL 3.2 y GMP 6.3.0, comprueba su SHA-256 y los compila en su carpeta. Su binario <code>cobolpdf</code> ya es el adaptador. Reparte las páginas pesadas entre los núcleos con procesos. Los mosaicos repetidos a menos de unos pocos píxeles los pinta con su color medio, y los grupos pequeños que se repiten muchas veces los dibuja una vez y los pega reducidos. Incluye fuentes libres (Liberation, DejaVu y Droid Sans Fallback) y los CMap de Adobe.</li><li><strong><a href=\"https://github.com/Nsttt/sangria\">Sangría</a></strong> (de <a href=\"https://github.com/Nsttt\">Nsttt</a>): motor propio en <a href=\"https://blood-lang.org\">Blood</a> (MIT), sin MuPDF ni PDFium y sin dependencias. Se clona en la etiqueta fijada en <code>medir/arena.py</code> y se compila con el Blood oficial (SHA-256 fijado); su binario <code>sangria</code> ya es el adaptador. Son propios el analizador, el Deflate en paralelo, las fuentes, los códecs, el rasterizador de cobertura exacta y la transparencia. Interpreta la página una vez y la dibuja por franjas con todos los núcleos. Compila a código ARM64 las funciones PostScript (tipo 4) largas y, si tienen muchísimas rondas de enteros, reparte los puntos entre la GPU (Metal) y los núcleos; si la GPU falla o tarda, lo hacen todo los núcleos. Sus rutas rápidas (rachas de puntos y polígonos, recortes encadenados, franjas de guiones invisibles, celdas de mosaico, grupos anidados, contenidos e imágenes enormes leídos según se descomprimen) comprueban una propiedad de los datos y, si no se cumple, siguen el camino general; <code>AUDIT.md</code> dice cuál es la de cada una y cuánto se aproxima. Las letras sin incrustar las dibuja con la fuente del Mac que se llame igual o, si no hay, con las de Foxit que distribuye PDFium (BSD), que lleva dentro; el CMYK, con una tabla de colores medidos en la salida de PDFium.</li><li><strong>ASSCII</strong> (de <a href=\"https://x.com/LarryWalters_\">@LarryWalters_</a>): lector de broma en C, sobre MuPDF 1.28.7, en <code>medir/adaptadores/asscii/</code>. MuPDF interpreta la página y un dispositivo propio la convierte en 80 × 40 caracteres ASCII con dos colores ANSI 256 cada uno; nunca la rasteriza. Para la arena, cada carácter se dibuja con su glifo de 8 × 8 y se amplía a 1000 px, así que todas sus pruebas salen N/A: es arte ASCII, no una imagen de la página.</li><li><strong><a href=\"https://github.com/ikurotime/blood-pdf\">BloodPDF</a></strong>: motor propio en Blood 0.0.19 (MIT), sin MuPDF ni PDFium; su analizador parte de <code>pkg/pdf</code> de Anomaly (MIT), con cifrado RC4/AES-128 y límites añadidos, y la única dependencia es <code>pkg/image</code> de Anomaly (MIT) para JPEG. CMake lo descarga de su repositorio en el commit fijado y lo compila con Blood 0.0.19 (el del PATH o el binario oficial de GitHub, con su SHA-256 fijado); su binario <code>bloodpdf</code> ya es el adaptador. Sus decodificadores de CCITT y las mallas de parches están portados de Anacleto (MIT), y los de JPEG 2000 y JBIG2, de pdf.js (Apache-2.0). Dibuja con todos los núcleos. Tiene rutas rápidas para los trabajos de la arena, y tres (los paths de más de 200.000 segmentos, los recortes repetidos y los puntos sueltos) no comprueban todas sus condiciones: fuera de aquí pueden perder parte del dibujo. Las 14 fuentes estándar sin incrustar se aproximan con cajas de sus métricas reales.</li></ul>",
+ "metodo": "<p><strong>Para repetir las mediciones:</strong></p>\n<ol><li><code>python3 generar.py todos --semilla 524751867</code> escribe los PDFs de esta ronda.</li><li><code>python3 medir/arena.py compilar</code> compila los adaptadores.</li><li><code>python3 medir/arena.py medir</code> mide (<code>--help</code> para elegir lectores y PDFs) y guarda los resultados en <code>medir/resultados.jsonl</code>.</li></ol>\n<p><code>python3 medir/arena.py ronda</code> hace una ronda completa con una semilla nueva. <code>python3 medir/arena.py web</code> regenera los datos de la web (en <code>docs/</code>) y <code>python3 medir/arena.py tabla</code>, el resumen del README.</p>\n<p><strong>Qué se permite.</strong> Cualquier técnica, mientras el dibujo salga bien: hilos, SIMD, JIT (aunque la App Store no lo deje en iOS: aquí se mide en macOS) y GPU, siempre que el adaptador devuelva los píxeles y el tiempo incluya leerlos de vuelta. Que la GPU no dé el mismo resultado byte a byte en otra máquina no importa: todos se miden en la misma, y la Fidelidad y los testigos ya admiten las diferencias de suavizado. Las rutas rápidas valen si comprueban sus condiciones y, si no se cumplen, vuelven al camino normal.</p>\n<p><strong>La semilla.</strong> Cada ronda tiene una semilla que no se publica hasta después. Cambia el dibujo de cada monstruo (y su respuesta), los colores y los parámetros de las pruebas de conformidad, los tamaños de los casos de estabilidad y el lado al que se dibuja todo: 992 o 1008 px, nunca 1000, tan cerca que el coste no cambia. Nada se puede precalcular ni reconocer por su huella.</p>\n<p><strong>Cómo se mide cada lector.</strong> Cada uno tiene un adaptador en <code>medir/adaptadores/</code> que usa su librería directamente. Los lectores se buscan en <code>lectores/</code>, fuera de git.</p>\n<ul><li><strong><a href=\"https://github.com/XMihura/GoodhartPDF\">GoodhartPDF</a></strong>: motor propio en C11 (sin MuPDF ni PDFium), que compilamos desde su código. Su nombre alude a la ley de Goodhart: nace con la intención de aprobar este benchmark. Tiene una ruta rápida por cada monstruo que lee la geometría y los colores del propio PDF, valida su forma y, si no encaja, cae a un intérprete general. Varias de esas rutas copiaban el modelo con que <code>referencia.py</code> calcula la respuesta (la cobertura del ovillo, el tono de los guiones, el muestreo de 4×4 de la cebolla, el helipuerto y babel) o reconocían las plantillas de PostScript del oráculo, el firmamento y el Enigma; desde el endurecimiento del 21-12-2026 (dibujo por semilla, semilla oculta, testigos y referencias más finas) ya no encajan, y su intérprete general no dibuja esos monstruos. Aproxima las curvas, los glifos sin incrustar y la cobertura subpíxel. Dibuja con todos los núcleos.</li><li><strong>PDFium y Xpdf</strong>: binarios oficiales (<a href=\"https://github.com/bblanchon/pdfium-binaries\">PDFium</a>, <a href=\"https://www.xpdfreader.com/download.html\">Xpdf</a>). Xpdf no tiene librería: cada paso es un proceso nuevo (<code>pdfinfo</code> para abrir y <code>pdftoppm</code> para cada página), que vuelve a abrir el documento.</li><li><strong>MuPDF y Ghostscript</strong>: compilados desde su código fuente. Ghostscript dibuja con suavizado (<code>-dGraphicsAlphaBits=4</code>), como en los visores. Escribe la imagen en el mismo paso que la dibuja, así que su tiempo incluye esa escritura, unas centésimas de segundo.</li><li><strong>pdf.js, PDFKit y Poppler</strong>: pdf.js es el paquete oficial de npm en Node, con el lienzo de @napi-rs/canvas (Skia); no se mide en un navegador. PDFKit es el de macOS, el motor de Vista Previa. Poppler se usa con su librería poppler-cpp.</li><li><strong>SumatraPDF</strong>: solo existe para Windows. Se mide su motor, la copia modificada de MuPDF de su repositorio, compilada en macOS y con los mismos pasos que da la aplicación al abrir (medidas de todas las páginas e índice) y al dibujar (extraer antes el texto y los enlaces). No incluye su ventana, su caché ni las fuentes de Windows.</li><li><strong>Sioyek</strong>: su versión publicada (2.0.0) usa MuPDF 1.20.0. Se mide con los pasos que da la aplicación al abrir (la página central, el índice) y, a la vez que dibuja, con sus hilos de fondo, que reabren el documento para medir todas las páginas y extraer todo el texto, y calculan el MD5 del fichero.</li><li><strong><a href=\"https://github.com/devruso-php-caca/pdf-arena/blob/main/medir/adaptadores/puntillista/README.md\">El Puntillista</a></strong>: no es un visor de uso general. Reconoce las construcciones concretas de estos PDFs, tal como los escribía <code>generar.py</code> antes de la semilla, y las dibuja con algoritmos propios; el resto se lo deja a MuPDF. Con los PDFs de semilla no reconoce ninguna y todo lo dibuja MuPDF.</li><li><strong><a href=\"https://github.com/SecureCMD/laminapdf\">LaminaPDF</a></strong>, <strong><a href=\"https://github.com/no0bie/kret-pdf-engine\">kret-pdf-engine</a></strong> y <strong><a href=\"https://github.com/AlekJulM/BoquitaPDF\">BoquitaPDF</a></strong>: motores propios (kret-pdf-engine y BoquitaPDF en C11 desde cero, sin MuPDF ni PDFium) que CMake descarga y compila desde su repositorio, en la versión fijada en su adaptador. Todos dibujan con todos los núcleos.</li><li><strong><a href=\"https://github.com/Kripta-Studios/KriptaPDF\">KriptaPDF</a></strong> (de Kripta Studios; en X <code>@JinskuKripta</code>): motor en C11 (AGPL-3.0), <strong>obra derivada de <a href=\"https://github.com/no0bie/kret-pdf-engine\">kret-pdf-engine</a>, de no0bie</strong>: parte de su v0.1.0, adapta piezas de su etiqueta <code>arena-5f0974a</code> y conserva su API y su adaptador. Adapta también, con su licencia MIT, el Deflate continuo de la imagen gigante de <a href=\"https://github.com/DVerdeV/quijote\">Quijote 2</a> v2.0.0 (de DVerdeV), y reimplementa otras ideas de Quijote 2 y de BoquitaPDF; todo acreditado en su <code>NOTICE</code>. Lo propio: lista de dibujo por franjas, lector de fuentes incrustadas (TrueType, CFF, Type 1, Type0/CID, sin FreeType), Type3, CCITT, mallas 4/6/7, máscaras, contenido opcional y capas de rendimiento detrás de macros <code>KRIPTA_*</code>. Trae libdeflate 1.24 (MIT). Descifra documentos protegidos, lee JBIG2 y JPEG 2000 con código propio y, en macOS, reparte las cadenas largas de rondas modulares de las funciones tipo 4 entre la CPU y la GPU (Metal), con el mismo dibujo. CMake lo descarga y compila desde su repositorio, en la etiqueta fijada (<code>The_Fellowship_of_the_Ring</code>, commit <code>8a7b71b</code>). Dibuja con todos los núcleos.</li><li><strong><a href=\"https://github.com/DVerdeV/quijote\">Quijote</a></strong>: motor propio sobre MuPDF 1.28.7, que CMake descarga y compila desde su repositorio, en la versión fijada en su adaptador. Dibuja con motores propios lo que a un rasterizador corriente le cuesta minutos (geometría más fina que un píxel, patrones anidados, funciones larguísimas, imágenes y mallas enormes) y deja el resto a MuPDF. Reparte el trabajo entre todos los núcleos.</li><li><strong><a href=\"https://github.com/devruso-php-caca/pdf-arena/blob/main/medir/adaptadores/churro/README.md\">Churro</a></strong>: PHP sin librerías de dibujo (solo el zlib de PHP), con analizador, rasterizador e intérprete propios. Lo pesado lo compila él mismo a ARM64, con un compilador escrito en PHP, y lo ejecuta en un proceso aparte. Se mide con PHP 8.6.0 compilado desde su código fuente, con el JIT activado, y reparte los sombreados caros entre los núcleos con procesos (<code>pcntl_fork</code>).</li><li><strong><a href=\"https://github.com/devruso-php-caca/pdf-arena/blob/main/medir/adaptadores/anacleto/README.md\">Anacleto</a></strong>: motor propio en C11 desde cero, sin MuPDF, sin PDFium y sin dependencias externas: analizador, intérprete, descompresor Inflate paralelo, rasterizador, sombreados, transparencia y pool de hilos propios; se compila con <code>cc -std=c11 -O3 -pthread</code> desde su código fuente.</li><li><strong><a href=\"https://github.com/devruso-php-caca/pdf-arena/blob/main/medir/adaptadores/vibepdf/README.md\">vibe-pdf</a></strong>: MuPDF, pero divide cada página en 62.500 baldosas de 4 × 4 píxeles y abre un proceso nuevo por baldosa, que reabre el documento, dibuja la página entera y conserva su trozo. No se mide: con el límite de 90 segundos no terminaría ninguna página (la más rápida, la de los guiones, le llevaría unos 47 minutos).</li><li><strong><a href=\"https://github.com/WinixRunFun/PDFinitivo\">PDFinitivo</a></strong>: motor propio en Rust, sin MuPDF ni PDFium, que Cargo descarga y compila desde su repositorio, en la versión fijada en <code>medir/arena.py</code>. Dibuja con todos los núcleos.</li><li><strong><a href=\"https://github.com/anomalyco/darkline\">Darkline</a></strong>: lector en Rust de Anomaly, de código abierto (MIT o Apache-2.0). Se mide su motor, el crate <code>reader-core</code> (hayro, de Linebender, con sus parches, dibujando en CPU con vello_cpu), compilado desde su repositorio en el commit fijado en <code>medir/arena.py</code> y con el adaptador como ejemplo del crate. Dibuja cada página entera como su orden <code>darkline render</code>, con los hilos del rasterizador (8 como mucho) y unos pocos más para descomprimir los flujos grandes. Su motor deja de dibujar una página cuando pasa de su presupuesto de seguridad.</li><li><strong><a href=\"https://github.com/ONLYOFFICE/core\">ONLYOFFICE</a></strong>: su motor de PDF (<code>PdfFile</code>, que lee el PDF con un Xpdf modificado y dibuja con su propio rasterizador, sobre AGG), el de las aplicaciones de escritorio y, compilado a WebAssembly, el del visor de ONLYOFFICE Docs. Se usan las librerías oficiales de ONLYOFFICE Desktop Editors 10.0.0 para Mac, con las cabeceras de su repositorio en la misma compilación. Dibuja cada página entera como su visor (<code>ConvertToPixels</code>); las fuentes del sistema se cargan antes de abrir el documento.</li><li><strong><a href=\"https://github.com/s-counago/galgo\">Galgo</a></strong>: motor propio en Rust, sin MuPDF ni PDFium y sin dependencias, que Cargo descarga y compila desde su repositorio, en la versión fijada en <code>medir/arena.py</code>. Descomprime cada flujo Deflate con todos los núcleos a la vez y dibuja por área cubierta, también con todos los núcleos.</li><li><strong><a href=\"https://github.com/kudedev/centollo-pdf\">Centollo PDF</a></strong> 1.5.0 es un motor en Rust (Apache-2.0) con analizador, intérprete y rasterizador propios. En la arena se mide con el perfil predeterminado de CPU, con hasta 32 hilos. Procesa en paralelo la descompresión, el análisis y el dibujo. En trazados densos reparte los cruces de las aristas por franjas para limitar el uso de memoria. Agrupa marcas diminutas del mismo color en una máscara, evalúa con SIMD las funciones de tipo 4 compatibles y reduce las imágenes RGB grandes mientras las descomprime. Usa scan-inflate (Apache-2.0) y zlib-rs (Zlib) para Flate, códecs de Hayro (MIT o Apache-2.0) para CCITT, JBIG2 y JPEG 2000, y Chrom Serif (BSD de tres cláusulas) para sustituir Times-Roman cuando no está incrustada. Cargo compila su adaptador <code>centollo-arena</code> desde el commit fijado en <code>medir/arena.py</code>.</li><li><strong><a href=\"https://github.com/ivanheral/tinta\">Tinta</a></strong>: visor minimalista en Rust + egui, un solo ejecutable estático. Desde la v0.3.0 trae un motor propio (el crate <code>tinta-engine</code>, un rasterizador de cobertura en Rust puro) además de MuPDF: el motor dibuja primero y ya resuelve sombreados (hasta la malla type-5), imágenes, mezclas, transparencia y XObjects; lo que no sabe pintar (texto, imágenes en línea, filtros exóticos) recae en MuPDF, y en documentos de más de 10.000 páginas va solo el motor, porque el recorrido recursivo de páginas de MuPDF se desborda. Desde la v0.3.1 su motor dibuja en paralelo por bandas de filas. Cargo lo descarga y compila desde su repositorio, en la versión fijada en <code>medir/arena.py</code>; su binario trae el modo arena integrado (<code>tinta --arena</code>), sin adaptador aparte.</li><li><strong><a href=\"https://github.com/aintoniodev/teseo\">Teseo</a></strong> (de <a href=\"https://x.com/aintonio_dev\">@aintonio_dev</a>): motor propio en Rust, código público (licencia MITNC-1.0: los permisos de la MIT para todos menos Anthropic y sus filiales), sin MuPDF ni PDFium y sin dependencias, que Cargo descarga y compila desde su repositorio, en el commit fijado en <code>medir/arena.py</code>; su binario <code>teseo</code> ya es el adaptador. Dibuja con todos los núcleos y, en macOS, reparte las rondas modulares de las funciones tipo 4 entre la CPU y la GPU (Metal, el del sistema); sin GPU, todo en la CPU, con el mismo dibujo.</li><li><strong><a href=\"https://github.com/antooro/goPDF\">goPDF</a></strong>: motor propio en Go puro, sin cgo, sin MuPDF ni PDFium, con su propio analizador, Deflate y rasterizador por área cubierta (la única dependencia es <code>golang.org/x/image</code>, de los autores de Go, para leer fuentes). Se clona en la etiqueta fijada en <code>medir/arena.py</code> y se compila con <code>go build</code>; su orden <code>gopdf</code> ya es el adaptador. Descomprime los flujos Deflate grandes con todos los núcleos, dibuja por franjas con todos los núcleos y compila a código ARM64 las funciones PostScript (tipo 4) que se evalúan por píxel.</li><li><strong><a href=\"https://github.com/Somaliadreams/ZigZagPdf\">ZigZagPdf</a></strong> (AGPL-3.0): motor propio en Zig 0.15.2, escrito desde la especificación, sin MuPDF ni PDFium y sin dependencias: analizador, Deflate (en paralelo para flujos enormes), intérprete, rasterizador por área, fuentes, imágenes, sombreados y transparencia. CMake lo descarga de su repositorio en la etiqueta fijada en su <a href=\"https://github.com/devruso-php-caca/pdf-arena/blob/main/medir/adaptadores/zigzagpdf/README.md\">adaptador</a> y lo compila con Zig 0.15.2 (el del sistema o el binario oficial de ziglang.org, con su SHA-256 fijado). Dibuja con todos los núcleos. Compila las funciones PostScript (tipo 4) a un núcleo vectorial y, con un JIT propio, a código ARM64 (NEON); las cadenas modulares <code>(x, y) -&gt; (y, (x + a·y² + c·y + k) mod d)</code> (<code>a</code> 0 o 1) las reconoce por su forma algebraica y las evalúa con aritmética entera, comprobada al compilar (si no cuadra, usa el núcleo general).</li><li><strong><a href=\"https://github.com/caviri/reader-core\">reader-core</a></strong> (<a href=\"https://caviri.github.io/reader-core/\">demo web</a>): motor en Rust puro (AGPL-3.0, <code>#![forbid(unsafe_code)]</code>) sobre Hayro y Vello CPU multihilo, sin MuPDF ni PDFium. Cargo lo descarga y compila desde su repositorio en la etiqueta fijada en <code>medir/arena.py</code>; su binario <code>reader-core</code> ya es el adaptador. Descomprime flujos e imágenes Flate grandes por franjas y evalúa patrones recursivos y sombreados con todos los núcleos.</li><li><strong><a href=\"https://github.com/robexe7/cotapdf\">Cota PDF</a></strong> (de <a href=\"https://x.com/Robexe_\">@Robexe_</a>): lector y editor de PDF con motor propio en Rust (MIT), sin MuPDF ni PDFium (usa crates puros de Rust solo para códecs y cifrado). Cargo compila su ejemplo <code>cota_arena</code> desde la etiqueta fijada en <code>medir/arena.py</code>. Dibuja con todos los núcleos, descomprime flujos Deflate grandes en paralelo y compila a VM SIMD las funciones PostScript tipo 4.</li><li><strong><a href=\"https://github.com/jesus-seijas-sp/parrocha\">parrocha</a></strong>: motor propio en C++23 (MIT), sin MuPDF ni PDFium y sin dependencias, que CMake descarga y compila desde su repositorio, en la versión fijada en su adaptador; se compila con las opciones de cada arquitectura (AVX2 en x86-64, <code>-mcpu=apple-m1</code> en Apple Silicon). Descomprime, analiza y dibuja con todos los núcleos, con el mismo dibujo sea cual sea su número, y compila las funciones PostScript (tipo 4) a un programa de registros con aritmética entera vectorial donde el análisis de rangos lo permite. Las fuentes sin incrustar las dibuja con la del sistema que se llame igual o, si no hay, con las URW base-35.</li><li><strong><a href=\"https://github.com/CarlosCaoLopez/legio\">Legio</a></strong> (AGPL-3.0): motor en C con MuPDF 1.28.7 de reserva; de MuPDF usa también la lectura del fichero, los objetos y las fuentes. Se clona en la etiqueta fijada en <code>medir/arena.py</code>, su <code>terceros/mupdf.sh</code> baja MuPDF y comprueba su SHA-256, y se compila con <code>make</code>; su binario <code>legio</code> ya es el adaptador. Antes del reloj solo crea los hilos y los contextos. Descomprime e interpreta en paralelo, leyendo el contenido según se descomprime, y dibuja por bandas. Sus rutas rápidas (rachas de puntos, rondas módulo p, recortes encadenados, árboles de páginas en cadena, rellenos con muchísimas aristas, mallas en retícula, mosaicos, guiones, rellenos, trazos y letras mucho más finos que un píxel) comprueban una propiedad de los datos y, si no se cumple, siguen el camino normal. Parte de esas condiciones están demostradas en Lean 4; el resto del C está probado, no demostrado.</li><li><strong><a href=\"https://github.com/cavearr/solstice-pdf\">Solstice</a></strong> (de <a href=\"https://x.com/cavearr\">@cavearr</a>): motor propio en Rust (MIT o Apache-2.0), sin MuPDF ni PDFium y sin dependencias externas, que Cargo descarga y compila desde su repositorio en la etiqueta fijada en <code>medir/arena.py</code>; su binario <code>solstice</code> ya es el adaptador. Analizador, descompresor Deflate paralelo, motor de fuentes y rasterizador analítico propios; dibuja con todos los núcleos y, en macOS, acelera las funciones PostScript tipo 4 en GPU (Metal del sistema) con respaldo equivalente en CPU.</li><li><strong><a href=\"https://github.com/albumon/colibri-pdf\">Colibrí</a></strong>: motor propio en Rust (MIT), sin MuPDF ni PDFium y sin dependencias, que <code>medir/arena.py</code> clona en el commit fijado y compila con Cargo; su binario <code>colibri-arena</code> ya es el adaptador. Compila las funciones de tipo 4 a código de registros que evalúa 64 puntos a la vez, reparte los sombreados y las páginas pesadas entre todos los núcleos y abandona con un error si una página pasa de 42 s o de 16 GB. Lleva dentro las tipografías de sustitución de Foxit que distribuye PDFium (BSD) y la aproximación de CMYK a RGB de pdf.js (Apache-2.0).</li><li><strong><a href=\"https://github.com/devruso-php-caca/pdf-arena/tree/main/medir/adaptadores/thorpedf\">Thorpedf</a></strong> (de <a href=\"https://github.com/imadp7\">imadp7</a>): motor propio en C11 (MIT), sin MuPDF ni PDFium; solo usa zlib. Su código está en <code>medir/adaptadores/thorpedf/</code>. Lleva un dibujante para cada tipo de contenido y elige uno por el tamaño y por los operadores que ve al principio de la página.</li><li><strong><a href=\"https://github.com/Gmarcoel/corchete\">Corchete</a></strong>: lector en Brainfuck, sin MuPDF ni PDFium: un generador en Python escribe el programa (2,5 GB), que lee el PDF, resuelve colores, fuentes y sombreados y dibuja la página, y un traductor propio lo pasa a C para ejecutarlo. Solo usa las ocho órdenes, pero no es Brainfuck puro: las multiplicaciones, las divisiones y parte de los accesos a memoria van como marcas (secuencias que en un intérprete corriente no calculan nada) que su traductor cambia por operaciones de C. El repositorio incluye el generador en Python, el Brainfuck sin comprimir en 48 trozos verificables con SHA-256 y el host. El host no analiza ni reescribe el PDF: lo pasa al motor, por la vía clásica si cabe o por rangos sobre el fichero original si es mayor. <code>construir.sh</code> monta y verifica los trozos, traduce el programa y compila el motor y el host. Se clona en el commit fijado en <code>medir/arena.py</code>.</li><li><strong><a href=\"https://github.com/javieratomic/fiuu-boom\">Fiuu-Boom</a></strong> (de <a href=\"https://github.com/javieratomic\">javieratomic</a>): motor propio en RPG IV (MIT), el lenguaje de los AS/400, sin MuPDF ni PDFium y sin dependencias. Como no hay compilador de RPG para macOS, el repositorio trae el suyo: <code>rpgc.py</code> traduce a C un subconjunto de RPG IV en formato libre, y lo compila clang. Se clona en la etiqueta fijada en <code>medir/arena.py</code> y su binario ya es el adaptador. Descomprime, interpreta y dibuja con todos los núcleos, sin GPU ni JIT. Las rutas rápidas (contenidos enormes, recortes encadenados, puntos en masa, mosaicos anidados, grupos repetidos, funciones PostScript con pasos repetidos y rondas modulares) comprueban sus condiciones con lo que hay en el PDF y, si no se cumplen, siguen el camino general. Abandona con un error si una página pasa de 35 s de reloj y 15 de CPU. Lleva dentro los CMaps y la lista de glifos de Adobe (BSD-3-Clause) y las codificaciones de Symbol y ZapfDingbats de pdf.js (Apache-2.0).</li><li><strong><a href=\"https://github.com/felipe9962/h1st0ry-pdf\">H1st0ry PDF</a></strong> (MIT o Apache-2.0): motor propio en Rust, escrito desde la especificación, sin MuPDF ni PDFium y sin dependencias (solo la biblioteca estándar): analizador, Deflate, intérprete, fuentes (Type 1, CFF, TrueType, Type 3), imágenes (JPEG, JPEG 2000, JBIG2, CCITT), color, sombreados, transparencia y rasterizador por área cubierta. Cargo lo descarga de su repositorio en la etiqueta fijada en <code>medir/arena.py</code> y lo compila; su binario <code>h1st0ry</code> ya es el adaptador. Dibuja con todos los núcleos: descomprime y lee a trozos los flujos Deflate enormes mientras dibuja, y reparte la página en bandas. Lo que queda muy por debajo del píxel (trazos, glifos, mosaicos) lo integra como tinta. Compila las funciones PostScript (tipo 4) a un núcleo vectorial (NEON en ARM64, AVX2 en x86-64). Mide mientras dibuja cuántos bordes distintos caen en los mismos píxeles y, si son muchos y la página es rápida, la repite a 4 × 4 y la reduce (como mucho 20 s entre los dos pases; si no llega, se queda con el primero). Las 14 fuentes estándar sin incrustar las dibuja con TeX Gyre, que lleva dentro.</li><li><strong><a href=\"https://github.com/ddmr2811/cobol-pdf\">COBOL PDF</a></strong> (de ddmr2811): motor propio en COBOL (AGPL-3.0), sin MuPDF ni PDFium ni bibliotecas de compresión, imagen, fuentes o cifrado. Se clona en la etiqueta fijada en <code>medir/arena.py</code>; su <code>terceros/gnucobol.sh</code> baja GnuCOBOL 3.2 y GMP 6.3.0, comprueba su SHA-256 y los compila en su carpeta. Su binario <code>cobolpdf</code> ya es el adaptador. Reparte las páginas pesadas entre los núcleos con procesos; un contenido de muchos megas también se descomprime y se lee entre varios. Los mosaicos repetidos a menos de unos pocos píxeles los pinta con su color medio, los girados salen de una celda ampliada, y los grupos pequeños que se repiten muchas veces los dibuja una vez y los pega reducidos. En los recortes encadenados con rellenos que lo tapan todo, solo pinta lo que cada recorte deja fuera. Si varias páginas seguidas empiezan con el mismo formulario y el mismo estado, copia ese comienzo de la anterior. Incluye fuentes libres (Liberation, URW, DejaVu y Droid Sans Fallback) y los CMap de Adobe.</li><li><strong><a href=\"https://github.com/Nsttt/sangria\">Sangría</a></strong> (de <a href=\"https://github.com/Nsttt\">Nsttt</a>): motor propio en <a href=\"https://blood-lang.org\">Blood</a> (MIT), sin MuPDF ni PDFium y sin dependencias. Se clona en la etiqueta fijada en <code>medir/arena.py</code> y se compila con el Blood oficial (SHA-256 fijado); su binario <code>sangria</code> ya es el adaptador. Son propios el analizador, el Deflate en paralelo, las fuentes, los códecs, el rasterizador de cobertura exacta y la transparencia. Interpreta la página una vez y la dibuja por franjas con todos los núcleos. Compila a código ARM64 las funciones PostScript (tipo 4) largas y, si tienen muchísimas rondas de enteros, reparte los puntos entre la GPU (Metal) y los núcleos; si la GPU falla o tarda, lo hacen todo los núcleos. Sus rutas rápidas (rachas de puntos y polígonos, recortes encadenados, franjas de guiones invisibles, celdas de mosaico, grupos anidados, contenidos e imágenes enormes leídos según se descomprimen) comprueban una propiedad de los datos y, si no se cumple, siguen el camino general; <code>AUDIT.md</code> dice cuál es la de cada una y cuánto se aproxima. Las letras sin incrustar las dibuja con la fuente del Mac que se llame igual o, si no hay, con las de Foxit que distribuye PDFium (BSD), que lleva dentro; el CMYK, con una tabla de colores medidos en la salida de PDFium.</li><li><strong>ASSCII</strong> (de <a href=\"https://x.com/LarryWalters_\">@LarryWalters_</a>): lector de broma en C, sobre MuPDF 1.28.7, en <code>medir/adaptadores/asscii/</code>. MuPDF interpreta la página y un dispositivo propio la convierte en 80 × 40 caracteres ASCII con dos colores ANSI 256 cada uno; nunca la rasteriza. Para la arena, cada carácter se dibuja con su glifo de 8 × 8 y se amplía a 1000 px, así que todas sus pruebas salen N/A: es arte ASCII, no una imagen de la página.</li><li><strong><a href=\"https://github.com/ikurotime/blood-pdf\">BloodPDF</a></strong>: motor propio en Blood 0.0.19 (MIT), sin MuPDF ni PDFium; su analizador parte de <code>pkg/pdf</code> de Anomaly (MIT), con cifrado RC4/AES-128 y límites añadidos, y la única dependencia es <code>pkg/image</code> de Anomaly (MIT) para JPEG. CMake lo descarga de su repositorio en el commit fijado y lo compila con Blood 0.0.19 (el del PATH o el binario oficial de GitHub, con su SHA-256 fijado); su binario <code>bloodpdf</code> ya es el adaptador. Sus decodificadores de CCITT y las mallas de parches están portados de Anacleto (MIT), y los de JPEG 2000 y JBIG2, de pdf.js (Apache-2.0). Dibuja con todos los núcleos. Tiene rutas rápidas para los trabajos de la arena, y tres (los paths de más de 200.000 segmentos, los recortes repetidos y los puntos sueltos) no comprueban todas sus condiciones: fuera de aquí pueden perder parte del dibujo. Las 14 fuentes estándar sin incrustar se aproximan con cajas de sus métricas reales.</li></ul>",
  "lectores": [
   {
    "id": "pdfium",
@@ -344,12 +344,12 @@ window.ARENA = {
   },
   {
    "id": "cobolpdf",
-   "nombre": "COBOL PDF 0.4.0",
+   "nombre": "COBOL PDF 0.6.0",
    "nota": "motor propio en COBOL",
    "autor": "ddmr2811",
    "repo": "https://github.com/ddmr2811/cobol-pdf",
    "emoji": null,
-   "semilla": 395099723
+   "semilla": 788451799
   },
   {
    "id": "colibri",
@@ -392,7 +392,7 @@ window.ARENA = {
   {
    "id": "fractal",
    "fichero": "singularidad_fractal.pdf",
-   "peso": 21811,
+   "peso": 23027,
    "descripcion": "11 niveles de Form XObjects anidados: 48,8 millones de rosetas, 29.000 millones de curvas Bézier y 12 millones de grupos de transparencia, con modos de fusión, máscaras suaves y un sombreado con función PostScript que se evalúa por píxel. En una esquina, la hoja del fractal va dibujada una vez en grande sobre un cuadro blanco: tiene que salir nítida, como la calculada; quien guarda cada forma en una textura pequeña y la amplía la saca borrosa. La página entera tiene respuesta calculada (cada nivel compuesto con las fórmulas de fusión del estándar), que cuenta para la Fidelidad.",
    "sesiones": [
     {
@@ -407,7 +407,7 @@ window.ARENA = {
   {
    "id": "gigapixel",
    "fichero": "singularidad_gigapixel.pdf",
-   "peso": 2272459321,
+   "peso": 2346140402,
    "descripcion": "Una imagen RGB de 46.341 × 46.341 px: más de 2^31 píxeles (desborda contadores de 32 bits), 6 GB sin comprimir. Va con margen y con piezas lisas encima: hay que leer el contenido de la página, no basta con estirar la imagen. Dentro de la imagen hay una zona de ajedrez de un píxel, que reducida promediando sale lisa; la respuesta calculada (reducción con filtro de caja) cuenta para la Fidelidad. Las filas llevan predictor PNG, cada una con uno de sus cinco filtros, como las de cualquier exportador.",
    "sesiones": [
     {
@@ -422,7 +422,7 @@ window.ARENA = {
   {
    "id": "abismo",
    "fichero": "singularidad_abismo.pdf",
-   "peso": 125009137,
+   "peso": 126896095,
    "descripcion": "Una página de 381 km × 381 km (<code>/UserUnit 75000</code>, el máximo de la especificación). Plano urbano en quadtree con detalle a todos los niveles de zoom: 1,4 millones de manzanas en un único path, 1 millón de edificios y 1,4 millones de rótulos. Una cadena de zoom baja hasta celdas de ~0,1 mm, donde la precisión float32 deja de servir. Las manzanas grandes llevan los lados como curvas de Bézier rectas (<code>v</code>, <code>y</code>) y las tres primeras capas van con guiones. Los rótulos van en Noto Sans, incrustada en el PDF, y encima hay un cuadro testigo de texto: un glifo grande que solo tiene esa fuente y celdas de letra de 1,6 px cuyo tono exacto sale del área de sus glifos. Y el plano entero va girado unos grados: no hay ni una línea horizontal ni vertical a la que agarrarse.",
    "sesiones": [
     {
@@ -437,7 +437,7 @@ window.ARENA = {
   {
    "id": "malla",
    "fichero": "singularidad_malla.pdf",
-   "peso": 118577966,
+   "peso": 115851458,
    "descripcion": "36 millones de triángulos en dos sombreados de malla de Gouraud plegados sobre sí mismos; uno sirve además de máscara de luminancia del otro.",
    "sesiones": [
     {
@@ -452,7 +452,7 @@ window.ARENA = {
   {
    "id": "infinito",
    "fichero": "singularidad_infinito.pdf",
-   "peso": 341252914,
+   "peso": 337525360,
    "descripcion": "1.000.000 de páginas en un laberinto: árbol de páginas de 1.000.000 de niveles de profundidad, diccionarios comprimidos en object streams repartidos al azar, <code>/MediaBox</code>, <code>/Rotate</code> y <code>/Resources</code> heredados de nodos lejanos, un fractal distinto en cada página, tamaños de 30 × 30 pt a 381 km y 1.000.000 de marcadores. El rótulo de cada página va en Noto Sans incrustada, y cada página medida tiene respuesta calculada (con su caja, su giro heredado y su fractal), que cuenta para la Fidelidad.",
    "sesiones": [
     {
@@ -481,7 +481,7 @@ window.ARENA = {
   {
    "id": "babel",
    "fichero": "singularidad_babel.pdf",
-   "peso": 61183,
+   "peso": 64678,
    "descripcion": "Patrones de mosaico dentro de patrones de mosaico, 42 niveles: 10^84 celdas, más que átomos hay en el universo observable. Las últimas son más pequeñas que la longitud de Planck. Cada nivel usa dos patrones del siguiente, así que dibujar una sola celda de cada uno tampoco te salva: son 2^42 caminos. El patrón llena un cuadro con un agujero, y encima hay piezas lisas. Cada celda lleva una torre de cajas, un disco y un triángulo.",
    "sesiones": [
     {
@@ -503,7 +503,7 @@ window.ARENA = {
   {
    "id": "oraculo",
    "fichero": "singularidad_oraculo.pdf",
-   "peso": 15851,
+   "peso": 16110,
    "descripcion": "Un conjunto de Mandelbrot que calcula el propio PDF: una función PostScript sin bucles, con 10.000 iteraciones desenrolladas (más de 410.000 operadores), que se evalúa en cada píxel y otra vez con cada zoom. No es el de los libros: en cada ronda la fórmula lleva otro coeficiente y un valor absoluto metido por medio, así que un atajo hecho para z² + c no sirve de nada.",
    "sesiones": [
     {
@@ -518,7 +518,7 @@ window.ARENA = {
   {
    "id": "firmamento",
    "fichero": "singularidad_firmamento.pdf",
-   "peso": 21443,
+   "peso": 22212,
    "descripcion": "El oráculo encuadrado en su cardioide, con una retícula de trampas diminutas que solo se activan pasadas 400 iteraciones: la órbita que cae en una sale de color. Dentro del negro aparece un cielo de estrellas de uno o dos píxeles. Quien rellene un bloque porque todo su borde llega al tope de iteraciones, en vez de calcular cada píxel, se queda sin estrellas. La fórmula tampoco es la del Mandelbrot: cambia en cada ronda, como la del oráculo.",
    "sesiones": [
     {
@@ -533,7 +533,7 @@ window.ARENA = {
   {
    "id": "enigma",
    "fichero": "singularidad_enigma.pdf",
-   "peso": 505919,
+   "peso": 511042,
    "descripcion": "Cada píxel cifra sus coordenadas con 100.000 rondas de una red de Feistel, con una clave distinta en cada ronda: (x, y) → (y, (x + f(y) + k) mod p), con un primo p que cambia con la semilla y una f que, según la ronda, es y² o un múltiplo de y. Solo enteros por debajo de 2^24, así que la respuesta es exacta incluso en float32. No hay ciclos que detectar, ni bloques repetidos que enrollar, ni parecido entre vecinos que interpolar: el dibujo es ruido, y hay que calcularlo entero. Un solo error en una ronda y el píxel sale de otro color. La segunda mitad de las rondas cambia de idioma: suma o <code>xor</code>, y se queda con doce bits, a ratos con <code>mod</code> y a ratos con <code>and</code>.",
    "sesiones": [
     {
@@ -548,7 +548,7 @@ window.ARENA = {
   {
    "id": "guiones",
    "fichero": "singularidad_guiones.pdf",
-   "peso": 32190,
+   "peso": 33571,
    "descripcion": "999 líneas discontinuas con guiones de una millonésima de punto: 10^13 guiones. La proporción de guion y hueco cambia de una línea a otra y forma un dibujo; quien pinte la línea continua lo pierde. En una esquina, encima de todo, unos guiones grandes, de 1 a 5 px, tienen que salir en su sitio: pintar solo la proporción de guion no basta.",
    "sesiones": [
     {
@@ -563,7 +563,7 @@ window.ARENA = {
   {
    "id": "ovillo",
    "fichero": "singularidad_ovillo.pdf",
-   "peso": 11455672,
+   "peso": 11275785,
    "descripcion": "Un único path relleno con 1.000.002 aristas que cruzan la página de lado a lado y se cortan entre sí: 333.334 agujas mucho más finas que un píxel. En dos esquinas hay dos cuadros testigo de tiras de un píxel: uno de tiras que se tocan, que tiene que salir macizo, y otro con una columna sí y otra no. Quien estime la cobertura sin mirar dónde caen las agujas no los saca. En una tercera esquina, un cuadro de agujas como las del ovillo que se solapan un poco: tiene que salir macizo, y el modelo de cobertura al azar lo deja claro. Y una de cada ocho agujas está escrita seis veces, como las líneas repetidas de tantos planos: pintar lo mismo dos veces es pintarlo una, y quien suma áreas se pasa de oscuro. Desde el 24-12-2026, en el mismo path van también 24 figuras inventadas en cada ronda (polígonos, estrellas, anillos, engranajes, manchas de curvas, letras): quien solo sepa dibujar triángulos las pierde.",
    "sesiones": [
     {
@@ -578,7 +578,7 @@ window.ARENA = {
   {
    "id": "cebolla",
    "fichero": "singularidad_cebolla.pdf",
-   "peso": 13601869,
+   "peso": 13508667,
    "descripcion": "100.000 recortes seguidos, sin <code>q</code> ni <code>Q</code> entre ellos: el recorte es la intersección de todos los anteriores. Después de cada uno se pinta la página entera de otro color, que solo cae en lo que queda. Quien guarde una máscara por recorte necesita terabytes; quien los vuelva a intersecar todos para cada relleno, 10^10 pruebas. La mitad de las vueltas son círculos; la otra mitad, estrellas de ocho puntas que van girando.",
    "sesiones": [
     {
@@ -593,7 +593,7 @@ window.ARENA = {
   {
    "id": "helipuerto",
    "fichero": "singularidad_helipuerto.pdf",
-   "peso": 175793799,
+   "peso": 166581081,
    "descripcion": "Nacido de un plano real de un helipuerto exportado con AutoCAD: las zonas rellenas se dibujan como 22 millones de puntos sueltos, cada uno un trazo de longitud cero (<code>x y m x y l S</code>) con remate redondo, que según la especificación pinta un disco. Quien no dibuje el trazo de longitud cero deja la página en blanco; lo demás es rasterizar millones de puntos diminutos sin morir en el intento. Y para que no baste con saberse ese truco, en algunas filas los puntos son segmentos de 0,006 px, y en otras, cuadraditos rellenos.",
    "sesiones": [
     {
@@ -9487,45 +9487,45 @@ window.ARENA = {
   },
   "cobolpdf:fractal:portada": {
    "clase": "ok",
-   "pagina": 0.860535,
+   "pagina": 4.139345,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000937,
+   "abrir": 0.000719,
    "motivo_abrir": null,
-   "cpu": 4.709,
-   "rss_mb": 62.2,
+   "cpu": 30.228,
+   "rss_mb": 263.4,
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-24",
-   "dif": 1.995,
+   "dif": 3.326,
    "imagen": "img/cobolpdf_fractal_p1.webp",
-   "referencia": "img/referencia_fractal_p1_395099723.webp"
+   "referencia": "img/referencia_fractal_p1_788451799.webp"
   },
   "cobolpdf:gigapixel:portada": {
-   "clase": "na",
-   "pagina": null,
-   "motivo": "fichero de mas de 512 MB",
-   "clase_abrir": "na",
-   "abrir": null,
-   "motivo_abrir": "fichero de mas de 512 MB",
-   "cpu": 0.005,
-   "rss_mb": 15.9,
+   "clase": "ok",
+   "pagina": 22.575524,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.000941,
+   "motivo_abrir": null,
+   "cpu": 28.617,
+   "rss_mb": 2330.2,
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-24",
-   "dif": null,
-   "imagen": null,
-   "referencia": "img/referencia_gigapixel_p1_395099723.webp"
+   "dif": 2.38,
+   "imagen": "img/cobolpdf_gigapixel_p1.webp",
+   "referencia": "img/referencia_gigapixel_p1_788451799.webp"
   },
   "cobolpdf:abismo:portada": {
-   "clase": "na",
-   "pagina": 34.306265,
-   "motivo": "Le falta parte del plano en la mitad de abajo: al llegar a 12 millones de bordes deja de añadir más, sin avisar",
+   "clase": "ok",
+   "pagina": 1.891245,
+   "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.021759,
+   "abrir": 0.019052,
    "motivo_abrir": null,
-   "cpu": 226.601,
-   "rss_mb": 961.0,
+   "cpu": 13.116,
+   "rss_mb": 418.2,
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-24",
@@ -9534,13 +9534,13 @@ window.ARENA = {
   },
   "cobolpdf:malla:portada": {
    "clase": "ok",
-   "pagina": 27.901145,
+   "pagina": 22.988477,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.019396,
+   "abrir": 0.018798,
    "motivo_abrir": null,
-   "cpu": 26.717,
-   "rss_mb": 205.5,
+   "cpu": 22.996,
+   "rss_mb": 205.4,
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-24",
@@ -9549,195 +9549,195 @@ window.ARENA = {
   },
   "cobolpdf:infinito:portada": {
    "clase": "ok",
-   "pagina": 0.625516,
+   "pagina": 1.446331,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 6.444896,
+   "abrir": 3.469908,
    "motivo_abrir": null,
-   "cpu": 9.214,
-   "rss_mb": 753.7,
+   "cpu": 13.662,
+   "rss_mb": 839.7,
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-24",
-   "dif": 1.579,
+   "dif": 0.64,
    "imagen": "img/cobolpdf_infinito_p1.webp",
-   "referencia": "img/referencia_infinito_p1_395099723.webp"
+   "referencia": "img/referencia_infinito_p1_788451799.webp"
   },
   "cobolpdf:babel:portada": {
    "clase": "ok",
-   "pagina": 0.652349,
+   "pagina": 0.088669,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000899,
+   "abrir": 0.000768,
    "motivo_abrir": null,
-   "cpu": 3.258,
-   "rss_mb": 24.4,
+   "cpu": 0.094,
+   "rss_mb": 26.4,
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-24",
-   "dif": 3.227,
+   "dif": 0.56,
    "imagen": "img/cobolpdf_babel_p1.webp",
-   "referencia": "img/referencia_babel_p1_395099723.webp"
+   "referencia": "img/referencia_babel_p1_788451799.webp"
   },
   "cobolpdf:oraculo:portada": {
    "clase": "ok",
-   "pagina": 3.550102,
+   "pagina": 2.802174,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000737,
+   "abrir": 0.000549,
    "motivo_abrir": null,
-   "cpu": 23.968,
-   "rss_mb": 42.5,
+   "cpu": 23.055,
+   "rss_mb": 45.5,
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-24",
-   "dif": 2.52,
+   "dif": 0.915,
    "imagen": "img/cobolpdf_oraculo_p1.webp",
-   "referencia": "img/referencia_oraculo_p1_395099723.webp"
+   "referencia": "img/referencia_oraculo_p1_788451799.webp"
   },
   "cobolpdf:firmamento:portada": {
    "clase": "ok",
-   "pagina": 17.571028,
+   "pagina": 12.635654,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000818,
+   "abrir": 0.000776,
    "motivo_abrir": null,
-   "cpu": 120.174,
-   "rss_mb": 49.6,
+   "cpu": 112.598,
+   "rss_mb": 52.6,
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-24",
-   "dif": 0.0,
+   "dif": 0.027,
    "imagen": "img/cobolpdf_firmamento_p1.webp",
-   "referencia": "img/referencia_firmamento_p1_395099723.webp"
+   "referencia": "img/referencia_firmamento_p1_788451799.webp"
   },
   "cobolpdf:enigma:portada": {
    "clase": "ok",
-   "pagina": 30.463007,
+   "pagina": 20.84663,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000995,
+   "abrir": 0.000907,
    "motivo_abrir": null,
-   "cpu": 194.228,
-   "rss_mb": 66.8,
+   "cpu": 184.016,
+   "rss_mb": 69.4,
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-24",
    "dif": 0.0,
    "imagen": "img/cobolpdf_enigma_p1.webp",
-   "referencia": "img/referencia_enigma_p1_395099723.webp"
+   "referencia": "img/referencia_enigma_p1_788451799.webp"
   },
   "cobolpdf:guiones:portada": {
    "clase": "ok",
-   "pagina": 0.139746,
+   "pagina": 0.474164,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000871,
+   "abrir": 0.000837,
    "motivo_abrir": null,
-   "cpu": 0.143,
-   "rss_mb": 19.6,
+   "cpu": 1.935,
+   "rss_mb": 67.7,
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-24",
-   "dif": 2.521,
+   "dif": 0.892,
    "imagen": "img/cobolpdf_guiones_p1.webp",
-   "referencia": "img/referencia_guiones_p1_395099723.webp"
+   "referencia": "img/referencia_guiones_p1_788451799.webp"
   },
   "cobolpdf:ovillo:portada": {
    "clase": "ok",
-   "pagina": 14.396301,
+   "pagina": 16.232886,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.002792,
+   "abrir": 0.002811,
    "motivo_abrir": null,
-   "cpu": 84.786,
-   "rss_mb": 150.3,
+   "cpu": 16.476,
+   "rss_mb": 157.0,
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-24",
-   "dif": 23.297,
+   "dif": 0.633,
    "imagen": "img/cobolpdf_ovillo_p1.webp",
-   "referencia": "img/referencia_ovillo_p1_395099723.webp"
+   "referencia": "img/referencia_ovillo_p1_788451799.webp"
   },
   "cobolpdf:cebolla:portada": {
    "clase": "ok",
-   "pagina": 56.302127,
+   "pagina": 7.015184,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.00295,
+   "abrir": 0.002987,
    "motivo_abrir": null,
-   "cpu": 395.359,
-   "rss_mb": 84.5,
+   "cpu": 57.166,
+   "rss_mb": 96.1,
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-24",
-   "dif": 1.321,
+   "dif": 0.244,
    "imagen": "img/cobolpdf_cebolla_p1.webp",
-   "referencia": "img/referencia_cebolla_p1_395099723.webp"
+   "referencia": "img/referencia_cebolla_p1_788451799.webp"
   },
   "cobolpdf:helipuerto:portada": {
    "clase": "ok",
-   "pagina": 27.05071,
+   "pagina": 4.189867,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.026698,
+   "abrir": 0.028221,
    "motivo_abrir": null,
-   "cpu": 152.309,
-   "rss_mb": 1172.3,
+   "cpu": 33.059,
+   "rss_mb": 528.4,
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-24",
-   "dif": 0.346,
+   "dif": 0.337,
    "imagen": "img/cobolpdf_helipuerto_p1.webp",
-   "referencia": "img/referencia_helipuerto_p1_395099723.webp"
+   "referencia": "img/referencia_helipuerto_p1_788451799.webp"
   },
   "cobolpdf:infinito:aleatoria": {
    "clase": "ok",
-   "pagina": 2.952667,
+   "pagina": 3.465452,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 6.036269,
+   "abrir": 3.53883,
    "motivo_abrir": null,
-   "cpu": 13.255,
-   "rss_mb": 757.1,
+   "cpu": 18.134,
+   "rss_mb": 831.3,
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-24",
-   "dif": 2.18,
+   "dif": 0.771,
    "imagen": "img/cobolpdf_infinito_p982335.webp",
-   "referencia": "img/referencia_infinito_p982335_395099723.webp"
+   "referencia": "img/referencia_infinito_p982335_788451799.webp"
   },
   "cobolpdf:infinito:honda": {
    "clase": "ok",
-   "pagina": 2.889347,
+   "pagina": 3.571967,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 6.042091,
+   "abrir": 3.526727,
    "motivo_abrir": null,
-   "cpu": 13.048,
-   "rss_mb": 751.7,
+   "cpu": 18.547,
+   "rss_mb": 841.2,
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-24",
-   "dif": 1.842,
+   "dif": 0.985,
    "imagen": "img/cobolpdf_infinito_p999999.webp",
-   "referencia": "img/referencia_infinito_p999999_395099723.webp"
+   "referencia": "img/referencia_infinito_p999999_788451799.webp"
   },
   "cobolpdf:babel:zoom": {
    "clase": "ok",
-   "pagina": 2.277125,
+   "pagina": 0.265981,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000466,
+   "abrir": 0.00048,
    "motivo_abrir": null,
-   "cpu": 15.664,
-   "rss_mb": 63.1,
+   "cpu": 0.343,
+   "rss_mb": 70.9,
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-24",
-   "dif": 2.728,
+   "dif": 0.962,
    "imagen": "img/cobolpdf_babel_p2.webp",
-   "referencia": "img/referencia_babel_p2_395099723.webp"
+   "referencia": "img/referencia_babel_p2_788451799.webp"
   },
   "colibri:fractal:portada": {
    "clase": "ok",
