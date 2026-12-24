@@ -312,6 +312,13 @@ window.ARENA_INTERACTIVIDAD = {
    "nota": "motor propio en Rust, sin dependencias",
    "autor": "felipe9962",
    "emoji": null
+  },
+  {
+   "id": "sangria",
+   "nombre": "Sangría 0.1.1",
+   "nota": "motor propio en Blood, sin dependencias",
+   "autor": "Nsttt",
+   "emoji": null
   }
  ],
  "resultados": {
@@ -1269,6 +1276,29 @@ window.ARENA_INTERACTIVIDAD = {
    },
    "abrir": 0.21,
    "zoom1000": 2.42,
+   "estados": {
+    "scroll": "ok",
+    "zoom": "ok",
+    "gigante": "ok"
+   },
+   "dibujo": {}
+  },
+  "sangria": {
+   "inter": 1.0,
+   "ms": {
+    "scroll": 1.1,
+    "salto": 2.65,
+    "zoom": 6.4,
+    "gigante": 245.26
+   },
+   "notas": {
+    "scroll": 1.0,
+    "salto": 1.0,
+    "zoom": 1.0,
+    "gigante": 1.0
+   },
+   "abrir": 0.2,
+   "zoom1000": 2.65,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",
