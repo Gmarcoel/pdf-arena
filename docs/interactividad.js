@@ -147,7 +147,7 @@ window.ARENA_INTERACTIVIDAD = {
   },
   {
    "id": "churro",
-   "nombre": "Churro (con chocolate) 2 (PHP 8.6.0)",
+   "nombre": "Churro (con chocolate) 2.1 (PHP 8.6.0)",
    "nota": "PHP sin extensiones de dibujo: se escribe su propio código máquina",
    "autor": "williamgds",
    "emoji": null
@@ -704,21 +704,21 @@ window.ARENA_INTERACTIVIDAD = {
    "dibujo": {}
   },
   "churro": {
-   "inter": 0.9631,
+   "inter": 0.9596,
    "ms": {
-    "scroll": 1.99,
-    "salto": 6.3,
-    "zoom": 13.34,
-    "gigante": 534.75
+    "scroll": 1.68,
+    "salto": 5.8,
+    "zoom": 10.5,
+    "gigante": 564.94
    },
    "notas": {
     "scroll": 1.0,
     "salto": 1.0,
     "zoom": 1.0,
-    "gigante": 0.8522
+    "gigante": 0.8382
    },
-   "abrir": 615.86,
-   "zoom1000": 6.3,
+   "abrir": 505.82,
+   "zoom1000": 5.21,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",
