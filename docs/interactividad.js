@@ -287,7 +287,7 @@ window.ARENA_INTERACTIVIDAD = {
   },
   {
    "id": "cobolpdf",
-   "nombre": "COBOL PDF 0.4.0",
+   "nombre": "COBOL PDF 0.6.0",
    "nota": "motor propio en COBOL",
    "autor": "ddmr2811",
    "emoji": null
@@ -308,7 +308,7 @@ window.ARENA_INTERACTIVIDAD = {
   },
   {
    "id": "h1st0ry",
-   "nombre": "H1st0ry 0.1.1",
+   "nombre": "H1st0ry 0.1.2",
    "nota": "motor propio en Rust, sin dependencias",
    "autor": "felipe9962",
    "emoji": null
@@ -1192,21 +1192,21 @@ window.ARENA_INTERACTIVIDAD = {
    "dibujo": {}
   },
   "cobolpdf": {
-   "inter": 0.579,
+   "inter": 0.8027,
    "ms": {
-    "scroll": 9.67,
-    "salto": 9.68,
-    "zoom": 29.67,
-    "gigante": 33608.87
+    "scroll": 5.18,
+    "salto": 5.26,
+    "zoom": 16.21,
+    "gigante": 1896.38
    },
    "notas": {
-    "scroll": 0.5104,
+    "scroll": 0.7044,
     "salto": 1.0,
-    "zoom": 0.8055,
-    "gigante": 0.0
+    "zoom": 0.9779,
+    "gigante": 0.5287
    },
-   "abrir": 7.04,
-   "zoom1000": 9.68,
+   "abrir": 6.92,
+   "zoom1000": 5.26,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",
@@ -1261,21 +1261,21 @@ window.ARENA_INTERACTIVIDAD = {
    "dibujo": {}
   },
   "h1st0ry": {
-   "inter": 0.9643,
+   "inter": 1.0,
    "ms": {
-    "scroll": 1.54,
-    "salto": 2.43,
-    "zoom": 6.7,
-    "gigante": 524.77
+    "scroll": 1.56,
+    "salto": 2.23,
+    "zoom": 5.43,
+    "gigante": 264.61
    },
    "notas": {
     "scroll": 1.0,
     "salto": 1.0,
     "zoom": 1.0,
-    "gigante": 0.8571
+    "gigante": 1.0
    },
    "abrir": 0.21,
-   "zoom1000": 2.42,
+   "zoom1000": 2.23,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",
