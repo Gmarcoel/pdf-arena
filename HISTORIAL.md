@@ -377,6 +377,13 @@ Nacidos de revisar los PRs n.º 74 (COBOL PDF 0.4.0: `ancho_negativo`, `indexed_
 
 `perf_transparency_groups` lleva grupos knockout (`/K true`) y la juzgaban PDFium, Poppler y PDFKit, que no los hacen: sin esa marca la dibujan idéntica byte a byte. MuPDF, Ghostscript, Xpdf y Teseo sí la respetan y coinciden entre sí, y por eso la suspendían 19 de los 39 lectores. Entra en `EXCLUIDOS` con las `knockout*` y quedan 815. Lo propuso el autor de Sangría, que avisó de que era la única que fallaba; se comprobó aparte con nueve lectores. Los resultados guardados se corrigieron quitándoles esa página, y volver a medir Solstice y Teseo dio lo mismo.
 
+## Dos páginas menos en PDFs reales (24-12-2026, PR n.º 83, de kommander)
+
+- `issue4260_reduced`: una hoja de cálculo cuyas líneas son rectángulos rellenos de ancho o alto cero. La norma dice que tocan todo píxel por el que pasan (§10.6.4 y §8.5.3.3), pero los jueces hacen tres cosas distintas: PDFium las pinta negras, MuPDF y Poppler casi invisibles, y PDFKit nada. Tres coincidían solo porque casi invisible y nada quedan dentro del umbral, y suspendía quien, como PDFium y Xpdf, las pinta: Colibrí, Darkline, Fiuu-Boom, LaminaPDF y reader-core. Lo propuso el autor de Darkline.
+- `jbig2_file_header`: un JBIG2 con la cabecera de fichero puesta, que dentro de un PDF no se admite (§7.4.7). PDFium, Poppler y PDFKit dejan la página en blanco; MuPDF, Ghostscript y pdf.js se saltan la cabecera y dibujan la imagen; Xpdf la pinta toda negra. Es un PDF roto que cada uno arregla a su manera, y suspendía a 24 lectores por ser amables. Lo señaló el autor de goPDF.
+
+Quedan 813 páginas. Los resultados guardados se corrigieron quitándoles esas dos a cada lector que las tenía juzgadas, y volver a medir ZigZagPdf y goPDF da lo mismo.
+
 ## Figuras al azar en el ovillo (24-12-2026)
 
 El usuario lo pidió al revisar BloodPDF (PR n.º 79): si un lector solo entiende triángulos y cuadriláteros cuando el path pasa de 200.000 segmentos, que el ovillo lleve otras figuras, hechas al azar.

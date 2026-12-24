@@ -5481,17 +5481,6 @@
 566
 ]
 },
-"issue4260_reduced": {
-"jueces": [
-"mupdf",
-"poppler",
-"pdfkit"
-],
-"px": [
-566,
-800
-]
-},
 "issue4304": {
 "jueces": [
 "mupdf",
@@ -7118,17 +7107,6 @@
 "px": [
 800,
 566
-]
-},
-"jbig2_file_header": {
-"jueces": [
-"pdfium",
-"poppler",
-"pdfkit"
-],
-"px": [
-600,
-800
 ]
 },
 "jbig2_symbol_offset": {
@@ -8969,5 +8947,5 @@
 ]
 }
 },
-"total": 998
+"total": 996
 }

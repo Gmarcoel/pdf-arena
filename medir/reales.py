@@ -76,7 +76,7 @@ EXCLUIDOS = {n: por for por, nombres in {
     "rectángulos de ancho o alto cero: el consenso los pinta casi invisibles, contra ISO 32000-1 10.6.4 (1 px)": "issue4260_reduced",
     "páginas diminutas o ruidosas en las que el suavizado ya pasa del umbral":
         "issue5291 cidfont_cmap_overflow text_layer_kerning perf_images_inline perf_images_inline_raw",
-    "los jueces se equivocan, o el PDF está roto y cada uno lo arregla a su manera": "bug2082236 recursiveCompositGlyf",
+    "los jueces se equivocan, o el PDF está roto y cada uno lo arregla a su manera": "bug2082236 recursiveCompositGlyf jbig2_file_header",
 }.items() for n in nombres.split()}
 
 
