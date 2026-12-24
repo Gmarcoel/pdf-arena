@@ -42,8 +42,8 @@ RESULTADOS = os.path.join(MEDIR, "paginas_corrientes.jsonl")
 LIMITE = 30             # segundos por página: son diminutas, sobra
 A_LA_VEZ = 4            # el tiempo no se mide
 MEMORIA_GB = 6          # por página: van cuatro a la vez, y ninguna necesita ni uno
-MUESTRA = 14            # páginas que se enseñan en la web
-POR_FILA = 7
+MUESTRA = 16            # páginas que se enseñan en la web
+POR_FILA = 8
 MINI = 240              # y su lado, en píxeles
 
 
