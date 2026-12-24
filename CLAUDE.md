@@ -50,6 +50,7 @@ GoodhartPDF aprobaba todo copiando el modelo de `referencia.py`. Desde entonces 
   - guiones: tres bandas de guiones visibles;
   - fractal: la hoja dibujada una vez en grande;
   - helipuerto: los dos anillos trampa, que no pintan.
+- **Figuras sueltas en todos los monstruos** (`figuras.py`, 24-12-2026, idea del usuario): once elementos básicos de `corrientes.py`, tres debajo del monstruo (se ven por los agujeros con que se recorta) y ocho encima. Si faltan más de una, N/A (`arena.testigo_sueltas`). Las lleva la respuesta (`figuras.poner`) y no tapan los testigos (`generar.zonas_testigo`): un testigo nuevo se añade ahí. `con_figuras` (`out/figuras.json`) dice qué rondas las llevan; el infinito, solo las de encima, y el pergamino, ninguna.
 - **N/A por la referencia** (`con_referencia`): en los monstruos de `CON_UMBRAL_REF` (babel, oráculo, firmamento, enigma, cebolla, helipuerto y gigapixel), un «ok» a más de 16 de la respuesta (20 en babel, `UMBRALES_REF`) es N/A. En guiones, ovillo, fractal e infinito no, porque hay políticas de dibujo legítimas que quedan lejos.
 - **Los dibujos van por medición** (pedido por el usuario el 24-12-2026, tras enseñar la web los de versiones sin publicar): ver «Cada medición, en su carpeta».
 - **Las referencias van por ronda**, en `out/medidas/referencias/<semilla>/`. Hay que conservar las de toda semilla con resultados en la web.
@@ -72,7 +73,7 @@ El usuario pidió repasar si evaluamos bien. Lo que cambió en cómo se juzga:
 
 - **Fidelidad**: lo que no se dibuja o se dibuja mal vale cero (ver `fidBien` en Estructura).
 - **`arena.juzgar`**: un «ok» sin dibujo legible, o con un tamaño distinto del pedido, pasa a N/A. También el que no tiene las medidas de la respuesta (`otras_medidas`, desde el 24-12-2026). Con ±1 px se recorta o rellena antes de pasar el testigo.
-- **`arena.contexto` y `avisar_carga`**: cada línea de todos los arneses guarda la carga del Mac y la huella del binario, y se avisa si el Mac está ocupado. Nace de haber medido con el ordenador medio colgado sin poder saber luego qué valía. **No medir nada que dependa del reloj con el Mac cargado.**
+- **`arena.contexto` y `avisar_carga`**: cada línea de todos los arneses guarda la carga del Mac y la huella del binario, y se avisa si el Mac está ocupado. Nace de haber medido con el ordenador medio colgado sin poder saber luego qué valía. **No medir nada que dependa del reloj con el Mac cargado.** Desde el 24-12-2026, Rendimiento e Interactividad esperan antes de cada prueba a que los núcleos rápidos estén libres (`arena.esperar_libre`) y lo apuntan en `ocupado`. La carga media engaña: cuenta también lo que macOS deja de fondo en los núcleos lentos (el análisis de Fotos), que no estorba.
 - **Interactividad**: un dibujo que no se puede comprobar cuenta como mal, y sin la referencia del pergamino no se mide.
 - **Un adaptador que es un script tiene que morir con la señal de su hijo** (`morir_como`, en `xpdf.py`): si no, las caídas pasan por errores limpios.
 - **Conformidad**: `bx_ex` dejaba un path abierto (kret la suspendía por culpa nuestra), y Separation y DeviceN usaban `sc` en vez de `scn`. `_valida` exige ahora que los errores típicos (JPEG sin AC, en gris o sin reiniciar el DC) se alejen al menos 25.
@@ -175,7 +176,7 @@ Las cifras están en la web. Lo que conviene saber al medir y al juzgar (el rest
 
 ## Estabilidad (sección aparte, decidida el 20-12-2026)
 
-Premia aguantar PDFs hostiles: 74 casos y 150 mutaciones, con 45 s y 24 GB de tope. `aguanta` es dar un error limpio o dibujar algo; lo demás es `cierre`, `cuelgue` o `memoria`. **Solo sanitizers, nunca exploits que funcionen.**
+Premia aguantar PDFs hostiles: 116 casos y 150 mutaciones, con 45 s y 24 GB de tope. `aguanta` es dar un error limpio o dibujar algo; lo demás es `cierre`, `cuelgue` o `memoria`. **Solo sanitizers, nunca exploits que funcionen.**
 
 - Los motores que compilamos en C pasan también con ASan y UBSan (`--asan`, binarios de `bin-asan`): un informe del sanitizer cuenta como `cierre` aunque el proceso no muera.
 - Los hallazgos por lector van en `medir/estabilidad_notas.json` (la web los lista en «Fallos encontrados»); el relato, en `HISTORIAL.md` y `LECTORES.md`.
@@ -184,7 +185,7 @@ Premia aguantar PDFs hostiles: 74 casos y 150 mutaciones, con 45 s y 24 GB de to
 
 ## Conformidad (tercer eje, decidido el 20-12-2026)
 
-Mide la amplitud: cuántas de las 68 features del ISO 32000 dibuja cada motor. **La respuesta se sabe por construcción**, nunca por un motor de referencia: la página sale de un color liso, y aprueba quien queda a 16 o menos de media por canal en el 50 % central. Las siete de JBIG2 comparan casilla a casilla (`casillas_jbig2`).
+Mide la amplitud: cuántas de las 95 features del ISO 32000 dibuja cada motor. **La respuesta se sabe por construcción**, nunca por un motor de referencia: la página sale de un color liso, y aprueba quien queda a 16 o menos de media por canal en el 50 % central. Las siete de JBIG2 comparan casilla a casilla (`casillas_jbig2`).
 
 - **Manda la norma, no la mayoría.** Solo entran casos que ISO 32000-1 decide sin ambigüedad.
 - **Descartados, con su porqué en `HISTORIAL.md`**: ICCBased, CalRGB y CalGray, `/Rotate`, sobreimpresión, AES-256, anotaciones sin `/AP`, `/Interpolate false`, fuentes CJK sin incrustar, extracción de texto. Pendientes: `JPXDecode` y AcroForm.
@@ -205,10 +206,10 @@ El protocolo dibuja la página entera a una escala fija por proceso, así que no
 
 ## Páginas corrientes (séptimo eje, 23-12-2026)
 
-Nace de Thorpedf, que dibuja bien 11 monstruos y 55 features sin saber pintar un triángulo: tiene un dibujante por monstruo. `corrientes.py` escribe 224 páginas de 488 a 512 px con tres de 31 elementos (`TIPOS`) y un envoltorio (`ENVOLTORIOS`), y calcula su respuesta con numpy.
+Nace de Thorpedf, que dibuja bien 11 monstruos y 55 features sin saber pintar un triángulo: tiene un dibujante por monstruo. `corrientes.py` escribe 320 páginas de 488 a 512 px con tres de 43 elementos (`TIPOS`) y un envoltorio (`ENVOLTORIOS`), y calcula su respuesta con numpy.
 
 - **El reparto es fijo (`plan`)**: con cualquier semilla hay las mismas páginas de cada tipo. La semilla cambia formas, colores, sitio, palabras y escritura.
-- **Las 96 primeras páginas** llevan los 15 tipos de siempre; las 48 siguientes (24-12-2026, por las rutas rápidas de Solstice), uno de seis nuevos cada una; las 56 siguientes (24-12-2026, por BoquitaPDF, Darkline y Fiuu-Boom), uno de otros siete; las 24 últimas (24-12-2026, por BloodPDF), uno de otros tres. La variante de un tipo nuevo se elige con `self.vez`, no con `self.i`: se repiten cada tres, seis o siete páginas.
+- **Las 96 primeras páginas** llevan los 15 tipos de siempre; las 48 siguientes (24-12-2026, por las rutas rápidas de Solstice), uno de seis nuevos cada una; las 56 siguientes (24-12-2026, por BoquitaPDF, Darkline y Fiuu-Boom), uno de otros siete; las 24 siguientes (24-12-2026, por BloodPDF), uno de otros tres; las 96 últimas (24-12-2026, por los PRs n.º 76 a 86), uno de otros doce, ocho páginas cada uno. La variante de un tipo nuevo se elige con `self.vez`, no con `self.i`: se repiten cada tres, seis o siete páginas.
 - **Cada elemento se tiene que notar**: la página se sortea hasta que, si falta uno cualquiera, cambia al menos 2 puntos más de lo que se perdona (`umbral`: 2,5 % de los bloques, 4,5 % con mosaicos, tramas o celdas). Desde la 144 se tiene que notar también el fallo típico de su variante (`self.mal` dibuja la respuesta de quien cae en él): al añadir una variante, darle la suya.
 - **La respuesta tiene que cuadrar con los maduros** (MuPDF, PDFium, Poppler, Xpdf, pdf.js y Ghostscript). Al tocar un elemento, repetirlo con varias semillas. Lo que se evita, y por qué, en `HISTORIAL.md`.
 - La velocidad no cuenta, así que se puede medir con el Mac ocupado.
@@ -219,7 +220,7 @@ Nace de Thorpedf, que dibuja bien 11 monstruos y 55 features sin saber pintar un
 Los monstruos, la conformidad y la estabilidad los escribimos nosotros, así que miden también cuánto se ha estudiado cada uno nuestro examen. Este eje no lo escribimos: son los PDFs de las pruebas de pdf.js (commit fijo, `PDFJS_COMMIT`; se bajan a `out/reales/pdfjs`, fuera de git), en su mayoría de informes de fallos. Se dibuja la página 1 a 800 px; la velocidad no cuenta.
 
 - **Es el único eje con motores de juez**, porque la respuesta no se puede calcular: MuPDF, PDFium, Poppler y PDFKit. Una página se juzga si tres coinciden de dos en dos, y a cada juez y a los motores hechos con su código (`FAMILIA`) los juzgan los otros tres; por eso su total es menor. Dos dibujos coinciden si menos del 1 % de los bloques de 8×8 px difiere más de 32 niveles.
-- **Los jueces se equivocan**, y hay diferencias legítimas. `EXCLUIDOS`, en `reales.py`, lista lo que no se juzga y por qué: los grupos knockout (PDFium, Poppler y PDFKit no los hacen), las 75 variantes `bitmap*` de JBIG2, las anotaciones sin `/AP`, CalRGB, CalGray y CMYK sin perfil, el grosor de las líneas finas y unas cuantas páginas diminutas. Quedan 813 páginas de 996. `reales.py sospechas` enseña las que tres o más motores independientes dibujan igual entre sí y distinto de los jueces: ya miradas a ojo el 22-12-2026; mirarlas otra vez si cambian los jueces.
+- **Los jueces se equivocan**, y hay diferencias legítimas. `EXCLUIDOS`, en `reales.py`, lista lo que no se juzga y por qué: los grupos knockout (PDFium, Poppler y PDFKit no los hacen), las 75 variantes `bitmap*` de JBIG2, las anotaciones sin `/AP`, CalRGB, CalGray y CMYK sin perfil, el grosor de las líneas finas, `/BrotliDecode` y unas cuantas páginas diminutas. Quedan 812 páginas de 996. `reales.py sospechas` enseña las que tres o más motores independientes dibujan igual entre sí y distinto de los jueces: ya miradas a ojo el 22-12-2026; mirarlas otra vez si cambian los jueces.
 - Primera medición (22-12-2026; todos los lectores, unos 10 minutos): Darkline 97,8 %, reader-core 96,9, Cota PDF 92,6, LaminaPDF 92,0, Ghostscript 91,4, ZigZagPdf 87,4, KriptaPDF 85,2, PDFinitivo 81,4, Teseo 78,6, Parrocha 75,1, goPDF 70,0, Centollo 63,0, kret 62,0, GoodhartPDF 57,8, Anacleto 55,3, BoquitaPDF 46,4, Churro 27,0 y Galgo 15,9; los jueces, de 94,1 a 97,7.
 - **El adaptador de pdf.js le quitaba decodificadores** (corregido el 23-12-2026): pdfjs-dist 6 lleva CCITT, JBIG2, JPEG 2000 y el motor ICC en `wasm/` (y los CMaps en `cmaps/`), y sin su ruta (`wasmUrl`, `iccUrl`, `cMapUrl`) deja esas imágenes en blanco con un simple aviso. Con ella pasa del 92,8 % al 96,4 % (31 páginas) y a 56/56 en Conformidad. Los monstruos no usan nada de eso (el pergamino sale idéntico). **Si un motor maduro falla algo raro, mirar antes su adaptador** y lo que avisa por la salida de errores.
 - El corpus es público y se puede estudiar, pero aquí estudiárselo es aprender a abrir PDFs. No depende de la semilla.

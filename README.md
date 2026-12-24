@@ -157,6 +157,8 @@ Los pesos cambian un poco con la semilla.
 
 Todos menos `abismo` y `malla` tienen respuesta correcta calculada en `medir/referencia.py`, con numpy y sin ningún lector de PDF. No hay excusas. De ahí sale la **Fidelidad**: cómo de cerca de esa respuesta queda cada dibujo. Lo que no se dibuja, o se dibuja mal, vale cero.
 
+**Y ningún monstruo viene solo.** Cada uno trae once figuras de andar por casa: un relleno, un trazo, unos guiones, unas palabras, una imagen, un par de degradados, una transparencia, un recorte... Tres van por debajo y se ven por los agujeros con que se recorta el monstruo; las otras ocho, por encima. Para un lector no cuestan nada. Para un truco que solo sabe dibujar nuestro monstruo, y que da por hecho que en la página no hay nada más, son una tragedia: si faltan, la página no cuenta. (El `infinito` lleva solo las de encima, y el `pergamino`, ninguna.)
+
 ## Estabilidad
 
 Correr rápido no vale de nada si te caes. Un lector digno también tiene que aguantar PDFs *malintencionados* sin reventar. Así que, además de los monstruos, la arena tiene una batería de PDFs hostiles —malformados a propósito, al contrario que los monstruos, que son todos válidos— que buscan el punto flaco de cada parseador: tablas de referencias cruzadas en bucle, árboles de páginas en ciclo o imposiblemente hondos, `/Length` que mienten, enteros que desbordan, bombas de descompresión, pilas de intérprete sin tope, recursión infinita en formularios y patrones, nombres eternos… Varios nacen de fallos encontrados al revisar los motores de los PRs.
@@ -206,7 +208,7 @@ python3 medir/interactividad.py tabla         # resumen en texto
 
 ## Páginas corrientes
 
-Un motor puede bordar los monstruos y no saber pintar un triángulo: basta con hacerle un dibujante a medida a cada uno. Así que hay un examen con todo lo contrario, páginas pequeñas y sin malicia. `corrientes.py` escribe 224, cada una con tres de los treinta y un elementos que lleva cualquier documento (formas, trazos, guiones, texto, degradados, imágenes, transparencia, máscaras, recortes, forms, mosaicos, tablas, tramas finas, líneas de puntos, escaneos grandes, mallas, curvas de miles de puntos, planos de doscientos mil segmentos...), colocados al azar y distintos en cada ronda. Y como las escribe a partir de una escena, sabe también cómo tienen que salir: calcula la respuesta con numpy, sin ningún motor.
+Un motor puede bordar los monstruos y no saber pintar un triángulo: basta con hacerle un dibujante a medida a cada uno. Así que hay un examen con todo lo contrario, páginas pequeñas y sin malicia. `corrientes.py` escribe 320, cada una con tres de los cuarenta y tres elementos que lleva cualquier documento (formas, trazos, guiones, texto, degradados, imágenes, transparencia, máscaras, recortes, forms, mosaicos, tablas, tramas finas, líneas de puntos, escaneos grandes, mallas, curvas de miles de puntos, planos de doscientos mil segmentos, trazos que se pisan a sí mismos, escalas distintas en cada eje, forms que heredan de quien los llama...), colocados al azar y distintos en cada ronda. Y como las escribe a partir de una escena, sabe también cómo tienen que salir: calcula la respuesta con numpy, sin ningún motor.
 
 Se compara la página entera, en bloques de 8×8 píxeles, y está bien si no se ven distintos más del 2,5 % (4,5 % con mosaicos, tramas o celdas). El suavizado de los bordes cabe de sobra; que falte un elemento, no, porque cada página se sortea hasta que se nota. La velocidad no cuenta.
 

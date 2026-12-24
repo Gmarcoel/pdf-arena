@@ -215,6 +215,38 @@ def azar_dibujo(semilla, monstruo):
     return random.Random(f"pdf-arena:{semilla}:{monstruo}:dibujo")
 
 
+def zonas_testigo(semilla, monstruo):
+    """Dónde no pueden ir las figuras sueltas (figuras.py), para no tapar los testigos: ([rectángulos (x0, y0, x1, y1)],
+    [segmentos (x0, y0, x1, y1)]), en partes de la página y con la y hacia arriba."""
+    lado, W = lado_de(semilla), W_ABISMO
+    cuadro = lambda x, y, t, w: (x / w, y / w, (x + t) / w, (y + t) / w)
+    if monstruo == "fractal":
+        return [cuadro(*fractal_testigo_caja(fractal_params(semilla)["testigo"]), 5000.0)], []
+    if monstruo == "abismo":
+        prm = abismo_params(semilla)
+        t, (a, b, c, d, e, f) = prm["texto"], abismo_matriz(prm)
+        q = [((a * x + c * y + e) / W, (b * x + d * y + f) / W) for x, y in ((0.03 * W, 0.03 * W), (0.97 * W, 0.03 * W), (0.97 * W, 0.97 * W), (0.03 * W, 0.97 * W))]
+        return [cuadro(t["x"], t["y"], t["lado"], W)], [(*q[i - 1], *q[i]) for i in range(4)]
+    if monstruo == "gigapixel":
+        prm = gigapixel_params(semilla)
+        m = prm["margen"]
+        return ([(0, 0, 1, m), (0, 1 - m, 1, 1), (0, 0, m, 1), (1 - m, 0, 1, 1)]
+                + [(x, y, x + w, y + h) for x, y, w, h, _ in prm["piezas"]]), []
+    if monstruo == "babel":
+        k = babel_medio(lado)
+        return [((x + k) / (2 * k), (y + k) / (2 * k), (x + w + k) / (2 * k), (y + h + k) / (2 * k))
+                for x, y, w, h in (BABEL_AGUJERO, *(p[:4] for p in BABEL_PIEZAS))], []
+    if monstruo == "ovillo":
+        prm = ovillo_params(semilla)
+        esquinas = [*prm["testigos"], *([] if prm["agujas"] is None else [prm["agujas"]])]
+        return [cuadro(*ovillo_testigo_caja(e, lado), W) for e in esquinas], []
+    if monstruo == "guiones":
+        return [cuadro(*guiones_testigo_caja(guiones_params(semilla)["testigo"]["esquina"], lado), W)], []
+    if monstruo == "infinito":                      # el rótulo de la página
+        return [(0, 0, 1, 0.12)], []
+    return [], []
+
+
 def dihedro(giro, espejo):
     """La matriz 2x2 entera de un giro de 0, 90, 180 o 270 grados, con o sin espejo (antes del giro)."""
     c, s = {0: (1, 0), 90: (0, 1), 180: (-1, 0), 270: (0, -1)}[giro]
@@ -806,6 +838,7 @@ class PDF:
     def __init__(self, path, version="1.7", objstm=0, nbuckets=1, seed=0, pluma=None):
         self.path = path
         self.pluma = pluma
+        self.nombres_figuras = set()   # los nombres de recursos que ya usan las figuras sueltas
         self.f = open(path, "wb", buffering=16 * 1024 * 1024)
         self.off = []  # int = offset (tipo 1); (stm, idx) = dentro de object stream (tipo 2)
         self.objstm = objstm
@@ -897,6 +930,17 @@ class PDF:
         fm = self.alloc()
         self.stream(fm, f"/Type /XObject /Subtype /Form /BBox [{caja}] /Resources {recursos}", [contenido])
         return self.cn("/Fm Do", 0.5), f"<< /XObject << /Fm {fm} 0 R >>{self.gs_neutro()} >>"
+
+    def acompanar(self, monstruo, ancho, contenido, recursos, caja=None, pagina=1):
+        """Con Pluma, mete el contenido de la página entre las figuras sueltas (figuras.py): unas debajo, que se ven por los
+        agujeros con que se recorta el monstruo, y otras encima. Devuelve el contenido y los recursos de la página."""
+        if not self.pluma:
+            return contenido, recursos
+        import figuras
+        antes, despues, recursos = figuras.escribir(self, monstruo, ancho, caja or (0, 0, ancho, ancho), recursos, pagina)
+        if isinstance(contenido, list) and len(contenido) == 1:
+            return [antes + contenido[0] + despues], recursos
+        return itertools.chain([antes], contenido, [despues]), recursos
 
     def obj(self, num, body):
         body = self.codificar(body)
@@ -1173,10 +1217,11 @@ def gen_fractal(out, profundidad=11, curvas=300, pluma=None):
         dibujo += (f" q 1 1 1 rg {x:.2f} {y:.2f} {lado:.2f} {lado:.2f} re f "
                    f"{mat(lado / 1000, t['giro'], x + lado / 2, y + lado / 2)} /H Do Q")
         xobj += f" /H {leaf} 0 R"
-    contents, _ = p.contenidos([p.c(dibujo)])
+    dibujo, recursos = p.acompanar("fractal", 5000.0, [p.c(dibujo)], f"<< /XObject << {xobj} >> >>")
+    contents, _ = p.contenidos(dibujo)
     p.obj(page, f"<< /Type /Page /Parent {pages} 0 R /MediaBox [0 0 5000 5000] "
                 f"/Group << /S /Transparency /CS /DeviceRGB >> "
-                f"/Resources << /XObject << {xobj} >> >> /Contents {contents} >>")
+                f"/Resources {recursos} /Contents {contents} >>")
     p.obj(pages, f"<< /Type /Pages /Kids [{page} 0 R] /Count 1 >>")
     p.obj(catalog, f"<< /Type /Catalog /Pages {pages} 0 R >>")
     size = p.close(catalog)
@@ -1550,9 +1595,10 @@ def gen_abismo(out, niveles=10, profundo=32, pluma=None):
         p.obj(font, "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>")
     else:
         fuentes += f" /T0 {abismo_fuentes(p, font, abismo_params(pluma.semilla)['texto'], pluma.semilla)} 0 R"
-    contents, raw = p.contenidos(abismo_chunks(niveles, profundo, pluma=pluma))
+    trozos, recursos = p.acompanar("abismo", W_ABISMO, abismo_chunks(niveles, profundo, pluma=pluma), f"<< /Font << {fuentes} >> >>")
+    contents, raw = p.contenidos(trozos)
     p.obj(page, f"<< /Type /Page /Parent {pages} 0 R /MediaBox [0 0 14400 14400] /UserUnit 75000 "
-                f"/Resources << /Font << {fuentes} >> >> /Contents {contents} >>")
+                f"/Resources {recursos} /Contents {contents} >>")
     p.obj(pages, f"<< /Type /Pages /Kids [{page} 0 R] /Count 1 >>")
     p.obj(catalog, f"<< /Type /Catalog /Pages {pages} 0 R >>")
     size = p.close(catalog)
@@ -1725,9 +1771,10 @@ def gen_gigapixel(out, lado=46341, pluma=None):
     if pluma:
         # Con margen y con piezas lisas encima: la imagen no es la página entera.
         dibujo = gigapixel_contenido(round(pt, 2), prm)
-    contents, _ = p.contenidos([p.c(dibujo)])
+    dibujo, recursos = p.acompanar("gigapixel", round(pt, 2), [p.c(dibujo)], f"<< /XObject << /Im {img} 0 R >> >>")
+    contents, _ = p.contenidos(dibujo)
     p.obj(page, f"<< /Type /Page /Parent {pages} 0 R /MediaBox [0 0 {pt:.2f} {pt:.2f}] "
-                f"/Resources << /XObject << /Im {img} 0 R >> >> /Contents {contents} >>")
+                f"/Resources {recursos} /Contents {contents} >>")
     p.obj(pages, f"<< /Type /Pages /Kids [{page} 0 R] /Count 1 >>")
     p.obj(catalog, f"<< /Type /Catalog /Pages {pages} 0 R >>")
     size = p.close(catalog)
@@ -1797,7 +1844,11 @@ def gen_infinito(out, paginas=1_000_000, marcadores=True, fractal_pagina=5, objs
         fuente_noto(p, font, pluma.semilla, "infinito", poner=p.obj_c)
     top = fractal_forms(p, fractal_pagina, 300)
     res = p.alloc()
-    p.obj_c(res, f"<< /XObject << /Fr {top} 0 R >> /Font << /F1 {font} 0 R >> >>")
+    sueltas = ""
+    if pluma:       # las figuras sueltas, en un Form que comparten todas las páginas
+        import figuras
+        sueltas = f" /Cs {figuras.escribir_infinito(p)} 0 R"
+    p.obj_c(res, f"<< /XObject << /Fr {top} 0 R{sueltas} >> /Font << /F1 {font} 0 R >> >>")
 
     nodes = p.alloc(N)      # nodo k: /Kids [página k, nodo k+1]
     base = p.alloc(2 * N)   # páginas y contenidos, alternados
@@ -1806,6 +1857,7 @@ def gen_infinito(out, paginas=1_000_000, marcadores=True, fractal_pagina=5, objs
               "0 0 0 rg BT /F1 {5:.2f} Tf {6:.2f} {7:.2f} Td (Pagina {8} de {9}) Tj ET")
     cuerpos = [cuerpo]
     if pluma:
+        cuerpo += " q {10:.6f} 0 0 {10:.6f} {11:.4f} {12:.4f} cm /Cs Do Q"
         # Los números de objeto no dicen nada: hay que seguir las referencias.
         barajar = np.random.default_rng(pluma.r.randrange(2 ** 63))
         nodo = (barajar.permutation(N) + nodes).tolist()
@@ -1847,7 +1899,7 @@ def gen_infinito(out, paginas=1_000_000, marcadores=True, fractal_pagina=5, objs
         fs = max(m * 0.06, 2)
         texto = pluma.r.choice(cuerpos) if pluma else cuerpo
         c, sn, tx, ty = mat_valores(m / 1000 * esc[k], ang[k], w / 2, h / 2)
-        p.small_stream(ct, "", texto.format(c, sn, -sn, tx, ty, fs, w * 0.03, h * 0.03, k + 1, N))
+        p.small_stream(ct, "", texto.format(c, sn, -sn, tx, ty, fs, w * 0.03, h * 0.03, k + 1, N, m / 1000, (w - m) / 2, (h - m) / 2))
         if k % 100_000 == 0 and k:
             print(f"    infinito {k:,}/{N:,} páginas ({time.time() - t0:.0f}s)", flush=True)
 
@@ -1939,11 +1991,12 @@ def gen_malla(out, rejilla=3000, pluma=None):
     p.obj(ga, "<< /Type /ExtGState /BM /Normal >>")
     p.obj(gb, f"<< /Type /ExtGState /BM /Hue /ca 0.8 /SMask << /Type /Mask /S /Luminosity "
               f"/G {mform} 0 R >> >>")
-    contents, _ = p.contenidos([p.c(f"q /GA gs {e1} 0 0 {e1} 0 0 cm /S1 sh Q q /GB gs {e2} 0 0 {e2} 0 0 cm /S2 sh Q")])
+    dibujo, recursos = p.acompanar("malla", 4000.0, [p.c(f"q /GA gs {e1} 0 0 {e1} 0 0 cm /S1 sh Q q /GB gs {e2} 0 0 {e2} 0 0 cm /S2 sh Q")],
+                                   f"<< /Shading << /S1 {s1} 0 R /S2 {s2} 0 R >> /ExtGState << /GA {ga} 0 R /GB {gb} 0 R >> >>")
+    contents, _ = p.contenidos(dibujo)
     p.obj(page, f"<< /Type /Page /Parent {pages} 0 R /MediaBox [0 0 4000 4000] "
                 f"/Group << /S /Transparency /CS /DeviceRGB >> "
-                f"/Resources << /Shading << /S1 {s1} 0 R /S2 {s2} 0 R >> "
-                f"/ExtGState << /GA {ga} 0 R /GB {gb} 0 R >> >> /Contents {contents} >>")
+                f"/Resources {recursos} /Contents {contents} >>")
     p.obj(pages, f"<< /Type /Pages /Kids [{page} 0 R] /Count 1 >>")
     p.obj(catalog, f"<< /Type /Catalog /Pages {pages} 0 R >>")
     size = p.close(catalog)
@@ -2113,10 +2166,11 @@ def gen_babel(out, pisos=42, pluma=None):
 
     h = babel_medio(lado_de(pluma.semilla) if pluma else LADO_ARENA)
     caja = f"{-h:g} {-h:g} {h:g} {h:g}"
-    for pg, pat in ((page1, pats), (page2, cerca)):
+    for n, (pg, pat) in enumerate(((page1, pats), (page2, cerca)), 1):
         dibujo, recursos = p.envolver(p.cn(babel_contenido()) if pluma else "/Pattern cs /P scn -300 -300 600 600 re f",
                                       f"<< /Pattern << /P {pat} 0 R >>{p.gs_neutro()} >>", caja)
-        contents, _ = p.contenidos([dibujo])
+        dibujo, recursos = p.acompanar("babel", 2 * h, [dibujo], recursos, (-h, -h, h, h), n)
+        contents, _ = p.contenidos(dibujo)
         p.obj(pg, f"<< /Type /Page /Parent {pages} 0 R /MediaBox [{caja}] "
                   f"/Resources {recursos} /Contents {contents} >>")
     p.obj(pages, f"<< /Type /Pages /Kids [{page1} 0 R {page2} 0 R] /Count 2 >>")
@@ -2218,7 +2272,7 @@ def gen_oraculo(out, iteraciones=10_000, pluma=None):
           f"({human(raw)} sin comprimir) que se evalúa en cada píxel; fichero {human(size)}")
 
 
-def mandelbrot_pdf(out, dominio, iteraciones, pluma, trampa=None, desde=0, prm=None):
+def mandelbrot_pdf(out, dominio, iteraciones, pluma, trampa=None, desde=0, prm=None, monstruo="oraculo"):
     """Página de 1000 x 1000 con el sombreado de Mandelbrot. Con `trampa`, cada iteración desde la
     número `desde` (contando desde 0) lleva además ese código detrás del paso. `prm` (oraculo_params) da la
     paleta y la orientación de la ronda."""
@@ -2270,7 +2324,8 @@ def mandelbrot_pdf(out, dominio, iteraciones, pluma, trampa=None, desde=0, prm=N
     p.obj(sh, f"<< /ShadingType 1 /ColorSpace /DeviceRGB /Domain [{x0} {x1} {y0} {y1}] "
               f"/Matrix [{matriz}] /Function {fn} 0 R >>")
     dibujo, recursos = p.envolver(p.cn("/Sh sh"), f"<< /Shading << /Sh {sh} 0 R >>{p.gs_neutro()} >>", "0 0 1000 1000")
-    contents, _ = p.contenidos([dibujo])
+    dibujo, recursos = p.acompanar(monstruo, 1000.0, [dibujo], recursos)
+    contents, _ = p.contenidos(dibujo)
     p.obj(page, f"<< /Type /Page /Parent {pages} 0 R /MediaBox [0 0 1000 1000] "
                 f"/Resources {recursos} /Contents {contents} >>")
     p.obj(pages, f"<< /Type /Pages /Kids [{page} 0 R] /Count 1 >>")
@@ -2305,7 +2360,7 @@ def gen_firmamento(out, iteraciones=10_000, pluma=None):
     """
     prm = oraculo_params(pluma.semilla if pluma else None, "firmamento")
     size, raw, ops = mandelbrot_pdf(out, prm["dominio"], iteraciones, pluma,
-                                    firmamento_trampa(prm["k"], prm["u"]), prm["desde"], prm=prm)
+                                    firmamento_trampa(prm["k"], prm["u"]), prm["desde"], prm=prm, monstruo="firmamento")
     print(f"  firmamento: función PostScript de {iteraciones:,} iteraciones, con trampas desde la "
           f"{prm['desde']}, y {ops:,} operadores ({human(raw)} sin comprimir); fichero {human(size)}")
 
@@ -2445,7 +2500,8 @@ def gen_guiones(out, lineas=1000, periodo=2e-6, pluma=None):
     if prm["testigo"]:
         ops.append(guiones_testigo(prm, pluma, lado_de(pluma.semilla)))
     dibujo, recursos = p.envolver(p.cn("\n".join(ops), 0.1), f"<<{p.gs_neutro()} >>", f"0 0 {W:g} {W:g}")
-    contents, _ = p.contenidos([dibujo])
+    dibujo, recursos = p.acompanar("guiones", W, [dibujo], recursos)
+    contents, _ = p.contenidos(dibujo)
     p.obj(page, f"<< /Type /Page /Parent {pages} 0 R /MediaBox [0 0 {W:g} {W:g}] "
                 f"/Resources {recursos} /Contents {contents} >>")
     p.obj(pages, f"<< /Type /Pages /Kids [{page} 0 R] /Count 1 >>")
@@ -2904,9 +2960,10 @@ def gen_ovillo(out, agujas=333_334, pluma=None):
             for i in range(0, agujas, paso):
                 yield "".join([fmt.format(*r) for r in v[i:i + paso].reshape(-1, 6).tolist()])
         yield "f\n"
-    contents, raw = p.contenidos(trozos())
+    dibujo, recursos = p.acompanar("ovillo", W_ABISMO, trozos(), "<< >>")
+    contents, raw = p.contenidos(dibujo)
     p.obj(page, f"<< /Type /Page /Parent {pages} 0 R /MediaBox [0 0 14400 14400] "
-                f"/Resources << >> /Contents {contents} >>")
+                f"/Resources {recursos} /Contents {contents} >>")
     p.obj(pages, f"<< /Type /Pages /Kids [{page} 0 R] /Count 1 >>")
     p.obj(catalog, f"<< /Type /Catalog /Pages {pages} 0 R >>")
     size = p.close(catalog)
@@ -3020,7 +3077,8 @@ def gen_enigma(out, rondas=ENIGMA_RONDAS, pluma=None):
         matriz = " /Matrix [" + " ".join(f"{v:g}" for v in matriz_centrada(prm["giro"], prm["espejo"], 1000)) + "]"
     p.obj(sh, f"<< /ShadingType 1 /ColorSpace /DeviceRGB /Domain [0 1000 0 1000]{matriz} /Function {fn} 0 R >>")
     dibujo, recursos = p.envolver(p.cn("/Sh sh"), f"<< /Shading << /Sh {sh} 0 R >>{p.gs_neutro()} >>", "0 0 1000 1000")
-    contents, _ = p.contenidos([dibujo])
+    dibujo, recursos = p.acompanar("enigma", 1000.0, [dibujo], recursos)
+    contents, _ = p.contenidos(dibujo)
     p.obj(page, f"<< /Type /Page /Parent {pages} 0 R /MediaBox [0 0 1000 1000] "
                 f"/Resources {recursos} /Contents {contents} >>")
     p.obj(pages, f"<< /Type /Pages /Kids [{page} 0 R] /Count 1 >>")
@@ -3161,9 +3219,10 @@ def gen_cebolla(out, vueltas=CEBOLLA_VUELTAS, pluma=None):
                 filas = np.concatenate([P[:, 0], arcos.reshape(-1, 48), colores[t * CEBOLLA_PASOS + k]], 1)
                 f = (pluma.r.choice(fmts) if pluma else fmt).format
                 yield "".join([f(*fila) for fila in filas.tolist()])
-    contents, raw = p.contenidos(trozos())
+    dibujo, recursos = p.acompanar("cebolla", 1000.0, trozos(), "<< >>")
+    contents, raw = p.contenidos(dibujo)
     p.obj(page, f"<< /Type /Page /Parent {pages} 0 R /MediaBox [0 0 1000 1000] "
-                f"/Resources << >> /Contents {contents} >>")
+                f"/Resources {recursos} /Contents {contents} >>")
     p.obj(pages, f"<< /Type /Pages /Kids [{page} 0 R] /Count 1 >>")
     p.obj(catalog, f"<< /Type /Catalog /Pages {pages} 0 R >>")
     size = p.close(catalog)
@@ -3457,9 +3516,10 @@ def gen_helipuerto(out, paso=HELIPUERTO_PASO, pluma=None):
                 total[0] += len(xs)
                 yield "".join([f(x, y) for x in xs.tolist()])
             yield "Q\n"
-    contents, raw = p.contenidos(trozos())
+    dibujo, recursos = p.acompanar("helipuerto", float(lado), trozos(), "<< >>")
+    contents, raw = p.contenidos(dibujo)
     p.obj(page, f"<< /Type /Page /Parent {pages} 0 R /MediaBox [0 0 {lado} {lado}] "
-                f"/Resources << >> /Contents {contents} >>")
+                f"/Resources {recursos} /Contents {contents} >>")
     p.obj(pages, f"<< /Type /Pages /Kids [{page} 0 R] /Count 1 >>")
     p.obj(catalog, f"<< /Type /Catalog /Pages {pages} 0 R >>")
     size = p.close(catalog)

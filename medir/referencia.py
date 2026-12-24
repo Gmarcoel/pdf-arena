@@ -17,6 +17,7 @@ import numpy as np
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
+import figuras  # noqa: E402
 import generar as g  # noqa: E402
 
 N = 1000  # lado en píxeles; main lo cambia al de cada ronda (generar.lado_ronda: 992 o 1008, o 1000 en las de antes)
@@ -892,10 +893,10 @@ def infinito_con_noto(ruta):
 
 def fractal_con_testigo(ruta):
     """Si el PDF del fractal lleva el cuadro testigo (desde el 21-12-2026): el diccionario /XObject de la página tiene
-    dos entradas (la cadena y la hoja); los de los niveles, una. Los de rondas anteriores con semilla no lo llevan, y
+    dos entradas (la cadena y la hoja), o más si van las figuras sueltas; los de los niveles, una. Los de rondas anteriores con semilla no lo llevan, y
     su respuesta no se puede escribir con el cuadro."""
     d = re.sub(rb'%[^\r\n]*', b'', open(ruta, 'rb').read())
-    return any(len(re.findall(rb'\d+\s+0\s+R', m)) == 2 for m in re.findall(rb'/XObject\s*<<(.*?)>>', d, re.S))
+    return any(len(re.findall(rb'\d+\s+0\s+R', m)) >= 2 for m in re.findall(rb'/XObject\s*<<(.*?)>>', d, re.S))
 
 
 def fractal_testigo_zona(semilla, n=None):
@@ -1036,6 +1037,28 @@ def semilla_ronda(mon):
     return g.semilla_de_ronda(m.group(1).decode()) if m else None
 
 
+def base_infinito(semilla, pagina, n=None, paginas=1_000_000):
+    """La matriz que lleva el cuadro de 1000 de las figuras sueltas del infinito a las muestras de esa página, y su tamaño
+    en píxeles (alto, ancho)."""
+    n = N if n is None else n
+    pg = infinito_pagina(semilla, pagina, paginas)
+    w, h, giro = pg['w'], pg['h'], pg['giro']
+    dw, dh = (w, h) if giro in (0, 180) else (h, w)
+    k, m = n / max(dw, dh), min(w, h)
+    p = [_de_pagina((w - m) / 2 + x * m / 1000, (h - m) / 2 + y * m / 1000, w, h, giro, k) for x, y in ((0, 0), (1, 0), (0, 1))]
+    M = figuras.M
+    o, u, v = ([float(c) * M for c in q] for q in p)
+    return (u[0] - o[0], u[1] - o[1], v[0] - o[0], v[1] - o[1], *o)
+
+
+def con_sueltas(img, semilla, monstruo, pagina):
+    """La respuesta `img` (de 0 a 1) con las figuras sueltas que lleva el monstruo desde el 24-12-2026 (figuras.py)."""
+    if monstruo not in figuras.MONSTRUOS or not figuras.con_figuras(semilla):
+        return img
+    base = base_infinito(semilla, pagina) if monstruo == 'infinito' else None
+    return figuras.poner(np.asarray(img) * 255, semilla, monstruo, 1 if base else pagina, base) / 255
+
+
 def main():
     """Las respuestas de los PDFs de out/: las de una ronda con `%ronda` van a out/medidas/referencias/<semilla>/;
     las de antes, sin semilla, a out/medidas/referencia_*.ppm."""
@@ -1065,6 +1088,7 @@ def main():
         res = f(semilla)
         if res is None:  # el gigapixel solo tiene respuesta con semilla; el fractal de rondas anteriores, sin testigo, no
             continue
+        res = con_sueltas(res, semilla, mon, int(nombre.rsplit('_p', 1)[1]))
         os.makedirs(out, exist_ok=True)
         im = (np.clip(res, 0, 1) * 255 + 0.5).astype(np.uint8)
         with open(os.path.join(out, f'referencia_{nombre}.ppm'), 'wb') as fich:

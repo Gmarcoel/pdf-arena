@@ -582,6 +582,54 @@ def maquina():
 CARGA_ALTA = 0.8  # carga media por núcleo a partir de la cual se avisa: con el Mac ocupado, los tiempos no valen
 
 
+OCUPADO_ALTO = 25   # % de los núcleos rápidos en uso a partir del cual se espera antes de una prueba con reloj
+
+
+def ocupacion(segundos=0.4):
+    """Qué parte de los núcleos rápidos está en uso (de 0 a 100), o None si no se sabe (fuera de macOS). La carga media no
+    sirve para esto: cuenta también lo que va con prioridad de fondo (el análisis de Fotos, con el Mac enchufado y sin
+    nadie delante), que macOS deja en los núcleos lentos y no estorba a los lectores."""
+    if sys.platform != 'darwin':
+        return None
+    lib = ctypes.CDLL(None)
+    lib.mach_host_self.restype = ctypes.c_uint
+
+    def tics():
+        n, cuantos, p = ctypes.c_uint(), ctypes.c_uint(), ctypes.POINTER(ctypes.c_uint)()
+        if lib.host_processor_info(lib.mach_host_self(), 2, ctypes.byref(n), ctypes.byref(p), ctypes.byref(cuantos)):  # PROCESSOR_CPU_LOAD_INFO
+            return None
+        v = [p[k * 4:k * 4 + 4] for k in range(n.value)]            # usuario, sistema, libre, nice
+        lib.vm_deallocate(ctypes.c_uint.in_dll(lib, 'mach_task_self_').value, ctypes.cast(p, ctypes.c_void_p), ctypes.c_size_t(cuantos.value * 4))
+        return v
+
+    a = tics()
+    time.sleep(segundos)
+    b = tics()
+    if not a or not b:
+        return None
+    usos = sorted(1 - (y[2] - x[2]) / max(1, sum(y) - sum(x)) for x, y in zip(a, b))
+    r = subprocess.run(['sysctl', '-n', 'hw.perflevel0.logicalcpu'], capture_output=True, text=True).stdout.strip()
+    rapidos = int(r) if r.isdigit() else len(usos)                  # los de fondo llenan los lentos: quedan al final
+    return round(100 * sum(usos[:rapidos]) / rapidos)
+
+
+def esperar_libre(minutos=5):
+    """Antes de cada prueba con reloj: espera a que los núcleos rápidos estén libres, y devuelve cuánto estaban en uso al
+    empezar. Si no se libran en ese rato, avisa y sigue: queda apuntado en el resultado (`ocupado`)."""
+    fin, aviso = time.time() + minutos * 60, False
+    while True:
+        o = ocupacion()
+        if o is None or o <= OCUPADO_ALTO:
+            return o
+        if time.time() > fin:
+            print(f'OJO: la máquina sigue ocupada (el {o} % de los núcleos rápidos): este tiempo no va a valer', file=sys.stderr, flush=True)
+            return o
+        if not aviso:
+            print(f'  (esperando: el {o} % de los núcleos rápidos está en uso)', file=sys.stderr, flush=True)
+            aviso = True
+        time.sleep(3)
+
+
 def contexto(cmd=None):
     """Lo que hay que saber de cada medición para fiarse de ella después: la carga de la máquina justo antes de medir
     (media de un minuto; incluye lo que acabe de calcular la propia arena) y la huella del binario medido."""
@@ -660,8 +708,12 @@ def avisar_carga():
     for c in sin_proteger():
         print(f'OJO: Spotlight indexa {c}/ y puede cargar la máquina mientras se mide. Para que no la toque: '
               f'mv {c} {c}.noindex && ln -s {os.path.basename(c)}.noindex {c}', file=sys.stderr, flush=True)
-    carga = os.getloadavg()[0]
-    if carga > CARGA_ALTA * os.cpu_count():
+    carga, ocupado = os.getloadavg()[0], ocupacion(1)
+    if ocupado is not None:
+        if ocupado > OCUPADO_ALTO:
+            print(f'OJO: la máquina está ocupada (el {ocupado} % de los núcleos rápidos). Las pruebas con reloj esperarán a '
+                  f'que se libre: mejor cerrar lo que esté calculando.', file=sys.stderr, flush=True)
+    elif carga > CARGA_ALTA * os.cpu_count():
         print(f'OJO: la máquina está cargada (media de {carga:.1f} con {os.cpu_count()} núcleos): los tiempos no van a '
               f'valer. Cerrar lo que esté calculando y volver a empezar.', file=sys.stderr, flush=True)
 
@@ -705,7 +757,7 @@ def semilla_de_ruta(ruta):
     return semilla
 
 
-def juzgar(ruta, pdf, semilla):
+def juzgar(ruta, pdf, semilla, pagina=1):
     """Lo que se sabe del dibujo sin compararlo con la respuesta: si es de un solo color ('uniforme') o si suspende el
     testigo del monstruo ('testigo': el motivo). Un paso que dice haber terminado y no deja un dibujo legible, o lo
     deja a otro tamaño, tampoco vale; un píxel de más o de menos, sí (hay quien redondea hacia arriba), y se quita o se
@@ -716,18 +768,21 @@ def juzgar(ruta, pdf, semilla):
         return {'testigo': 'Dice que termina, pero no deja ningún dibujo'}
     if not img.size:
         return {'testigo': 'Dice que termina, pero no deja ningún dibujo'}
-    if (img == img[0, 0]).all():
-        return {'uniforme': True}
     h, w = img.shape[:2]
+    # con las figuras sueltas dibujadas, la página de un solo color se mira fuera de ellas
+    m = ~_cubierto(semilla, pdf, max(h, w))[:h, :w] if h == w else np.ones((h, w), bool)
+    if (img[m] == img[m][0]).all():
+        return {'uniforme': True}
     if abs(max(h, w) - LADO) > 1:
         return {'testigo': f'No dibuja la página al tamaño pedido ({w} × {h} px, con {LADO} de lado mayor)'}
-    if pdf not in TESTIGOS:
-        return {}
-    if abs(min(h, w) - LADO) > 1:  # todos los monstruos con testigo son cuadrados
-        return {'testigo': f'No dibuja la página al tamaño pedido ({w} × {h} px, con {LADO} de lado mayor)'}
-    if (h, w) != (LADO, LADO):
-        img = np.pad(img, ((0, max(0, LADO - h)), (0, max(0, LADO - w)), (0, 0)), mode='edge')[:LADO, :LADO]
-    motivo = TESTIGOS[pdf](img, semilla)
+    motivo = None
+    if pdf in TESTIGOS:
+        if abs(min(h, w) - LADO) > 1:  # todos los monstruos con testigo son cuadrados
+            return {'testigo': f'No dibuja la página al tamaño pedido ({w} × {h} px, con {LADO} de lado mayor)'}
+        if (h, w) != (LADO, LADO):
+            img = np.pad(img, ((0, max(0, LADO - h)), (0, max(0, LADO - w)), (0, 0)), mode='edge')[:LADO, :LADO]
+        motivo = TESTIGOS[pdf](img, semilla)
+    motivo = motivo or testigo_sueltas(img, pdf, semilla, pagina)
     return {'testigo': motivo} if motivo else {}
 
 
@@ -738,7 +793,7 @@ def sesion(lector, pdf, nombre, paginas, limite, carpeta):
     cmd = comando(lector, fichero, prefijo, paginas)
     if cmd is None:
         return None
-    ctx = contexto(cmd)
+    ctx = contexto(cmd) | {'ocupado': esperar_libre()}
     log = f'{prefijo}_{nombre}.log'
     with open(log, 'w') as ferr:
         proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=ferr, cwd=MEDIR, start_new_session=True)
@@ -808,7 +863,7 @@ def sesion(lector, pdf, nombre, paginas, limite, carpeta):
         if 'error' in p:
             p['error'] = limpiar(p['error'])
         if p.get('paso') == 'pagina' and 's' in p:
-            p.update(juzgar(f'{prefijo}_p{p.get("n")}.ppm', pdf, semilla))
+            p.update(juzgar(f'{prefijo}_p{p.get("n")}.ppm', pdf, semilla, p.get('n')))
     dibujos = {str(n): huella(f'{prefijo}_p{n}.ppm') for n in paginas if os.path.exists(f'{prefijo}_p{n}.ppm')}
     if semilla_de(pdf) != semilla:
         raise SystemExit(f'{os.path.relpath(fichero, RAIZ)} ha cambiado de semilla mientras se medía a {lector}')
@@ -1137,6 +1192,49 @@ def _zona_lisa(a, dentro, fuera, e):
     return bool(m.any()) and float(a[m].std(axis=0).max()) < TESTIGO_LISO
 
 
+def _sueltas(semilla, monstruo, N):
+    """Las cajas, en píxeles, de las figuras sueltas del monstruo (figuras.py), si las lleva: ahí no miran sus testigos."""
+    _generar()
+    import figuras
+    if not figuras.con_figuras(semilla):
+        return []
+    return [((x - q) * N, (1 - y - q) * N, (x + q) * N, (1 - y + q) * N) for x, y, q in figuras.sitios(semilla, monstruo)]
+
+
+def _cubierto(semilla, monstruo, N):
+    """Los píxeles que tapan las figuras sueltas."""
+    _generar()
+    import figuras
+    con = monstruo in figuras.MONSTRUOS and figuras.con_figuras(semilla)
+    return figuras.cubierto(semilla, monstruo, N) if con else np.zeros((N, N), bool)
+
+
+SUELTAS_MAL = 0.4       # la parte de sus bloques que tiene que salir mal para dar por perdida una figura suelta
+SUELTAS_PERDON = 1      # las que se perdonan por página
+
+
+def testigo_sueltas(img, pdf, semilla, pagina):
+    """Las figuras sueltas que van encima y debajo de cada monstruo (figuras.py, desde el 24-12-2026): formas, trazos, texto,
+    una imagen, degradados, transparencia y recortes, como en cualquier página. Las pierde quien solo sabe dibujar
+    nuestros monstruos. Se mira cada una por bloques, donde su color no depende del monstruo."""
+    _generar()
+    import figuras
+    if pdf not in figuras.MONSTRUOS or not figuras.con_figuras(semilla):
+        return None
+    base = None
+    if pdf == 'infinito':
+        if os.path.dirname(os.path.abspath(__file__)) not in sys.path:
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import referencia
+        base, pagina = referencia.base_infinito(semilla, pagina, max(img.shape[:2])), 1
+    res = figuras.fallos(img, semilla, pdf, pagina, base)
+    mal = [t for t, _, v in res if v > SUELTAS_MAL]
+    if len(mal) > SUELTAS_PERDON:
+        return (f'Dibuja mal {len(mal)} de las {len(res)} figuras sueltas (formas, trazos, texto, una imagen, degradados...) '
+                f'que acompañan al monstruo')
+    return None
+
+
 def _en_blanco_fuera(a, cajas, e):
     """¿Es papel en blanco toda la página `a` fuera de los rectángulos `cajas` (en píxeles, con `e` de margen)? Es la
     regla de las páginas en blanco (`uniforme`), que con un cuadro testigo bien dibujado en una esquina ya no salta
@@ -1158,7 +1256,7 @@ def testigo_babel(img, semilla=None):
     px = lambda x, y, w, h: ((x + M) / (2 * M) * N, (M - y - h) / (2 * M) * N, (x + w + M) / (2 * M) * N,
                              (M - y) / (2 * M) * N)
     cuadro, agujero, piezas = g.BABEL_CUADRO, g.BABEL_AGUJERO, g.BABEL_PIEZAS
-    fuera = [px(*agujero)] + [px(x, y, w, h) for x, y, w, h, _ in piezas]
+    fuera = [px(*agujero)] + [px(x, y, w, h) for x, y, w, h, _ in piezas] + _sueltas(semilla, 'babel', N)
     e = max(2, round(N * 0.008))
     if _zona_lisa(a, px(*cuadro), fuera, e):
         return 'El patrón no sale: la zona que llena es de un solo color y solo se ven las piezas lisas de encima'
@@ -1184,7 +1282,7 @@ def testigo_gigapixel(img, semilla=None):
     k = int(N * prm['margen'])
     e = max(2, round(N * 0.008))  # lejos de los bordes, para cualquier suavizado
     piezas = [(x * N, (1 - y - h) * N, (x + w) * N, (1 - y) * N) for x, y, w, h, _ in prm['piezas']]
-    if _zona_lisa(a, (k, k, N - k, N - k), piezas, e):
+    if _zona_lisa(a, (k, k, N - k, N - k), piezas + _sueltas(semilla, 'gigapixel', N), e):
         return 'La imagen no sale: la zona que ocupa es de un solo color y solo se ven el fondo y las piezas lisas'
     fondo = _rgb(prm['fondo'])
     zonas = [a[e:N - e, e:k - e], a[e:N - e, N - k + e:N - e], a[e:k - e, e:N - e], a[N - k + e:N - e, e:N - e]]
@@ -1352,7 +1450,7 @@ def testigo_ovillo(img, semilla=None):
     for esquina in esquinas:
         x0, y0, t = g.ovillo_testigo_caja(esquina, N)
         cajas.append((x0 / px, N - (y0 + t) / px, (x0 + t) / px, N - y0 / px))
-    if _en_blanco_fuera(img, cajas, e):
+    if _en_blanco_fuera(img, cajas + _sueltas(semilla, 'ovillo', N), e):
         return 'Página en blanco'
     cob = []
     for esquina in esquinas:
@@ -1398,11 +1496,16 @@ def _figuras_ovillo(img, prm, c, N):
     if prm.get('figuras') is None:
         return None
     mal = total = 0
+    tapado = _cubierto(prm['figuras'], 'ovillo', N)
     for f, k, dentro, fuera in _mascaras_figuras(prm['figuras'], N):
         z = img[f:f + dentro.shape[0], k:k + dentro.shape[1]].astype(float)
         tinta = ((255 - z) / np.maximum(255 - c, 1)).mean(2)
+        libre = ~tapado[f:f + dentro.shape[0], k:k + dentro.shape[1]]
+        dentro, fuera = dentro & libre, None if fuera is None else fuera & libre
+        if dentro.sum() < 40:       # la tapa una figura suelta
+            continue
         total += 1
-        if tinta[dentro].mean() < 0.9 or fuera is not None and tinta[fuera].mean() > 0.1:
+        if tinta[dentro].mean() < 0.9 or fuera is not None and fuera.any() and tinta[fuera].mean() > 0.1:
             mal += 1
     if mal:
         return (f'Dibuja mal {mal} de las {total} figuras (estrellas, anillos, letras, manchas...) que van entre las '
@@ -1423,7 +1526,7 @@ def testigo_guiones(img, semilla=None):
         return None
     px = g.W_ABISMO / N
     x0, y0, t = g.guiones_testigo_caja(prm['testigo']['esquina'], N)
-    if _en_blanco_fuera(img, [(x0 / px, N - (y0 + t) / px, (x0 + t) / px, N - y0 / px)], max(2, round(N * 0.004))):
+    if _en_blanco_fuera(img, [(x0 / px, N - (y0 + t) / px, (x0 + t) / px, N - y0 / px)] + _sueltas(semilla, 'guiones', N), max(2, round(N * 0.004))):
         return 'Página en blanco'
     col = _rgb(prm['testigo']['color'])
     peor = 1.0
@@ -1499,9 +1602,10 @@ def testigo_helipuerto(img, semilla=None):
     X = k[None, :] / esc
     Y = ((N - k[:, None]) * lado / N - (lado - H) / 2) / g.HELIPUERTO_ESCALA
     d = np.hypot(X - prm['centro'][0], Y - prm['centro'][1])
+    tapado = _cubierto(semilla, 'helipuerto', N)
     borde = 1.5 / esc                        # lejos de los bordes, para cualquier suavizado
     for color, cap, forma, (r0, r1) in (z for z in prm['zonas'] if z[1] != 1):
-        anillo = img[(d > r0 + borde) & (d < r1 - borde)].astype(float)
+        anillo = img[(d > r0 + borde) & (d < r1 - borde) & ~tapado].astype(float)
         if len(anillo) and (np.abs(anillo - _rgb(color)).max(axis=1) <= 40).mean() > 0.5:
             return ('Pinta un anillo que no existe alrededor del helipuerto: son trazos de longitud cero con remate plano '
                     'o cuadrado, que según ISO 32000 no pintan nada')

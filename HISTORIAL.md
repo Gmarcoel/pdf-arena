@@ -270,6 +270,18 @@ Seis lotes (20-12-2026, 33 pruebas). Categorías: base, filtro (ASCIIHex, ASCII8
 - `inglete_largo` (§8.4.3.5): una punta de 250 a 350 veces el grosor, dentro del límite `M`, y el mismo trazo con un límite menor, que se bisela. Poppler, Xpdf, pdf.js, LaminaPDF y otros ponen un tope propio, entre 130 y 170 veces; por debajo, el veredicto cambiaría con la semilla.
 - Mismos veredictos con cinco semillas y los lados 992 y 1008 en los 33 lectores; el fallo más pequeño, 37 (umbral 16). Las otras 63 salen byte a byte iguales. De paso, `filtro_ccitt` elige ahora colores que valgan también para `ccitt_g3` (que usa los mismos): alguna semilla no encontraba y paraba la generación.
 
+### Veintisiete pruebas más (24-12-2026)
+
+De la misma relectura de los PRs; con ellas son 95. Sin semilla, las 68 de antes salen igual byte a byte.
+
+- **Qué son**: `color_inicial`, `capa_texto`, `capa_xobject`, `glifos_opuestos`, `glifo_opuesto`, `indexed_decode`, `costura_larga`, `post_cambiada`, `tounicode_simbolica`, `smask_none`, `smask_solape`, `mascara_fina`, `type3_d0`, `bm_lista`, `bitshift`, `funcion_grande`, `contenido_trozos`, `fusion_no_separable`, `puntos_nulos`, `vertical_tj`, `recorte_patron`, `patron_anidado`, `miniatura`, `multiply_form`, `sombra_tinta`, `forms_pagina` y `forms_sellos`. El comentario de cada una dice qué apartado de la norma la decide. En las rondas, `relleno_trazo` lleva además en una mitad un path de 40.000 puntos: hay quien solo lo hacía bien con los cortos.
+- **`_malos`**: para cada prueba, lo que sale con el fallo que se vio. La semilla se sortea hasta que queda lejos del objetivo, así que nadie aprueba por casualidad.
+- **`bm_lista` y `bitshift`** se habían descartado en Páginas corrientes porque los maduros no coinciden. Aquí sí entran: en Conformidad manda la norma, y es clara.
+- **`recorte_patron`** nació de leer COBOL PDF 0.6.0, que deja los rellenos de una cadena de recortes para el final y no los suelta antes de un degradado. Los otros 18 lectores con que se probó, maduros incluidos, aciertan.
+- **`patron_anidado`** nació de leer Fiuu-Boom 0.2.0: si lo relleno cae entero dentro de una celda, que a su vez se rellena con otro mosaico con huecos, dibuja solo el de dentro y por los huecos asoma la página. Con la página entera rellena no le pasa, así que la prueba deja un margen. También lo hacen Solstice y BloodPDF; los otros 30 lectores con que se probó aciertan.
+- **Las cinco últimas** nacieron de leer reader-core 0.4.0, que falla en las cinco; los siete maduros aciertan en todas. Su caché de Forms salta con más de 500: pierde el Multiply de un Form sin `/Group` (`multiply_form`; también kret), toma por RGB las componentes de un degradado en `/Separation` (`sombra_tinta`) y se rinde con seiscientos Forms del tamaño de la página (`forms_pagina`). Con más de 20.000 usos de Forms no recorta por el `/BBox` (`forms_sellos`; ahí kret pierde el color heredado, y Tinta y BloodPDF se cuelgan). Y si la página trae una miniatura tan grande como lo pedido, enseña la miniatura (`miniatura`).
+- **Descartado**: `/DefaultRGB` (la suspendían todos los maduros con que se probó: ninguno lo aplica entero) y la máscara de luminosidad CMYK sin `/BC` (la norma dice negro; MuPDF y PDFium ponen blanco).
+
 ## Páginas corrientes (séptimo eje, 23-12-2026)
 
 Thorpedf (PR n.º 41) sacó 11 de 16 monstruos y 55 de 68 features con un dibujante hecho a la medida de cada monstruo, y con PDFs ajenos se quedaba en el 25 %: un triángulo le salía cuadrado. El usuario pidió mezclarlo y «encontrar la manera de seguir mejorando el bench para que ese tipo de lectores bajen hacia abajo por sus propias (in)capacidades».
@@ -324,6 +336,27 @@ La revisión de BloodPDF 0.1.0 (PR n.º 79) encontró tres rutas rápidas que so
 - **Medición** (semilla 534420686, los 40 lectores): 23 aciertan las 24 nuevas. BloodPDF, 6; Anacleto, 5; Galgo, 9; kret, 12; GoodhartPDF, 18.
 - Cada página tiene un tope de 6 GB por lector (`MEMORIA_GB`, en `paginas_corrientes.py`), porque van cuatro a la vez.
 
+### Noventa y seis páginas más (24-12-2026)
+
+Antes de la ronda completa, el usuario pidió sacar de los PRs todo lo que se pudiera. Se releyeron las revisiones de los PRs n.º 41 a 88 y se apuntó cada fallo de dibujo que no tenía página. Son doce tipos, ocho páginas de cada uno (de la 224 a la 319); las 224 primeras no cambian. Cada variante se tiene que notar frente al fallo que la inspiró.
+
+- **`engano`**: triángulos y pajaritas con los vértices en las esquinas de su caja, y contornos de cuatro curvas que casi son un círculo (Solstice, Anacleto, Cota PDF, BoquitaPDF).
+- **`cajas`**: un path de doscientos o de más de 4.096 rectángulos que se pisan, translúcido y con uniones redondas o en bisel (Centollo).
+- **`deforme`**: trazos, guiones y puntos bajo una matriz con otra escala en cada eje o inclinada (kret, KriptaPDF, Solstice, Colibrí, Cota PDF).
+- **`bits`**: imágenes grandes que no son RGB de ocho bits: un fax de más de 64 megapíxeles, una paleta, un gris con `/Decode` invertido y una plantilla (Solstice, Colibrí, Sangría, Churro).
+- **`repetida`**: la misma imagen con máscara, diminuta y grande, y un grupo cien veces (Centollo, Colibrí, COBOL PDF).
+- **`desmedido`**: una línea de guiones que acaba a diez mil puntos y mosaicos de cien mil puntos de alto, con el paso de una centésima o con una celda de seis pasos (Parrocha, BoquitaPDF, H1st0ry, Reader Core, Churro).
+- **`baldosa`**: mosaicos translúcidos, dentro de un Form con matriz o con un agujero pequeño (Solstice, Parrocha, COBOL PDF).
+- **`sello`**: Forms que dependen de quien los llama (Solstice, Cota PDF, Parrocha).
+- **`largo`**: contenidos de más de ocho megas comprimidos con cosas normales en medio (BoquitaPDF, Darkline, BloodPDF).
+- **`cruce`**: un trazo que se pisa a sí mismo, abierto y cerrado en el mismo `S`, y líneas cerradas de dos puntos con unión redonda (Solstice 0.2.5).
+- **`menuda`**: celdas de 1 × 1 que amplía su `/Matrix`, un motivo de más de mil puntos y una pila de cuarenta piezas (Darkline 1.5.13).
+- **`aparte`**: un anillo entre cientos de agujas, una `/BBox` de seis celdas y máscaras suaves en un JPEG o en cuatro y dieciséis bits (goPDF, Sangría, Churro).
+- Hay también un envoltorio nuevo: el fichero **híbrido** (`/XRefStm`) con una actualización encima (Centollo 1.4.1).
+- **Descartado**: rectángulos contiguos con sentidos alternos, agujas casi horizontales solapadas, pajaritas de menos de un píxel y mosaicos con paso de menos de un píxel (los maduros no coinciden entre sí, o ninguna página corriente los lleva); más de un millón de guiones en un path (lo prueba el monstruo de los guiones).
+- **Comprobado** con la semilla 82004: MuPDF, Xpdf, Ghostscript y pdf.js aciertan las 96; PDFium y Poppler, 93; PDFKit, 86.
+- **Qué separan** (misma semilla): goPDF, Teseo, Legio, Centollo y COBOL PDF, 96; Fiuu-Boom, 93; Darkline y ZigZagPdf, 92; Sangría y Churro, 90; H1st0ry, BoquitaPDF y Reader Core, 88; Parrocha, 85; LaminaPDF y PDFinitivo, 81; KriptaPDF, 80; Solstice, 78; Cota PDF, 77; kret, 55; Anacleto, 25. Solstice, Sangría, Churro y Darkline acertaban las 224 anteriores.
+
 ### El ruido que contaba como «ok» (24-12-2026)
 
 Corchete (PR n.º 56) no sabe leer el infinito: devuelve ruido, con las medidas de una carta vertical. Contaba como «ok» y le daba 3 de las 16: el infinito no tiene testigo ni N/A por distancia (hay políticas legítimas que quedan lejos), y al no coincidir las medidas con las de la respuesta, la diferencia salía vacía. Ahora un dibujo que no tiene las medidas de la página, con un píxel de margen, es N/A (`otras_medidas`, en `arena.py`). Vueltos a juzgar los 35 lectores anteriores: no cambia ninguno.
@@ -373,6 +406,14 @@ Nacidos de revisar los PRs n.º 74 (COBOL PDF 0.4.0: `ancho_negativo`, `indexed_
 - **`inflado_doble` y `contenido_inflado` no son lo mismo**: el segundo ya apuntaba a la misma función de parrocha, pero se infla 70 veces y su segundo stream va sin comprimir; la 0.1.13 lo aguanta y con 85 veces no.
 - **Probados y descartados**: ocho niveles de funciones cosidas con el mismo hijo cien veces (100^8: agotan también a PDFium, Poppler y Ghostscript), doce niveles de Forms con diez llamadas cada uno (cuelgan a MuPDF), mosaicos anidados. Tampoco han entrado un `/Count` falso, una cosida vacía, un DeviceN muy ancho, eexec con blancos, teselas de JPEG 2000, barridos de JPEG ni subrutinas Type1 negativas.
 
+## Cuarenta y dos casos hostiles más (24-12-2026)
+
+Salen de los PRs n.º 41 a 90 y son ya 116. El comentario de cada caso en `hostil.py` dice de qué lector viene. **Regla para entrar**: que lo aguanten al menos cuatro de los siete maduros (MuPDF, PDFium, Xpdf, Poppler, Ghostscript, pdf.js y PDFKit).
+
+- **Cinco se rebajaron** porque tumbaban a la mayoría de los maduros, y entonces no miden un fallo de nadie sino la paciencia de todos: `costura_pesada`, `funciones_abanico`, `glifos_cadena`, `jpx_bloques` y `jpx_teselas`. Esto no toca la norma de no rebajar la dificultad, que es de los monstruos.
+- **Los que tumban a algún maduro y se quedan**: `jpx_lado_enorme` (MuPDF, PDFium, Poppler), `mosaico_inmenso` (Xpdf, Poppler, Ghostscript), `mosaico_estirado` (PDFium, Poppler), `ps4_copia_doble` (Poppler, pdf.js), `sin_endstream` (PDFium, pdf.js), `tounicode_rango` (pdf.js, PDFKit), `imagen_cruzada` y `jpeg_progresivo_enorme` (pdf.js), `glifos_cadena` (PDFium, pdf.js, PDFKit) y `costura_pesada` (Ghostscript).
+- **Descartados**: expresiones de visibilidad anidadas (cuelgan a PDFium, Poppler, Xpdf y pdf.js), guiones que se acumulan en el mismo sitio (también cuelgan a los maduros), miles de textos con un glifo enorme, un Form con dos Flate seguidos que acaba en 30 GB (solo lo aguanta Xpdf) y un CCITT de 2^28 columnas sin `/Rows` (reader-core, para quien se pensó, lo aguanta, y se cuelgan PDFKit, Poppler y Ghostscript).
+
 ## Una página menos en PDFs reales (24-12-2026, PR n.º 78, de Nsttt)
 
 `perf_transparency_groups` lleva grupos knockout (`/K true`) y la juzgaban PDFium, Poppler y PDFKit, que no los hacen: sin esa marca la dibujan idéntica byte a byte. MuPDF, Ghostscript, Xpdf y Teseo sí la respetan y coinciden entre sí, y por eso la suspendían 19 de los 39 lectores. Entra en `EXCLUIDOS` con las `knockout*` y quedan 815. Lo propuso el autor de Sangría, que avisó de que era la única que fallaba; se comprobó aparte con nueve lectores. Los resultados guardados se corrigieron quitándoles esa página, y volver a medir Solstice y Teseo dio lo mismo.
@@ -383,6 +424,7 @@ Nacidos de revisar los PRs n.º 74 (COBOL PDF 0.4.0: `ancho_negativo`, `indexed_
 - `jbig2_file_header`: un JBIG2 con la cabecera de fichero puesta, que dentro de un PDF no se admite (§7.4.7). PDFium, Poppler y PDFKit dejan la página en blanco; MuPDF, Ghostscript y pdf.js se saltan la cabecera y dibujan la imagen; Xpdf la pinta toda negra. Es un PDF roto que cada uno arregla a su manera, y suspendía a 24 lectores por ser amables. Lo señaló el autor de goPDF.
 
 Quedan 813 páginas. Los resultados guardados se corrigieron quitándoles esas dos a cada lector que las tenía juzgadas, y volver a medir ZigZagPdf y goPDF da lo mismo.
+- **`issue22487`, fuera** (24-12-2026; lo avisó el autor de reader-core en el PR n.º 90): su contenido va en `/BrotliDecode`, que no está en ISO 32000. Los cuatro jueces la dejan en blanco, así que suspendía quien la dibuja (Teseo y reader-core 0.4.0). Quedan 812.
 
 ## Figuras al azar en el ovillo (24-12-2026)
 
@@ -394,3 +436,25 @@ El usuario lo pidió al revisar BloodPDF (PR n.º 79): si un lector solo entiend
 - **BloodPDF, en cambio, lo dibuja bien** (1,17): su atajo se retira al ver una curva de verdad. Donde pierde las figuras es en un path solo de rectas.
 - **El coste no cambia**: Poppler 51 s, Corchete 34, kret 12, COBOL PDF 11 y Churro 8, con figuras y sin ellas.
 - **De paso**, PDFs reales no tenía tope de memoria (se daba por hecho que sus PDFs no lo necesitaban). Ahora corta a los 24 GB, como los demás ejes. Se vio al lanzar BloodPDF sin tope en una prueba suelta: 70.000 triángulos en un path le hacen pedir 185 GB.
+
+## Figuras sueltas en todos los monstruos (24-12-2026)
+
+Idea del usuario: «¿no podemos seguir teniendo todos esos monstruos, pero insertar a mayores otras cosillas simples por encima para que se rompan esos fast paths de los lectores que intentan hacer trampa?». Y, sobre el orden, que fuera antes de la ronda completa, «porque así la ronda va a ser más justa».
+
+- **Qué son** (`figuras.py`): once elementos de `corrientes.py`, siempre los mismos. Debajo, un relleno, un degradado radial y un trazo: el monstruo va recortado con un path de regla par-impar con tres agujeros de forma libre, y por ellos se ven. Encima, un relleno, un trazo, guiones, texto, una imagen, un degradado, transparencia y un recorte, los tres últimos dentro de un Form. La semilla cambia formas, colores y sitios.
+- **Dónde no van**: sobre los testigos de cada monstruo (`generar.zonas_testigo`). El infinito lleva solo las de encima, en un Form que comparten sus páginas; el pergamino, ninguna, porque ya se compara entero.
+- **Cómo se juzgan**: la respuesta las lleva puestas (`figuras.poner`), y `arena.testigo_sueltas` mira cada una por bloques de 8 × 8 px, solo en los que salen igual dibuje lo que dibuje el monstruo. Una figura está perdida si falla más del 40 % de sus bloques, y se perdona una por página.
+- **Un fallo nuestro en la primera versión**: en babel, cuya página no empieza en el origen, el degradado radial salía liso. La `/Matrix` de un patrón no pasa por la `cm` de la página (§8.7.3.1). Se vio porque tres motores independientes daban lo mismo.
+- **Comprobado** con dos semillas, una de 1008 px y otra de 992. Los lectores con buen camino general las dibujan en los trece monstruos (H1st0ry, Sangría, Solstice). Sin semilla, todo sale byte a byte como antes.
+- **Quién vivía de un atajo**: a reader-core 0.4.0, que llevaba 16 de 16, se le caen el oráculo, babel, el firmamento, el Enigma, el fractal y el helipuerto, y en el infinito pasa a engordar las líneas finas (de 1,2 a 20,5). Fiuu-Boom 0.2.0 se rinde en el firmamento, el Enigma y la cebolla. Teseo se cuelga en la cebolla. Darkline pierde ocho figuras en el helipuerto y en el abismo, porque corta el contenido sin avisar, y Anacleto, las tres de debajo.
+- **Los maduros también lo notan**: PDFium pasa de 11 s a no acabar el abismo, por el recorte, y a Ghostscript se le atragantan babel, el oráculo y el helipuerto en cuanto la página lleva transparencia (basta un `/BM`). Es lo que les pasaría con cualquier PDF normal así, y se queda.
+- **En los guiones**, goPDF, Teseo, Churro y Fiuu-Boom pasan a 2,5 de la respuesta y coinciden entre sí. La respuesta está bien: componen línea a línea y en la junta de dos vecinas se cuela el fondo (el 98,7 % de los píxeles distintos salen más claros). Antes no pasaba por su ruta especial.
+- **Otro fallo nuestro, visto al comprobarlo**: `referencia.fractal_con_testigo` contaba exactamente dos objetos en `/XObject`, y con las figuras hay más, así que el fractal se quedaba sin respuesta.
+
+## La carga media engañaba (24-12-2026)
+
+Al medir el PR n.º 87, la carga media no bajaba de 6 con el Mac aparentemente parado, y la medición se quedó un cuarto de hora esperando. Eran `mediaanalysisd` y `photoanalysisd`, que analizan la fototeca cuando el Mac está enchufado y sin nadie delante. No abren ningún fichero nuestro.
+
+- **No estropeaban los tiempos.** `mediaanalysisd` va con prioridad de fondo, y macOS deja eso en los dos núcleos lentos: con dos procesos de fondo a tope, los lentos se ponen al 100 % y los ocho rápidos siguen alrededor del 5 %.
+- **Lo que se hizo**: `arena.ocupacion` mira núcleo a núcleo cuántos rápidos están en uso, y `esperar_libre` espera (hasta cinco minutos) si pasan del 25 %. Queda en cada línea como `ocupado`; `carga` se conserva para comparar con lo de antes.
+- **Descartado**: `caffeinate -u`, que hace creer a macOS que hay alguien. Dejaría el Mac sin bloquearse toda la noche, y no hace falta.

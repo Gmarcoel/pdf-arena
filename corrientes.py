@@ -24,6 +24,7 @@ import json
 import math
 import os
 import random
+import re
 import struct
 import sys
 import zlib
@@ -37,7 +38,7 @@ import generar  # noqa: E402
 
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 SALIDA = os.path.join(RAIZ, "out", "corrientes")
-PAGINAS = 224
+PAGINAS = 320
 MUESTRAS = 4            # por píxel y eje
 INTENTOS = 24           # desde la 144, el doble: se les pide más
 
@@ -45,7 +46,7 @@ INTENTOS = 24           # desde la 144, el doble: se les pide más
 def umbral(tipos):
     """La parte de los bloques que se perdona: bordes y suavizados. En los mosaicos y las tramas, más, porque hay quien redondea la celda
     al píxel (Poppler) y los motivos se van corriendo un poco."""
-    return 0.045 if {"mosaico", "trama", "celda"} & set(tipos) else 0.025
+    return 0.045 if {"mosaico", "trama", "celda", "desmedido", "baldosa"} & set(tipos) else 0.025
 
 
 # --- matrices (a b c d e f), como en PDF: x' = a·x + c·y + e ------------------------------------------------
@@ -252,10 +253,12 @@ PALABRAS = ("casa rio luna pan mesa nube tren verde faro bosque cuatro lunes inf
 
 
 class Escena:
+    origen = (0, 0)     # la esquina de la página, si figuras.py la coloca con una `cm`: la /Matrix de un patrón no pasa por ella
+
     def __init__(self, r, w, h, base, i=0):
         self.i = i
         # cuántas páginas van ya de su tipo nuevo: elige la variante
-        self.vez = ((i - 200) // (len(TIPOS) - TERCEROS) if i >= 200 else (i - 144) // (TERCEROS - SEGUNDOS) if i >= 144
+        self.vez = ((i - 224) // (len(TIPOS) - CUARTOS) if i >= 224 else (i - 200) // (CUARTOS - TERCEROS) if i >= 200 else (i - 144) // (TERCEROS - SEGUNDOS) if i >= 144
                     else max(0, i - 96) // (SEGUNDOS - DE_SIEMPRE))
         self.mal = False                        # la respuesta de quien cae en la trampa de su tipo nuevo (no cambia el PDF)
         self.r, self.base = r, base             # base: del espacio de la página a las muestras
@@ -608,7 +611,7 @@ class Escena:
             n = self.recurso("/Shading", dic)
             self.ops.append(f"q {self.cm(m)} {path} W n {n} sh Q")
         else:
-            mt = " ".join(f"{v:.5f}" for v in m[:4]) + " " + nums(m[4], m[5])
+            mt = " ".join(f"{v:.5f}" for v in m[:4]) + " " + nums(m[4] + self.origen[0], m[5] + self.origen[1])
             n = self.recurso("/Pattern", f"<< /Type /Pattern /PatternType 2 /Matrix [{mt}] /Shading {dic} >>")
             self.ops.append(f"q {self.cm(m)} /Pattern cs {n} scn {path} f Q")
         self.lienzo.pinta(self.zona(pol, m), color)
@@ -1506,6 +1509,643 @@ class Escena:
         self.ops.append(" ".join(ops) + " Q")
 
 
+    # -- los fallos vistos en las revisiones de los PRs que no tenían página (24-12-2026)
+    def _color3(self):
+        """Tres colores separados entre sí y del fondo."""
+        cs = [self.fondo]
+        for _ in range(3):
+            cs.append(self.color(cs))
+        return cs[1:]
+
+    def _repite(self, polis, paso, mp, recorte, c, alfa=1.0, par=False, margen=2):
+        """La respuesta de un mosaico: copias de los polígonos cada `paso`, en el espacio `mp` (hasta las muestras)."""
+        f, k = np.nonzero(recorte)
+        if not len(f):
+            return
+        esq = aplica(inversa(mp), [(x, y) for x in (k.min(), k.max() + 1) for y in (f.min(), f.max() + 1)])
+        ij = [range(math.floor(esq[:, n].min() / paso[n]) - margen, math.ceil(esq[:, n].max() / paso[n]) + margen) for n in (0, 1)]
+        todas = [aplica(mp, q + (i * paso[0], j * paso[1])) for q in polis for i in ij[0] for j in ij[1]]
+        self.lienzo.pinta(zona(todas if par else [_derecho(q) for q in todas], self.lienzo.w, self.lienzo.h, par), c, alfa, recorte=recorte)
+
+    def _patron(self, mp, caja, paso, cont, rec):
+        o = self.flujo(f"/Type /Pattern /PatternType 1 /PaintType 1 /TilingType 1 /BBox [{nums(*caja)}] /XStep {num(paso[0])} /YStep {num(paso[1])} "
+                       f"/Matrix [{' '.join(f'{v:.5f}' for v in mp[:4])} {nums(*mp[4:])}] /Resources << {self.dicc_recursos(rec)} >>", cont)
+        return f"{o} 0 R"
+
+    def e_engano(self, m):
+        """Figuras que se toman por otra si solo se miran sus esquinas: un triángulo y una pajarita con los vértices en las
+        esquinas de su caja (rellenos o de recorte) y un contorno de cuatro curvas que casi es un círculo."""
+        r, clase = self.r, self.vez % 4
+        if self.vez < 4:                        # la mitad, derechas
+            k = round(math.hypot(m[0], m[1]), 5)
+            m = (k, 0, 0, k) + m[4:]
+        c = self.color([self.fondo])
+        a, b = red(r.uniform(72, 92)), red(r.uniform(60, 85))
+        esq = [(-a, -b), (a, -b), (a, b), (-a, b)]
+        if clase == 3:
+            q, g0, f, pol, ops = 88, r.uniform(0, 90), r.uniform(-14, -4), [], []
+            xy = lambda g, d: (red(d * math.cos(math.radians(g0 + g))), red(d * math.sin(math.radians(g0 + g))))
+            ops.append(f"{nums(*xy(0, q))} m")
+            for i in range(4):
+                p = xy(90 * i, q), xy(90 * i + f, q * 1.14238), xy(90 * i + 90 - f, q * 1.14238), xy(90 * i + 90, q)
+                ops.append(f"{nums(*p[1], *p[2], *p[3])} c")
+                pol.append(bezier(*p))
+            path, pol = " ".join(ops) + " h", np.concatenate(pol)
+            otra = _disco((0, 0), q, 96)
+        else:
+            j = r.randrange(4)
+            v = [esq[(j + n) % 4] for n in range(4)]
+            pol = [v[0], v[2], v[1], v[3]] if clase == 1 else v[:3]
+            path, otra = self._path_lineas(pol), np.array(esq)
+        ver = otra if self.mal else np.array(pol)
+        if clase == 2 or (clase == 3 and self.vez >= 4):
+            cs = [c, self.color([self.fondo, c])]
+            self.ops.append(f"q {self.cm(m)} {path} W n {self._franjas(cs, m, self.mascara([ver], m))} Q")
+        else:
+            self.ops.append(f"q {self.cm(m)} {self.pon_color(c)} {path} f Q")
+            self.lienzo.pinta(self.zona([ver], m), c)
+
+    def e_cajas(self, m):
+        """Un solo path con cientos o miles de rectángulos que se pisan, translúcido: es un objeto, y donde se pisan no se
+        pinta dos veces. En trazo, con las esquinas redondas o en bisel."""
+        r, clase = self.r, self.vez % 4
+        c, a = self.color([self.fondo]), red(r.uniform(0.45, 0.6))
+        g, k = self._gs(ca=a, CA=a), math.hypot(m[0], m[1]) * self.escala
+        rect = lambda x, y, w, h: np.array([(x, y), (x + w, y), (x + w, y + h), (x, y + h)])
+        if clase % 2:                           # más de 4.096, dentro de una figura: juntas la llenan
+            _, pol = self.f_poligono()
+            paso = 1.7
+            x, y = np.meshgrid(np.arange(-98, 98, paso), np.arange(-98, 98, paso))
+            f0, c0, z = zona([(pol[0] + 100) * 4], 800, 800)
+            t = np.zeros((800, 800), bool)
+            t[f0:f0 + z.shape[0], c0:c0 + z.shape[1]] = z
+            si = t[((y + 100) * 4).astype(int), ((x + 100) * 4).astype(int)]
+            cajas = [(red(p), red(q), 2.6, 2.6) for p, q in zip(x[si], y[si])]
+            ancho, veces = 0, 2.34
+        else:                                   # doscientos: se ven uno a uno
+            n = 15 if clase == 0 else 14
+            paso = 186 / n
+            cajas = [(red(-93 + paso * i), red(-93 + paso * j), red(paso * r.uniform(0.95, 1.1)), red(paso * r.uniform(0.95, 1.1))) for i in range(n) for j in range(n)]
+            ancho, veces = red(paso * r.uniform(0.42, 0.5)), 2
+        r.shuffle(cajas)
+        txt = "\n".join(nums(*q) + " re" for q in cajas)
+        if clase == 1 or ancho == 0:
+            self.ops.append(f"q {g} gs {self.cm(m)} {self.pon_color(c)} {txt} f Q")
+            t = [_derecho(aplica(por(m, self.base), rect(*q))) for q in cajas]
+        else:
+            union = 1 if clase == 0 else 2
+            self.ops.append(f"q {g} gs {self.cm(m)} {self.pon_color(c, True)} {num(ancho)} w {union} j {txt} S Q")
+            t = [p for q in cajas for p in contorno_trazo(aplica(por(m, self.base), rect(*q)), ancho * k, 0, union, True)]
+        self.lienzo.pinta(zona(t, self.lienzo.w, self.lienzo.h), c, 1 - (1 - a) ** veces if self.mal else a)
+
+    def e_deforme(self, m):
+        """Trazos bajo una escala distinta en cada eje, o inclinada: la pluma se deforma con ellos (ISO 32000-1, 8.4.3.2)."""
+        r, clase = self.r, self.vez % 4
+        c, d = self.color([self.fondo]), None
+        if self.vez < 4:
+            d = (red(r.uniform(2.1, 2.4)), 0, 0, red(r.uniform(0.42, 0.48)))
+            d = d if r.random() < 0.5 else (d[3], 0, 0, d[0])
+        else:
+            d = (1, 0, red(r.choice([-1, 1]) * r.uniform(1.3, 1.6)), 1)
+        antes = lambda pts: [tuple(red(v) for v in q) for q in aplica(inversa(d + (0, 0)), pts)]
+        ini = f"q {self.cm(m)} {nums(*d, 0, 0)} cm {self.pon_color(c, True)}"
+        mt, t, cerrado = por(d + (0, 0), por(m, self.base)), [], False
+        remate, union, guion = r.randrange(3), r.randrange(3), None
+        ancho = red(r.uniform(17, 21))
+        if clase == 0:
+            lineas = [antes([(x * 0.9, y * 0.45 + dy) for x, y in self._quebrada(r.choice([3, 4]))]) for dy in (-48, 48)]
+            txt = " ".join(self._path_lineas(l)[:-2] for l in lineas) + " S"
+        elif clase == 1:
+            (x0, y0), (x1, y1) = antes([(-58, -52), (58, 52)])
+            if self.vez >= 4:                   # inclinado, un rectángulo es un paralelogramo: que quepa
+                x0, y0, x1, y1 = -28, -50, 28, 50
+            lineas, cerrado = [[(x0, y0), (x1, y0), (x1, y1), (x0, y1)]], True
+            txt = f"{nums(x0, y0, red(x1 - x0), red(y1 - y0))} re S"
+        elif clase == 2:
+            lineas = [antes([(-85, dy + r.uniform(-8, 8)), (85, dy + r.uniform(-8, 8))]) for dy in (-55, 0, 55)]
+            esc = 170 / np.hypot(*(np.array(lineas[0][1]) - lineas[0][0]))
+            guion, remate = [red(r.uniform(34, 44) / esc), red(r.uniform(24, 34) / esc)], 0
+            txt = f"[{nums(*guion)}] 0 d " + " ".join(self._path_lineas(l)[:-2] for l in lineas) + " S"
+        else:
+            ancho = red(r.uniform(30, 36))
+            lineas = [antes([(x, y)]) for x in (-62, 0, 62) for y in (-62, 0, 62)]
+            remate, txt = 1, " ".join(f"{nums(*l[0])} m {nums(*l[0])} l" for l in lineas) + " S"
+        self.ops.append(f"{ini} {num(ancho)} w {remate} J {union} j {txt} Q")
+        for l in lineas:
+            if self.mal:                        # con el mismo grosor en todas las direcciones
+                w, l = ancho * math.sqrt(abs(mt[0] * mt[3] - mt[1] * mt[2])), list(aplica(mt, l))
+                f = np.hypot(*(l[-1] - l[0])) / np.hypot(*(np.array(lineas[0][-1]) - lineas[0][0])) if guion else 1
+            else:
+                w, f = ancho, 1
+            if clase == 3:
+                p = [_disco(l[0], w / 2)]
+            else:
+                p = [q for s in (partir_guiones(l, [g * f for g in guion], 0) if guion else [l]) for q in contorno_trazo(s, w, remate, union, cerrado)]
+            t += [_derecho(q if self.mal else aplica(mt, q)) for q in p]
+        self.lienzo.pinta(zona(t, self.lienzo.w, self.lienzo.h), c)
+
+    def e_bits(self, m):
+        """Imágenes grandes que no son RGB de ocho bits: un fax de un bit y más de 64 megapíxeles, una de paleta en la que el
+        color del medio no pinta nada, un gris con /Decode invertido y una plantilla (ImageMask) enorme. Con sus grises de puntos."""
+        r, clase = self.r, self.vez % 4
+        gx, gy = 9, 7
+        n = r.choice([112, 114, 116, 118]) if clase in (0, 3) else r.choice([33, 34, 35])
+        w, h, al = gx * n * 8 + (8 if clase in (0, 3) else 0) * gx * 2, gy * n * 11, r.randrange(1 << 30)
+        w -= w % (gx * 8)
+        niveles = tuple(r.choice([0, 0, 1, 1, 2]) if clase in (0, 3) else r.choice([0, 1, 1, 2]) for _ in range(gx * gy))
+        datos, dic = _trama_bits(w, h, gx, gy, niveles, al, clase)
+        p = np.array(niveles, np.float32).reshape(gy, gx) / 2           # la parte de unos de cada casilla
+        o = lambda extra: self.obj(f"<< /Type /XObject /Subtype /Image /Width {w} /Height {h} {extra} /Filter /FlateDecode /Length {len(datos)} >>\nstream\n".encode()
+                                   + datos + b"\nendstream")
+        pon, alfa = "", np.ones((gy, gx), np.float32)
+        if clase == 0:
+            img, col = o("/BitsPerComponent 1 /ColorSpace /DeviceGray"), np.repeat(p[..., None], 3, -1)
+        elif clase == 1:                        # los índices 0 y 2; el 1, un color que no sale
+            a, trampa, b = self._color3()
+            img = o(f"/BitsPerComponent 8 /ColorSpace [/Indexed /DeviceRGB 2 <{bytes(round(255 * v) for q in (a, trampa, b) for v in q).hex()}>]")
+            col = np.array(a, np.float32) * (1 - p[..., None]) + np.array(b, np.float32) * p[..., None]
+            if self.mal:
+                col[p == 0.5] = trampa
+        elif clase == 2:
+            img, col = o("/BitsPerComponent 8 /ColorSpace /DeviceGray /Decode [1 0]"), np.repeat(1 - p[..., None] * 0.8 - 0.1, 3, -1)
+            col = 1 - col if self.mal else col
+        else:
+            c = self.color([self.fondo])
+            img, pon = o("/BitsPerComponent 1 /ImageMask true"), self.pon_color(c)
+            col, alfa = np.broadcast_to(np.array(c, np.float32), (gy, gx, 3)), 1 - p
+        a, b = red(r.uniform(85, 98)), red(r.uniform(65, 80))
+        mi = por((2 * a, 0, 0, 2 * b, -a, -b), m)
+        self.ops.append(f"q {pon} {self.cm(m)} {nums(2 * a, 0, 0, 2 * b, -a, -b)} cm {self.recurso('/XObject', f'{img} 0 R')} Do Q")
+        inv = inversa(por(mi, self.base))
+
+        def color(x, y):
+            u, v = inv[0] * x + inv[2] * y + inv[4], 1 - (inv[1] * x + inv[3] * y + inv[5])
+            i, j = np.clip((v * gy).astype(int), 0, gy - 1), np.clip((u * gx).astype(int), 0, gx - 1)
+            return col[i, j], alfa[i, j]
+        if not (self.mal and clase in (0, 3)):
+            self.lienzo.pinta(self.zona([np.array([(0, 0), (1, 0), (1, 1), (0, 1)])], mi), color)
+
+    def e_repetida(self, m):
+        """Lo mismo, usado muchas veces: una imagen con su máscara, diminuta y grande, y un grupo de transparencia cien veces."""
+        r, clase = self.r, self.vez % 4
+        if clase < 2:
+            n, c1 = 160, self.color([self.fondo])
+            c2 = self.color([self.fondo, c1])
+            _, pol = r.choice([self.f_estrella, self.f_hueco, self.f_poligono])()
+            f0, c0, z = zona([(q * (1, -1) + 100) * n / 200 for q in pol], n, n, True)
+            alfa = np.zeros((n, n), np.float32)
+            alfa[f0:f0 + z.shape[0], c0:c0 + z.shape[1]] = z
+            t = (np.arange(64) + 0.5)[None, :, None] / 64
+            pix = np.round(255 * np.repeat(np.array(c1) * (1 - t) + np.array(c2) * t, 64, 0)).astype(np.uint8)
+            s = self.flujo(f"/Type /XObject /Subtype /Image /Width {n} /Height {n} /BitsPerComponent 8 /ColorSpace /DeviceGray", (alfa * 255).astype(np.uint8).tobytes())
+            o = self.recurso("/XObject", f"{self.flujo(f'/Type /XObject /Subtype /Image /Width 64 /Height 64 /BitsPerComponent 8 /ColorSpace /DeviceRGB /SMask {s} 0 R', pix.tobytes())} 0 R")
+            sitios = [(6, x, y) for x in (-97, 91) for y in (-97, 91)]
+            sitios = sitios + [(180, -90, -90)] if clase == 0 else [(180, -90, -90)] + sitios
+            ops, basta = [], alfa[n // 16::n // 8, n // 16::n // 8]
+            for lado, x, y in sitios:
+                mi = (lado, 0, 0, lado, x, y)
+                ops.append(f"q {nums(*mi)} cm {o} Do Q")
+                inv, tabla = inversa(por(por(mi, m), self.base)), basta if self.mal else alfa
+
+                def color(x, y):
+                    u, v = inv[0] * x + inv[2] * y + inv[4], 1 - (inv[1] * x + inv[3] * y + inv[5])
+                    q, uu = len(tabla), np.clip(u, 0, 1)[..., None]
+                    return ((1 - uu) * np.array(c1) + uu * np.array(c2)).astype(np.float32), tabla[np.clip((v * q).astype(int), 0, q - 1), np.clip((u * q).astype(int), 0, q - 1)]
+                self.lienzo.pinta(self.zona([np.array([(0, 0), (1, 0), (1, 1), (0, 1)])], por(mi, m)), color)
+            self.ops.append(f"q {self.cm(m)} {' '.join(ops)} Q")
+            return
+        rec, cs = {}, self._color3()
+        ops, fondos = [], []
+        for i in range(3):                      # tres franjas de fondo
+            q = (-95, red(-95 + 190 * i / 3), 190, red(190 / 3))
+            ops.append(f"{self.pon_color(cs[i])} {nums(*q)} re f")
+            fondos.append(np.array([(q[0], q[1]), (q[0] + q[2], q[1]), (q[0] + q[2], q[1] + q[3]), (q[0], q[1] + q[3])]))
+            self.lienzo.pinta(self.zona([fondos[-1]], m), cs[i])
+        c = self.color([self.fondo, *cs])
+        c2 = self.color([self.fondo, *cs, c])
+        piezas = [((0.7, 0, 0, 0.7, red(s * 25), red(s * 20)), *self.f_poligono(), q) for s, q in ((-1, c), (1, c2))]
+        a = red(r.uniform(0.6, 0.75))
+        if clase == 2:                          # aislado y translúcido: las dos piezas se tapan antes de mezclarse
+            cont, extra = "", " /I true"
+        else:                                   # sin aislar, y con Multiply dentro: se multiplica por lo que hay en la página
+            cont, extra = f"{self._gs(rec, BM='/Multiply')} gs ", ""
+        o = self._form(cont + " ".join(f"q {self.cm(mi)} {self.pon_color(q, rec=rec)} {path} f Q" for mi, path, _, q in piezas), rec,
+                       grupo=f" /Group << /S /Transparency /CS /DeviceRGB{extra} >>")
+        n = self.recurso("/XObject", f"{o} 0 R")
+        ops.append(f"{self._gs(ca=a)} gs" if clase == 2 else "")
+        for k in range(100):
+            mi = (0.085, 0, 0, 0.085, red(-85 + 170 * (k % 10) / 9), red(-85 + 170 * (k // 10) / 9))
+            ops.append(f"q {nums(*mi)} cm {n} Do Q")
+            if clase == 3:
+                for mj, _, pol, q in piezas:
+                    self.lienzo.pinta(self.zona(pol, por(mj, por(mi, m))), q, 1, "Normal" if self.mal and k >= 24 else "Multiply")
+            elif not (self.mal and k >= 64):
+                f = [self.zona(pol, por(mj, por(mi, m))) for mj, _, pol, _ in piezas]
+                z = self.mascara(piezas[1][2], por(piezas[1][0], por(mi, m)))
+                self.lienzo.pinta(f[0], piezas[0][3], a, recorte=~z)
+                self.lienzo.pinta(f[1], piezas[1][3], a)
+        self.ops.append(f"q {self.cm(m)} {' '.join(ops)} Q")
+
+    def e_desmedido(self, m):
+        """Medidas que no caben en la página: una línea de guiones que acaba a diez mil puntos, un mosaico de rayas de cien
+        mil puntos de alto, otro con el paso de una centésima (y una matriz que lo agranda) y otro cuya celda mide seis pasos."""
+        r, clase = self.r, self.vez % 4
+        c = self.color([self.fondo])
+        if clase == 0:
+            k = math.hypot(m[0], m[1]) * self.escala
+            caja = np.array([(-92, -92), (92, -92), (92, 92), (-92, 92)])
+            guion = [r.randrange(1100, 1300), r.randrange(80, 120)]
+            ops, rec = [f"q {self.cm(m)} -92 -92 184 184 re W n {self.pon_color(c, True)} [{nums(*guion)}] 0 d"], self.mascara([caja], m)
+            for y in (-60, 0, 60):
+                ancho, x0, fin = red(r.uniform(22, 32)), red(r.uniform(-85, -40)), r.randrange(9000, 11000)
+                q = [(x0, y), (fin, red(y + r.uniform(-900, 900)))]
+                ops.append(f"{num(ancho)} w {nums(*q[0])} m {nums(*q[1])} l S")
+                d = (np.array(q[1]) - q[0]) / np.hypot(*(np.array(q[1]) - q[0])) * 400
+                if not self.mal:
+                    self.lienzo.pinta(zona(contorno_trazo(aplica(por(m, self.base), [q[0], q[0] + d]), ancho * k, 0, 0), self.lienzo.w, self.lienzo.h), c, recorte=rec)
+            self.ops.append(" ".join(ops) + " Q")
+            return
+        path, pol = self.forma()
+        px, inv, rec = MUESTRAS / self.escala, inversa(self.base), {}
+        sx, sy = (round((m[4 + k] + r.uniform(-9, 9)) / px) for k in (0, 1))    # el origen, en una esquina de píxel
+        x0, y0 = (red(o + s * px) for o, s in zip(aplica(inv, [(0, 0)])[0], (sx, sy)))
+        color = self.pon_color(c, rec=rec)
+        rect = lambda x, y, w, h: np.array([(x, y), (x + w, y), (x + w, y + h), (x, y + h)])
+        if clase == 1:
+            n, alto = r.randrange(14, 20), r.randrange(100000, 200000)
+            paso, w = (n * px, alto), (n // 2) * px
+            mp = (1, 0, 0, 1, x0, y0 - alto // 2)
+            caja, fig = (0, 0, *paso), rect(0, 0, w, alto)
+            cont = f"{color} 0 0 {num(w)} {alto} re f"
+        elif clase == 2:
+            n, paso = r.randrange(24, 40), (0.01, 0.01)
+            u, w = r.choice([(0.001, 0.007), (0.002, 0.006), (0.002, 0.007)])
+            mp = (round(n * px / 0.01, 3), 0, 0, round(n * px / 0.01, 3), x0, y0)
+            caja, fig = (0, 0, 0.01, 0.01), rect(u, u, w, w)
+            cont = f"{color} {nums(u, u, w, w)} re f"
+        else:
+            n = r.randrange(24, 36)
+            paso, mp = (n * px, n * px), (1, 0, 0, 1, x0, y0)
+            u, v, w = r.randrange(5 * n + 2, 5 * n + 8) * px, r.randrange(4 * n + 2, 4 * n + 8) * px, round(n * 0.6) * px
+            caja, fig = (0, 0, 6 * paso[0], 6 * paso[1]), rect(u, v, w, w)
+            cont = f"{color} {nums(u, v, w, w)} re f"
+        self.ops.append(f"q /Pattern cs {self.recurso('/Pattern', self._patron(mp, caja, paso, cont, rec))} scn {self.cm(m)} {path} f Q")
+        if not self.mal:
+            self._repite([fig], paso, por(mp, self.base), self.mascara(pol, m), c, margen=7 if clase == 3 else 2)
+
+    def e_baldosa(self, m):
+        """Mosaicos con algo que se suele perder: transparencia dentro de cada celda (y hay más de mil), transparencia de
+        fuera, un Form con su propia matriz alrededor, y un agujero pequeño en una celda casi maciza."""
+        r, clase = self.r, self.vez % 4
+        path, pol = self.forma()
+        c, k, rec = self.color([self.fondo]), math.hypot(m[0], m[1]), {}
+        dentro, a = self.mascara(pol, m), red(r.uniform(0.35, 0.5))
+        rect = lambda x, y, w, h: np.array([(x, y), (x + w, y), (x + w, y + h), (x, y + h)])
+        if clase == 0:
+            px, inv = MUESTRAS / self.escala, inversa(self.base)
+            sx, sy = (round((m[4 + n] + r.uniform(-9, 9)) / px) for n in (0, 1))
+            x0, y0 = (red(o + s * px) for o, s in zip(aplica(inv, [(0, 0)])[0], (sx, sy)))
+            paso, mp, lado = (6 * px, 6 * px), (1, 0, 0, 1, x0, y0), 5 * px
+            cont = f"{self._gs(rec, ca=a)} gs {self.pon_color(c, rec=rec)} {nums(0, 0, lado, lado)} re f"
+            self.ops.append(f"q /Pattern cs {self.recurso('/Pattern', self._patron(mp, (0, 0, *paso), paso, cont, rec))} scn {self.cm(m)} {path} f Q")
+            self._repite([rect(0, 0, lado, lado)], paso, por(mp, self.base), dentro, c, 1 if self.mal else a)
+            return
+        g = math.radians(r.uniform(15, 75))
+        paso = [red(r.uniform(44, 56) * k) for _ in range(2)]
+        mp = tuple(round(v, 5) for v in (math.cos(g), math.sin(g), -math.sin(g), math.cos(g))) + (red(m[4] + r.uniform(-4, 4)), red(m[5] + r.uniform(-4, 4)))
+        if clase == 3:                          # el agujero, un cuadrado de media celda de lado, en el centro
+            q, u = red(paso[0] * 0.46), red(paso[0] * 0.27)
+            fig = [rect(0, 0, *paso), rect(u, u, q, q)]
+            cont = f"{self.pon_color(c, rec=rec)} {nums(0, 0, *paso)} re {nums(u, u, q, q)} re f*"
+            c0 = self.color([self.fondo, c])
+            self.ops.append(f"q {self.cm(m)} {self.pon_color(c0)} {path} f Q")
+            self.lienzo.pinta(self.zona(pol, m), c0)
+            self.ops.append(f"q /Pattern cs {self.recurso('/Pattern', self._patron(mp, (0, 0, *paso), paso, cont, rec))} scn {self.cm(m)} {path} f Q")
+            if self.mal:
+                self.lienzo.pinta(self.zona(pol, m), c)
+            else:                               # celdas que se tocan: cada muestra, en la suya
+                y, x = np.mgrid[:self.lienzo.h, :self.lienzo.w] + 0.5
+                inv = inversa(por(mp, self.base))
+                s, t = (inv[0] * x + inv[2] * y + inv[4]) % paso[0], (inv[1] * x + inv[3] * y + inv[5]) % paso[1]
+                self.lienzo.pinta((0, 0, dentro & ~((s > u) & (s < u + q) & (t > u) & (t < u + q))), c)
+            return
+        tri = np.array([(red(paso[0] * u), red(paso[1] * v)) for u, v in ((0.06, 0.06), (0.92, 0.12), (0.3, 0.92))])
+        cont = f"{self.pon_color(c, rec=rec)} {self._path_lineas(tri)} f"
+        if clase == 1:
+            self.ops.append(f"q {self._gs(ca=a)} gs /Pattern cs {self.recurso('/Pattern', self._patron(mp, (0, 0, *paso), paso, cont, rec))} scn {self.cm(m)} {path} f Q")
+            self._repite([tri], paso, por(mp, self.base), dentro, c, 1 if self.mal else a)
+            return
+        # dentro de un Form con matriz: la del patrón va al espacio inicial del Form, no al de la página (8.7.3.1)
+        rec2, g = {}, math.radians(r.uniform(20, 70))
+        mf = tuple(round(v, 5) for v in (math.cos(g), math.sin(g), -math.sin(g), math.cos(g))) + (red(r.uniform(-9, 9)), red(r.uniform(-9, 9)))
+        paso = [red(q / k) for q in paso]       # en el espacio del elemento
+        tri = np.array([(red(paso[0] * u), red(paso[1] * v)) for u, v in ((0.06, 0.06), (0.92, 0.12), (0.3, 0.92))])
+        mp = mp[:4] + (red(r.uniform(-9, 9)), red(r.uniform(-9, 9)))
+        cont = f"{self.pon_color(c, rec=rec)} {self._path_lineas(tri)} f"
+        o = self._form(f"/Pattern cs {self.recurso('/Pattern', self._patron(mp, (0, 0, *paso), paso, cont, rec), rec2)} scn {path} f", rec2, mf)
+        self.ops.append(f"q {self.cm(m)} {self.recurso('/XObject', f'{o} 0 R')} Do Q")
+        mt = por(por(mf, m), self.base)
+        self._repite([tri], paso, por(mp, self.base if self.mal else mt), self.mascara(pol, por(mf, m)), c)
+
+    def e_sello(self, m):
+        """Forms que dependen de quien los llama: un texto sin fuente propia, usado con tres letras distintas; el mismo texto
+        translúcido tres veces, una sobre otra; y, dentro de un grupo, un Form sin grupo cuyas piezas se multiplican una a una."""
+        r, clase = self.r, self.vez % 4
+        if clase == 1:
+            c, a, t = self.color([self.fondo, (0.6, 0.6, 0.6)]), 0.4, r.choice([w for w in PALABRAS if len(w) == 3])
+            n, cuerpo = self.recurso("/Font", self.fuentes()[0]), red(180 / self.ancho_texto(t, 1))
+            cuerpo = min(cuerpo, 125.0)
+            x0 = red(-self.ancho_texto(t, cuerpo) / 2)
+            bt = f"BT {n} {num(cuerpo)} Tf {num(x0)} {num(-cuerpo * 0.3)} Td {self.cadena(t)} Tj ET"
+            self.ops.append(f"q {self._gs(ca=a)} gs {self.cm(m)} {self.pon_color(c)} {bt} {bt} {bt} Q")
+            z = self.zona(self.glifos(t, cuerpo, (1, 0, 0, 1, x0, red(-cuerpo * 0.3)))[0], m)
+            for _ in range(1 if self.mal else 3):
+                self.lienzo.pinta(z, c, a)
+        elif clase == 2:
+            cs, rec, rec2 = [tuple(red(r.uniform(0.35, 0.95)) for _ in range(3)) for _ in range(3)], {}, {}
+            piezas = [(mi, *self.forma(), c) for mi, c in zip(self._tres(), cs)]
+            piezas[0] = ((1, 0, 0, 1, 0, 0), "-88 -88 176 176 re", [np.array([(-88, -88), (88, -88), (88, 88), (-88, 88)])], cs[0])
+            tinta = lambda x, rc: f"q {self.cm(x[0])} {self.pon_color(x[3], rec=rc)} {x[1]} f Q"
+            f = self._form(" ".join(tinta(x, rec2) for x in piezas[1:]), rec2)
+            o = self._form(f"{tinta(piezas[0], rec)} {self._gs(rec, BM='/Multiply')} gs {self.recurso('/XObject', f'{f} 0 R', rec)} Do", rec,
+                           grupo=" /Group << /S /Transparency /CS /DeviceRGB /I true >>")
+            self.ops.append(f"q {self.cm(m)} {self.recurso('/XObject', f'{o} 0 R')} Do Q")
+            capa = Lienzo(self.lienzo.w, self.lienzo.h)
+            for i, (mi, _, pol, c) in enumerate(piezas):
+                capa.pinta(self.zona(pol, por(mi, m)), c, 1, "Multiply" if i and not self.mal else "Normal")
+            self.lienzo.grupo(capa)
+        else:
+            t = r.choice([w for w in PALABRAS if 3 <= len(w) <= 5])
+            o = self.recurso("/XObject", f"{self._form(f'BT 0 0 Td {self.cadena(t)} Tj ET', {}, caja=(-20, -60, 420, 140))} 0 R")
+            n, ops, usados = self.recurso("/Font", self.fuentes()[0]), [], [self.fondo]
+            tope = 170 / self.ancho_texto(t, 1)
+            for i, y in enumerate((38, -28, -84)):
+                c = self.color(usados)
+                usados.append(c)
+                cuerpo = red(min((24, 70, 48)[i] * r.uniform(0.9, 1.1), tope * (0.45, 0.9, 0.8)[i]))
+                tc, tz = (red(r.uniform(2, 8)) if i != 1 else 0), (100 if clase == 0 or i == 1 else r.choice([70, 130]))
+                ops.append(f"q 1 0 0 1 -88 {y} cm {n} {num(cuerpo)} Tf {num(tc)} Tc {tz} Tz {self.pon_color(c)} {o} Do Q")
+                if self.mal and i:
+                    cuerpo, tc, tz = primero
+                primero = cuerpo, tc, tz
+                self.lienzo.pinta(self.zona(self.glifos(t, cuerpo, (1, 0, 0, 1, -88, y), tc, 0, tz / 100)[0], m), c)
+            self.ops.append(f"q {self.cm(m)} {' '.join(ops)} Q")
+
+    def e_largo(self, m):
+        """Un contenido de más de ocho megas (casi todo, paths que no pintan nada) y, en medio, lo de siempre: un recorte, una
+        fuente puesta fuera del texto, colores cambiados dentro de él, curvas `v` e `y`, y un relleno que tapa letras."""
+        r = self.r
+        c1, c2, c3 = self._color3()
+        n = self.recurso("/Font", self.fuentes()[0])
+        t = r.sample([w for w in PALABRAS if 3 <= len(w) <= 4], 3)
+        cuerpo = red(min(58, 84 / max(self.ancho_texto(w, 1) for w in t)))
+        ops = ["%RELLENO%", f"{n} {num(cuerpo)} Tf {self.pon_color(c1)}"]
+        # arriba, un recorte y lo que se ve a través de él
+        path, pol = self.f_poligono()
+        mi = (0.45, 0, 0, 0.45, -48, 50)
+        pol = [np.round(aplica(mi, q), 3) for q in pol]
+        ops.append(f"q {self._path_mov(path, mi)} W n -95 5 95 90 re f Q")
+        self.lienzo.pinta(self.zona([np.array([(-95, 5), (0, 5), (0, 95), (-95, 95)])] if self.mal else pol, m), c1)
+        # una curva con v e y; tras cerrarla, otra línea sale de su primer punto
+        a, b, d = (red(r.uniform(6, 12)), red(r.uniform(10, 20))), (red(r.uniform(82, 92)), red(r.uniform(12, 25))), (red(r.uniform(40, 60)), red(r.uniform(80, 92)))
+        e, f = (red(r.uniform(85, 95)), red(r.uniform(60, 80))), (red(r.uniform(8, 14)), red(r.uniform(70, 85)))
+        ops.append(f"{self.pon_color(c2)} {nums(*a)} m {nums(*b)} l {nums(*e, *d)} v {nums(*f, *a)} y h {nums(red(a[0] - 8), red(a[1] + 60))} l {nums(red(a[0] + 12), red(a[1] + 70))} l f")
+        self.lienzo.pinta(self.zona([_derecho(np.concatenate([[a, b], bezier(b, b, e, d), bezier(d, f, a, a)])),
+                                     _derecho([a, (a[0] - 8, a[1] + 60), (a[0] + 12, a[1] + 70)])], m), c2)
+        # abajo, tres textos; al tercero lo tapa una barra
+        for i, (x, y, c) in enumerate(((-92, -40, c3), (4, -40, c2), (-92, -88, c1))):
+            ops.append(f"BT {nums(x, y)} Td {self.pon_color(c)} {self.cadena(t[i])} Tj ET")
+            self.lienzo.pinta(self.zona(self.glifos(t[i], cuerpo, (1, 0, 0, 1, x, y))[0], m), c)
+        q = np.array([(-95, -96), (95, -96), (95, -50), (-95, -50)])
+        ops.append(f"{self.pon_color(c3)} -95 -96 190 46 re f")
+        self.lienzo.pinta(self.zona([q], m), c3)
+        if self.mal:
+            self.lienzo.pinta(self.zona(self.glifos(t[2], cuerpo, (1, 0, 0, 1, -92, -88))[0], m), c1)
+        self.ops.append(f"q {self.cm(m)} " + "\n".join(ops) + "\n%RELLENO% Q")
+
+    def e_cruce(self, m):
+        """Un solo trazo (una `S`) que se pisa a sí mismo: un polígono cerrado y líneas abiertas que lo cruzan, macizos o
+        translúcidos; guiones redondos que mezclan puntos y rayas, y se tocan; y líneas cerradas de dos puntos, con unión redonda."""
+        r, clase = self.r, self.vez % 4
+        c, k = self.color([self.fondo]), math.hypot(m[0], m[1]) * self.escala
+        mb, w, h = por(m, self.base), self.lienzo.w, self.lienzo.h
+        lineas, cerrado, extra, alfa = [], None, "", 1.0
+        if clase in (0, 3):                     # cada línea entra y sale del polígono
+            path, pol = self.f_poligono()
+            cerrado, ancho, union = pol[0], red(r.uniform(26, 34)), r.randrange(1, 3)
+            for y in (-34, 30):
+                lineas.append([(red(r.uniform(-98, -92)), red(y + r.uniform(-9, 9))), (red(r.uniform(92, 98)), red(y + r.uniform(-9, 9)))])
+            if clase == 3:
+                alfa = red(r.uniform(0.4, 0.5))
+                extra = f"{self._gs(ca=alfa, CA=alfa)} gs "
+            txt = " ".join([path, *(self._path_lineas(l)[:-2] for l in lineas)])
+            z = contorno_trazo(aplica(mb, cerrado), ancho * k, 0, union, True)
+            otros = [contorno_trazo(aplica(mb, l), ancho * k, 0, union) for l in lineas]
+            remate = 0
+        elif clase == 1:                        # punto, hueco, raya, hueco: el punto llega hasta las rayas
+            ancho, remate, union, z, otros = red(r.uniform(34, 40)), 1, 1, [], [[], []]
+            a, b = red(ancho * r.uniform(0.62, 0.72)), red(r.uniform(18, 24))
+            for y in (-55, 0, 55):
+                lineas.append([(-78, red(y + r.uniform(-8, 8))), (78, red(y + r.uniform(-8, 8)))])
+                for t in partir_guiones(aplica(mb, lineas[-1]), [0.001 * k, a * k, b * k, a * k], 0):
+                    corto = float(np.hypot(*(t[-1] - t[0]))) < 0.5 * b * k
+                    otros[corto] += [_disco(t[0], ancho * k / 2)] if corto else contorno_trazo(t, ancho * k, 1, 1)
+            extra = f"[0 {nums(a, b, a)}] 0 d "
+            txt = " ".join(self._path_lineas(l)[:-2] for l in lineas)
+        else:                                   # sin remate, pero cerradas: las puntas son uniones
+            ancho, remate, union, otros = red(r.uniform(38, 46)), 0, 1, []
+            for y in (-56, 0, 56):
+                lineas.append([(red(r.uniform(-72, -40)), red(y + r.uniform(-6, 6))), (red(r.uniform(40, 72)), red(y + r.uniform(-6, 6)))])
+            z = [q for l in lineas for q in contorno_trazo(aplica(mb, l), ancho * k, 0 if self.mal else 1, 1)]
+            txt = " ".join(self._path_lineas(l) for l in lineas)
+        self.ops.append(f"q {extra}{self.cm(m)} {self.pon_color(c, True)} {num(ancho)} w {remate} J {union} j {txt} S Q")
+        if self.mal and clase == 3:             # cada parte, por su cuenta
+            for p in (z, *otros):
+                self.lienzo.pinta(zona(p, w, h), c, alfa)
+            return
+        partes = [p for p in (z, *otros) if p]
+        if self.mal and clase in (0, 1):        # donde se pisan, nada
+            veces = np.zeros((h, w), np.int8)
+            for p in partes:
+                f, q, n = zona(p, w, h)
+                veces[f:f + n.shape[0], q:q + n.shape[1]] += n
+            self.lienzo.pinta((0, 0, veces == 1), c)
+            return
+        self.lienzo.pinta(zona([_derecho(q) for p in partes for q in p], w, h), c, alfa)
+
+    def e_menuda(self, m):
+        """Mosaicos con la celda en unidades diminutas (una celda de 1 x 1 que amplía su /Matrix), con círculos o con hojas; un
+        motivo de más de mil puntos en una celda pequeña y girada; y una celda con cuarenta piezas opacas, una sobre otra."""
+        r, clase = self.r, self.vez % 4
+        path, pol = self.forma()
+        k = math.hypot(m[0], m[1])
+        c, rec, dentro = self.color([self.fondo]), {}, self.mascara(pol, m)
+        g = math.radians(r.uniform(10, 80))
+        lado = red(r.uniform(*((50, 60), (60, 70), (31, 35), (80, 90))[clase]) * k)
+        q = 1.0 if clase < 2 else 100.0         # el lado de la celda, en su espacio
+        mp = tuple(round(v * lado / q, 5) for v in (math.cos(g), math.sin(g), -math.sin(g), math.cos(g))) + (red(m[4] + r.uniform(-4, 4)), red(m[5] + r.uniform(-4, 4)))
+        n4 = lambda *v: " ".join(f"{x:.4f}" for x in v)
+
+        def curvas(p0, tramos):
+            return f"{n4(*p0)} m " + " ".join(f"{n4(*np.ravel(t))} c" for t in tramos) + " f"
+        if clase == 0:                          # dos círculos, cada uno en su media celda
+            t, figs, malos, cont = 0.5523, [], [], []
+            for x, y in ((0.26, 0.27), (0.74, 0.72)):
+                x, y, a = x + r.uniform(-0.01, 0.01), y + r.uniform(-0.01, 0.01), r.uniform(0.23, 0.245)
+                p = [(1, 0), (1, t), (t, 1), (0, 1), (-t, 1), (-1, t), (-1, 0), (-1, -t), (-t, -1), (0, -1), (t, -1), (1, -t), (1, 0)]
+                p = np.round(np.array(p) * a + (x, y), 4)
+                cont.append(curvas(p[0], [p[i:i + 3] for i in (1, 4, 7, 10)]))
+                figs.append(np.concatenate([bezier(*p[i:i + 4], 10) for i in (0, 3, 6, 9)]))
+                malos.append(p[[0, 3, 6, 9]])
+            cont, figs = " ".join(cont), malos if self.mal else figs
+        elif clase == 1:                        # hojas: dos curvas casi rectas
+            figs, cont = [], []
+            for y in (0.17, 0.5, 0.83):
+                a, y = r.uniform(0.09, 0.097), y + r.uniform(-0.02, 0.02)
+                p = np.round([(0.04, y), (0.3, y + a), (0.7, y + a), (0.96, y), (0.7, y - a), (0.3, y - a), (0.04, y)], 4)
+                cont.append(curvas(p[0], [p[1:4], p[4:7]]))
+                figs.append(np.concatenate([bezier(*p[:4], 12), bezier(*p[3:7], 12)]))
+            cont = " ".join(cont)
+            if self.mal:
+                self.ops.append("")
+                return
+        elif clase == 2:                        # una C de borde dentado
+            n, a0 = 700, r.uniform(0, 2 * math.pi)
+            t = a0 + np.linspace(0, 1.5 * math.pi, n)
+            fuera, medio = 46 + 1.5 * (np.arange(n) % 2), 16 + 1.5 * (np.arange(n) % 2)
+            p = np.concatenate([np.stack([fuera * np.cos(t), fuera * np.sin(t)], 1), np.stack([medio * np.cos(t), medio * np.sin(t)], 1)[::-1]])
+            figs = [np.round(p + 50, 2)]
+            cont = self._path_lineas(figs[0]) + " f"
+        else:                                   # la pila: cuarenta triángulos, cada vez menores, y encima el de color
+            cs = [tuple(red(v) for v in np.array(self.fondo) * (1 - i / 40) + np.array(c) * i / 40) for i in range(1, 41)]
+            base, cont = np.array([(4, 6), (96, 10), (45, 95)]), []
+            figs = [np.round((base - (48, 37)) * (1 - i / 80) + (48, 37), 2) for i in range(40)]
+            for f, ci in zip(figs, cs):
+                cont.append(f"{self.pon_color(ci, rec=rec)} {self._path_lineas(f)} f")
+            cont = " ".join(cont)
+        if clase < 3:
+            cont = f"{self.pon_color(c, rec=rec)} {cont}"
+        self.ops.append(f"q /Pattern cs {self.recurso('/Pattern', self._patron(mp, (0, 0, q, q), (q, q), cont, rec))} scn {self.cm(m)} {path} f Q")
+        mt = por(mp, self.base)
+        if clase == 2 and self.mal:             # la media
+            f = figs[0]
+            x, y = f[:, 0], f[:, 1]
+            self.lienzo.pinta((0, 0, dentro), c, abs(np.dot(x, np.roll(y, -1)) - np.dot(y, np.roll(x, -1))) / 2 / q / q)
+        elif clase == 3:                        # cada muestra, en su celda: cuántos triángulos la tapan
+            y, x = np.nonzero(dentro)
+            uv = aplica(inversa(mt), np.stack([x + 0.5, y + 0.5], 1)) % q
+            ver = np.zeros(dentro.shape, int)
+            for i, f in enumerate(figs[:1] if self.mal else figs):
+                lado = [(b[0] - a[0]) * (uv[:, 1] - a[1]) - (b[1] - a[1]) * (uv[:, 0] - a[0]) for a, b in zip(f, np.roll(f, -1, 0))]
+                si = np.all(np.array(lado) >= 0, 0)
+                ver[y[si], x[si]] = i + 1
+            tabla = np.array([(0, 0, 0), *cs], np.float32)
+            self.lienzo.pinta((0, 0, ver > 0), lambda x, y: (tabla[ver[y.astype(int), x.astype(int)]], 1.0))
+        else:
+            self._repite(figs, (q, q), mt, dentro, c)
+
+    def e_aparte(self, m):
+        """Lo que se pierde por el camino: el agujero de un anillo, en su propio subpath, entre cientos de agujas; un mosaico cuya
+        /BBox abarca seis celdas y pinta en la última; y dos imágenes enormes con la transparencia aparte, en un JPEG diminuto o en cuatro y dieciséis bits."""
+        r, clase = self.r, self.vez % 4
+        c = self.color([self.fondo])
+        if clase == 0:
+            g = np.radians(np.arange(40) * 9 + r.uniform(0, 9))
+            aro = lambda q: np.round(np.stack([q * np.cos(g), q * np.sin(g)], 1), 3)
+            fuera, dentro = aro(r.uniform(60, 66)), aro(r.uniform(42, 46))[::-1]
+            agujas = []
+            for i in range(200):                # arriba y abajo, casi verticales
+                x, y = red(r.uniform(-90, 90)), r.choice([-96, 80])
+                agujas.append(np.array([(x, y), (red(x + 0.3), y), (red(x + r.uniform(-6, 6)), y + 16)]))
+            partes = agujas[:100] + [fuera, dentro] + agujas[100:]
+            self.ops.append(f"q {self.cm(m)} {self.pon_color(c)} {' '.join(self._path_lineas(p) for p in partes)} f Q")
+            aros = [fuera] if self.mal else [fuera, dentro]
+            self.lienzo.pinta(self.zona([_derecho(q) for q in agujas] + aros, m), c)
+            return
+        if clase == 1:
+            path, pol = self.forma()
+            k, g, rec = math.hypot(m[0], m[1]), math.radians(r.uniform(0, 90)), {}
+            p = red(r.uniform(25, 28) * k)
+            mp = tuple(round(v, 5) for v in (math.cos(g), math.sin(g), -math.sin(g), math.cos(g))) + (red(m[4] + r.uniform(-4, 4)), red(m[5] + r.uniform(-4, 4)))
+            paso = (p, p)                       # lo de cada celda cae a cinco celdas de ella
+            fig = [np.round(np.array([(5.1, 0.1), (5.6, 0.1), (5.6, 0.6), (5.1, 0.6)]) * p, 3), np.round(np.array([(0.1, 5.1), (0.4, 5.1), (0.4, 5.9), (0.1, 5.9)]) * p, 3)]
+            cont = f"{self.pon_color(c, rec=rec)} {' '.join(self._path_lineas(f) for f in fig)} f"
+            self.ops.append(f"q /Pattern cs {self.recurso('/Pattern', self._patron(mp, (0, 0, red(6 * p), red(6 * p)), paso, cont, rec))} scn {self.cm(m)} {path} f Q")
+            if not self.mal:
+                self._repite(fig, paso, por(mp, self.base), self.mascara(pol, m), c, margen=8)
+            return
+        if self.vez < 4 or clase == 3:          # derecha
+            k = round(math.hypot(m[0], m[1]), 5)
+            m = (k, 0, 0, k) + m[4:]
+        w, h, n = r.randrange(2100, 2200), r.randrange(2050, 2150), 64
+        c2 = self.color([self.fondo, c])
+        t = (np.arange(w) + 0.5)[:, None] / w
+        fila = np.round(255 * (np.array(c) * (1 - t) + np.array(c2) * t)).astype(np.uint8).tobytes()
+        z = zlib.compressobj(6)
+        datos = b"".join([z.compress(fila * h), z.flush()])
+        a, b = (red(r.uniform(82, 94)) for _ in range(2))
+        if clase == 2:                          # la máscara, a rayas que no empiezan donde los bloques del JPEG
+            x = np.arange(n)
+            alfa = np.repeat((((x + 4) // 8) % 2).astype(float)[None], n, 0)
+            alfa = alfa.T if r.random() < 0.5 else alfa
+            jpg = _jpeg_mascara(alfa.astype(np.uint8).tobytes(), n)
+            s = self.obj(b"<< /Type /XObject /Subtype /Image /Width %d /Height %d /BitsPerComponent 8 /ColorSpace /DeviceGray /Filter /DCTDecode "
+                         b"/Length %d >>\nstream\n%s\nendstream" % (n, n, len(jpg), jpg))
+            malo = np.full((n, n), 0.5)
+        else:
+            q, bits = 8, 16 if self.vez >= 4 else 4
+            alfa = np.array([r.choice([0, 0.4, 1]) for _ in range(q * q)]).reshape(q, q)
+            alfa[0, 0], alfa[1, 1] = 1, 0
+            alfa = np.kron(alfa, np.ones((n // q, n // q)))
+            v = np.round(alfa * (2 ** bits - 1)).astype(np.uint32)
+            v = v.astype(">u2").tobytes() if bits == 16 else (v[:, ::2] << 4 | v[:, 1::2]).astype(np.uint8).tobytes()
+            s = self.flujo(f"/Type /XObject /Subtype /Image /Width {n} /Height {n} /BitsPerComponent {bits} /ColorSpace /DeviceGray", v)
+            malo = np.ones((n, n))
+        o = self.obj(b"<< /Type /XObject /Subtype /Image /Width %d /Height %d /BitsPerComponent 8 /ColorSpace /DeviceRGB /SMask %d 0 R "
+                     b"/Filter /FlateDecode /Length %d >>\nstream\n%s\nendstream" % (w, h, s, len(datos), datos))
+        mi = por((2 * a, 0, 0, 2 * b, -a, -b), m)
+        self.ops.append(f"q {self.cm(m)} {nums(2 * a, 0, 0, 2 * b, -a, -b)} cm {self.recurso('/XObject', f'{o} 0 R')} Do Q")
+        inv, alfa = inversa(por(mi, self.base)), malo if self.mal else alfa
+
+        def color(x, y):
+            u, v = inv[0] * x + inv[2] * y + inv[4], 1 - (inv[1] * x + inv[3] * y + inv[5])
+            i, j = np.clip((v * n).astype(int), 0, n - 1), np.clip((u * n).astype(int), 0, n - 1)
+            return np.array(c) * (1 - u[..., None]) + np.array(c2) * u[..., None], alfa[i, j]
+        self.lienzo.pinta(self.zona([np.array([(0, 0), (1, 0), (1, 1), (0, 1)])], mi), color)
+
+
+@functools.lru_cache(maxsize=8)
+def _jpeg_mascara(alfa, n):
+    """Un JPEG gris de n x n con el dibujo `alfa` (ceros y unos), por la transformada del coseno de cada bloque."""
+    a = np.frombuffer(alfa, np.uint8).reshape(n, n) * 255.0 - 128
+    u, x = np.mgrid[:8, :8]
+    D = np.cos((2 * x + 1) * u * math.pi / 16) * np.where(u == 0, math.sqrt(1 / 8), 0.5)
+    q = np.array(conforme._JPEG_QL).reshape(8, 8)
+    mcus = [[[np.round(D @ a[i:i + 8, j:j + 8] @ D.T / q).astype(int).tolist()]] for i in range(0, n, 8) for j in range(0, n, 8)]
+    return conforme.jpeg_baseline(n, n, [(1, 1, 1, 0, 0)], mcus)
+
+
+@functools.lru_cache(maxsize=2)
+def _trama_bits(w, h, gx, gy, niveles, azar, clase):
+    """Una imagen de casillas: vacías, llenas o con la mitad de los puntos, al azar. Se repite cada 29 filas, que caben en la
+    ventana de Flate."""
+    a = np.random.default_rng(azar)
+    z, out, cw = zlib.compressobj(6), [], w // gx
+    for j in range(gy):
+        t = np.concatenate([np.full((29, cw), n // 2, np.uint8) if n != 1 else a.integers(0, 2, (29, cw), np.uint8) for n in niveles[j * gx:j * gx + gx]], 1)
+        t = np.packbits(t, 1) if clase in (0, 3) else t * 2 if clase == 1 else np.round((t * 0.8 + 0.1) * 255).astype(np.uint8)
+        ch = h // gy
+        out.append(z.compress((t.tobytes() * (ch // 29 + 1))[:ch * t.shape[1]]))
+    return b"".join(out) + z.flush(), None
+
+
+@functools.lru_cache(maxsize=1)
+def _relleno(azar, megas):
+    """Unos `megas` MiB, ya comprimidos, de paths que no pintan nada."""
+    v = np.random.default_rng(azar).integers(-99999, 99999, (int(megas * 2 ** 20 / 21.4), 6)) / 1000
+    return "\n".join("%.3f %.3f m %.3f %.3f l %.3f %.3f l n" % tuple(q) for q in v.tolist())
+
+
 @functools.lru_cache(maxsize=2)
 def _escaneo(ancho, alto, ondas, jpg):
     """Los datos de la imagen y sus colores (franjas x columnas de 8 píxeles x 3, de 0 a 1). Es lisa en bloques de 8x8 y solo
@@ -1571,10 +2211,23 @@ TIPOS = {
     "masa": "Un solo path con más de 200.000 segmentos: un terreno de triángulos diminutos y figuras sueltas.",
     "lote": "Medio centenar de recortes seguidos, cada uno con su color.",
     "suelto": "Puntos gordos sueltos, entre trazos y rellenos.",
+    "engano": "Triángulos, pajaritas y casi círculos que se confunden con su caja o con un círculo.",
+    "cajas": "Cientos o miles de rectángulos en un solo path translúcido.",
+    "deforme": "Trazos con una escala distinta en cada eje, o inclinados.",
+    "bits": "Imágenes grandes de un bit, de paleta y con los grises invertidos.",
+    "repetida": "La misma imagen diminuta y grande, y el mismo grupo cien veces.",
+    "desmedido": "Líneas de diez mil puntos y mosaicos de celdas enormes o diminutas.",
+    "baldosa": "Mosaicos translúcidos, con agujeros pequeños o dentro de un Form con matriz.",
+    "sello": "Forms que toman la fuente de quien los llama, y textos y piezas que se funden de uno en uno.",
+    "largo": "Contenidos de más de ocho megas.",
+    "cruce": "Trazos que se pisan a sí mismos: líneas que cruzan un polígono, y puntos que tocan rayas.",
+    "menuda": "Mosaicos de celda diminuta ampliada, de motivo muy detallado o con cuarenta piezas apiladas.",
+    "aparte": "Anillos entre cientos de agujas, celdas que pintan a cinco de distancia e imágenes enormes con la máscara en otro formato.",
 }
 DE_SIEMPRE = 15         # los primeros tipos, en las 96 primeras páginas
 SEGUNDOS = 21           # los seis siguientes (24-12-2026), en las 48 siguientes, y otros siete, en las 56 siguientes
-TERCEROS = 28           # los tres últimos (24-12-2026, por BloodPDF), en las 24 últimas
+TERCEROS = 28           # los tres siguientes (24-12-2026, por BloodPDF), en las 24 siguientes
+CUARTOS = 31            # los doce últimos (24-12-2026, por lo visto en las revisiones de los PRs), en las 96 últimas
 ENVOLTORIOS = ("normal", "partido", "stream", "girada", "caja", "heredada", "ascii85", "lzw", "form", "incremental", "girada_stream", "unidad")
 
 
@@ -1595,7 +2248,8 @@ def plan():
             break
     # las otras: un tipo nuevo, ocho veces cada uno, y dos de siempre, con el nuevo en cualquiera de los tres sitios
     paginas = list(zip(tr, env))
-    for clave, nuevos, n in ((2, todos[DE_SIEMPRE:SEGUNDOS], 48), (3, todos[SEGUNDOS:TERCEROS], 56), (4, todos[TERCEROS:], 24)):
+    for clave, nuevos, n in ((2, todos[DE_SIEMPRE:SEGUNDOS], 48), (3, todos[SEGUNDOS:TERCEROS], 56), (4, todos[TERCEROS:CUARTOS], 24),
+                             (5, todos[CUARTOS:], 96)):
         r = random.Random(f"pdf-arena:corrientes:plan:{clave}")
         while True:
             bolsa = [t for _ in range(-(-2 * n // DE_SIEMPRE)) for t in r.sample(todos[:DE_SIEMPRE], DE_SIEMPRE)]
@@ -1604,7 +2258,8 @@ def plan():
                 break
         for t in tr:
             r.shuffle(t)
-        env = [ENVOLTORIOS[i % len(ENVOLTORIOS)] for i in range(n)]
+        clases = ENVOLTORIOS + (("hibrida",) if clave == 5 else ())
+        env = [clases[i % len(clases)] for i in range(n)]
         r.shuffle(env)
         paginas += zip(tr, env)
     return paginas
@@ -1630,8 +2285,8 @@ def pagina(semilla, i):
     """El PDF de la página i y su respuesta (alto x ancho x 3, de 0 a 255). Se sortea hasta que cada elemento se nota: si
     falta uno cualquiera, la página cambia bastante más de lo que se perdona (`umbral`). Desde la 144 se tiene que notar
     también el fallo típico del tipo nuevo (`Escena.mal`)."""
-    mejor, minimo = None, umbral(plan()[i][0]) + 0.02
-    for intento in range(INTENTOS * (2 if i >= 144 else 1)):
+    mejor, minimo = None, umbral(plan()[i][0]) + (0.02 if i < 224 else 0.01)
+    for intento in range(INTENTOS * (2 if 144 <= i < 224 else 1)):
         pdf, img = _pagina(semilla, i, intento)
         ve = min(distintos(img, _pagina(semilla, i, intento, sin=j)[1]) for j in range(3))
         if i >= 144 and (mejor is None or ve > mejor[0]):
@@ -1640,7 +2295,7 @@ def pagina(semilla, i):
             mejor = ve, pdf, img
         if ve >= minimo:
             break
-    return mejor[1:] + (mejor[0], intento)
+    return mejor[1](), mejor[2], mejor[0], intento
 
 
 def _pagina(semilla, i, intento, sin=None, mal=False):
@@ -1667,7 +2322,7 @@ def _pagina(semilla, i, intento, sin=None, mal=False):
     lim = min(wp, hp)
     for j, t in enumerate(tipos):
         g = math.radians(g0 + 120 * j)
-        rad = lim * r.uniform(0.27, 0.32)
+        rad = lim * r.uniform(*((0.27, 0.32) if i < 224 else (0.33, 0.37) if t in list(TIPOS)[CUARTOS:] else (0.29, 0.33)))     # en las últimas, mayor: que se note
         q = (lambda total: (total / 2 - rad * 1.02))
         x, y = cx + max(0, q(wp)) * math.cos(g), cy + max(0, q(hp)) * math.sin(g)
         antes = e.lienzo.p.copy() if j == sin else None
@@ -1675,11 +2330,16 @@ def _pagina(semilla, i, intento, sin=None, mal=False):
         if j == sin:                            # la página sin este elemento
             e.lienzo.p = antes
     img = e.lienzo.p.reshape(px[1], MUESTRAS, px[0], MUESTRAS, 3).mean((1, 3))
-    return escribir(e, env, (x0, y0, x0 + wp, y0 + hp), giro), np.clip(np.round(img * 255), 0, 255).astype(np.uint8)
+    return lambda: escribir(e, env, (x0, y0, x0 + wp, y0 + hp), giro), np.clip(np.round(img * 255), 0, 255).astype(np.uint8)
 
 
 def escribir(e, env, caja, giro):
     r, cont = e.r, e.ops
+    for k, t in enumerate(cont):
+        if "%RELLENO%" in t:                    # en dos mitades: ocho megas ya comprimidos (en un caso de cada cuatro, dieciséis)
+            megas = 1.75 if env in ("normal", "incremental", "hibrida") else 8.7 if e.vez % 4 == 1 else 4.4
+            a, b, c = t.split("%RELLENO%")
+            cont[k] = a + _relleno(r.randrange(1 << 30), megas) + b + _relleno(r.randrange(1 << 30), megas) + c
     objs = dict(e.objs)
     rec = f"<< {e.dicc_recursos(e.rec)} >>"
     if env == "form":                           # todo dentro de un Form (los patrones, con la matriz de la página: es la misma)
@@ -1734,7 +2394,37 @@ def escribir(e, env, caja, giro):
         x = len(out)
         out += b"xref\n4 1\n%010d 00000 n \ntrailer\n<< /Size %d /Root 1 0 R /Prev %d >>\nstartxref\n%d\n%%%%EOF\n" % (off, max(objs) + 1, prev, x)
         return bytes(out)
+    if env == "hibrida":
+        return hibrido(objs)
     return conforme.construir(objs)
+
+
+def hibrido(objs):
+    """Un fichero híbrido (ISO 32000-1, 7.5.8.4): la página está en un object stream que solo se ve por el /XRefStm de la
+    tabla. Esa página pinta un contenido viejo; una actualización, con tabla clásica, la cambia por la buena."""
+    vieja = {**objs, 3: re.sub(rb"/Contents (\S+ 0 R|\[[^]]*\])", b"/Contents 9 0 R", objs[3]),
+             9: b"<< /Length 33 >>\nstream\n1 0 0 rg -999 -999 9999 9999 re f\nendstream"}
+    out, off = bytearray(conforme.HEADER), {}
+    nst, nx = max(vieja) + 1, max(vieja) + 2
+    d = zlib.compress(b"3 0\n" + vieja[3])
+    sueltos = {k: v for k, v in vieja.items() if k != 3}
+    sueltos[nst] = b"<< /Type /ObjStm /N 1 /First 4 /Filter /FlateDecode /Length %d >>\nstream\n" % len(d) + d + b"\nendstream"
+    for k, v in sorted(sueltos.items()):
+        off[k] = len(out)
+        out += b"%d 0 obj\n" % k + v + b"\nendobj\n"
+    d, xs = struct.pack(">BIH", 2, nst, 0) + struct.pack(">BIH", 1, off[nst], 0), len(out)
+    out += (b"%d 0 obj\n<< /Type /XRef /Size %d /W [1 4 2] /Index [3 1 %d 1] /Root 1 0 R /Length %d >>\nstream\n" % (nx, nx + 1, nst, len(d)) + d + b"\nendstream\nendobj\n")
+    x1 = len(out)
+    out += b"xref\n0 %d\n" % (nx + 1)
+    libres = [k for k in range(nx + 1) if k not in off or k == nst]
+    for k in range(nx + 1):
+        out += b"%010d %05d f \n" % (libres[(libres.index(k) + 1) % len(libres)], 65535 if k == 0 else 0) if k in libres else b"%010d 00000 n \n" % off[k]
+    out += b"trailer\n<< /Size %d /Root 1 0 R /XRefStm %d >>\nstartxref\n%d\n%%%%EOF\n" % (nx + 1, xs, x1)
+    o3 = len(out)
+    out += b"3 0 obj\n" + objs[3] + b"\nendobj\n"
+    x2 = len(out)
+    out += b"xref\n3 1\n%010d 00000 n \ntrailer\n<< /Size %d /Root 1 0 R /Prev %d >>\nstartxref\n%d\n%%%%EOF\n" % (o3, nx + 1, x1, x2)
+    return bytes(out)
 
 
 def con_objstm(objs):

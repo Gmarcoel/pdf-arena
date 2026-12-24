@@ -176,7 +176,8 @@ def dif_pergamino(ppm, k, semilla, reducir=1):
 def medir_lector(lector, limite):
     """Las cuatro subpruebas de un lector. Devuelve el registro o None si no está disponible."""
     reg = {"fecha": arena.datetime.datetime.now().isoformat(timespec="seconds"), "maquina": arena.maquina(),
-           "lector": lector, "limite": limite, **arena.contexto(arena.comando(lector, PERGAMINO, "x", [1]))}
+           "lector": lector, "limite": limite, **arena.contexto(arena.comando(lector, PERGAMINO, "x", [1])),
+           "ocupado": arena.esperar_libre()}
 
     sem_p, sem_a = arena.semilla_de_ruta(PERGAMINO), arena.semilla_de_ruta(ABISMO)
     reg["semilla"] = sem_p
