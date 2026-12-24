@@ -73,8 +73,8 @@ def comando_asan(lector, fichero, prefijo, paginas):
     return None
 
 
-def ejecutar(cmd, limite):
-    """Lanza cmd, lo corta por tiempo o por memoria, y devuelve (estado, senal, real, cpu, rss_mb, stderr)."""
+def ejecutar(cmd, limite, memoria_gb=None):
+    """Lanza cmd, lo corta por tiempo o por memoria (arena.MEMORIA_GB si no se dice otra), y devuelve (estado, senal, real, cpu, rss_mb, stderr)."""
     proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
                             cwd=arena.MEDIR, start_new_session=True)
     err_lineas = []
@@ -98,7 +98,7 @@ def ejecutar(cmd, limite):
 
     def vigilar():
         while not terminado.wait(0.25):
-            if arena.huella_grupo(proc.pid) > arena.MEMORIA_GB * 2**30:
+            if arena.huella_grupo(proc.pid) > (memoria_gb or arena.MEMORIA_GB) * 2**30:
                 sin_memoria.set()
                 try:
                     os.killpg(proc.pid, signal.SIGKILL)
