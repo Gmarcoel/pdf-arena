@@ -628,7 +628,7 @@ window.ARENA_ESTABILIDAD = {
   },
   {
    "id": "legio",
-   "nombre": "Legio 0.1.0",
+   "nombre": "Legio 0.2.1",
    "nota": "motor propio en C, con MuPDF de reserva",
    "autor": "CarlosCaoLopez",
    "emoji": null,
@@ -20821,7 +20821,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.004,
+    "real": 0.005,
     "stderr": "format error: cycle in page tree",
     "asan": {
      "estado": "aguanta",
@@ -20834,7 +20834,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 1.126,
+    "real": 0.471,
     "stderr": "warning: page tree load failed; falling back to slow lookup",
     "asan": {
      "estado": "aguanta",
@@ -20847,7 +20847,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.005,
     "stderr": "warning: ignoring xref section recursion at offset 333",
     "asan": {
      "estado": "aguanta",
@@ -20860,7 +20860,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.004,
     "stderr": "warning: ignoring xref section recursion at offset 333",
     "asan": {
      "estado": "aguanta",
@@ -20873,7 +20873,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.005,
+    "real": 0.004,
     "stderr": "warning: repairing PDF document",
     "asan": {
      "estado": "aguanta",
@@ -20886,7 +20886,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.005,
+    "real": 0.004,
     "stderr": "warning: PDF stream Length incorrect",
     "asan": {
      "estado": "aguanta",
@@ -20899,7 +20899,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.004,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -20925,7 +20925,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 5.651,
+    "real": 3.932,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -20938,7 +20938,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.005,
+    "real": 0.004,
     "stderr": "warning: read error; treating as end of file",
     "asan": {
      "estado": "aguanta",
@@ -20951,7 +20951,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.039,
+    "real": 0.036,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -20964,7 +20964,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.037,
+    "real": 0.035,
     "stderr": "limit error: layer/clip nesting too deep",
     "asan": {
      "estado": "aguanta",
@@ -21016,7 +21016,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.004,
+    "real": 0.003,
     "stderr": "warning: repairing PDF document",
     "asan": {
      "estado": "aguanta",
@@ -21029,7 +21029,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.032,
+    "real": 0.029,
     "stderr": "syntax error: missing font descriptor",
     "asan": {
      "estado": "aguanta",
@@ -21042,7 +21042,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.021,
+    "real": 0.018,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -21055,7 +21055,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.008,
+    "real": 0.007,
     "stderr": "warning: padding truncated image",
     "asan": {
      "estado": "aguanta",
@@ -21081,7 +21081,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.015,
+    "real": 0.004,
     "stderr": "library error: Failed to decode JPX image",
     "asan": {
      "estado": "aguanta",
@@ -21094,7 +21094,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.03,
+    "real": 0.026,
     "stderr": "limit error: too many nested graphics states",
     "asan": {
      "estado": "aguanta",
@@ -21107,7 +21107,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.005,
+    "real": 0.006,
     "stderr": "warning: PDF stream Length incorrect",
     "asan": {
      "estado": "aguanta",
@@ -21120,7 +21120,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.005,
     "stderr": "warning: repairing PDF document",
     "asan": {
      "estado": "aguanta",
@@ -21133,7 +21133,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.005,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -21146,7 +21146,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 1.775,
+    "real": 1.511,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -21159,7 +21159,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.005,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -21172,7 +21172,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.371,
+    "real": 0.301,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -21185,7 +21185,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.572,
+    "real": 0.543,
     "stderr": "syntax error: missing font descriptor",
     "asan": {
      "estado": "aguanta",
@@ -21198,7 +21198,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.011,
+    "real": 0.005,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -21211,7 +21211,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.011,
+    "real": 0.007,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -21237,7 +21237,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.031,
+    "real": 0.028,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -21247,13 +21247,13 @@ window.ARENA_ESTABILIDAD = {
     }
    },
    "ps4_negada": {
-    "estado": "cuelgue",
+    "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 45.011,
+    "real": 0.292,
     "stderr": "",
     "asan": {
-     "estado": "cuelgue",
+     "estado": "aguanta",
      "senal": null,
      "sanitizer": false,
      "stderr": ""
@@ -21263,7 +21263,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.005,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -21276,7 +21276,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.054,
+    "real": 0.053,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -21289,7 +21289,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.01,
+    "real": 0.008,
     "stderr": "warning: PDF stream Length incorrect",
     "asan": {
      "estado": "aguanta",
@@ -21302,7 +21302,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.262,
+    "real": 0.159,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -21312,13 +21312,13 @@ window.ARENA_ESTABILIDAD = {
     }
    },
    "puntos_grosor": {
-    "estado": "cuelgue",
+    "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 45.012,
+    "real": 0.274,
     "stderr": "",
     "asan": {
-     "estado": "cuelgue",
+     "estado": "aguanta",
      "senal": null,
      "sanitizer": false,
      "stderr": ""
@@ -21328,7 +21328,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.136,
+    "real": 0.129,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -21341,7 +21341,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.543,
+    "real": 0.559,
     "stderr": "syntax error: missing font descriptor",
     "asan": {
      "estado": "aguanta",
@@ -21354,7 +21354,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.007,
+    "real": 0.005,
     "stderr": "warning: encountered syntax errors; page may not be correct",
     "asan": {
      "estado": "aguanta",
@@ -21380,7 +21380,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.004,
+    "real": 0.01,
     "stderr": "warning: FT_Load_Glyph(X,1,FT_LOAD_IGNORE_TRANSFORM | FT_LOAD_NO_HINTING): broken file",
     "asan": {
      "estado": "aguanta",
@@ -21393,7 +21393,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.004,
+    "real": 0.008,
     "stderr": "warning: encountered syntax errors; page may not be correct",
     "asan": {
      "estado": "aguanta",
@@ -21406,7 +21406,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.005,
+    "real": 0.007,
     "stderr": "warning: encountered syntax errors; page may not be correct",
     "asan": {
      "estado": "aguanta",
@@ -21419,7 +21419,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.005,
+    "real": 0.006,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -21432,7 +21432,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.007,
+    "real": 0.006,
     "stderr": "warning: encountered syntax errors; page may not be correct",
     "asan": {
      "estado": "aguanta",
@@ -21445,7 +21445,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.013,
+    "real": 0.016,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -21458,7 +21458,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.008,
+    "real": 0.007,
     "stderr": "warning: padding truncated image",
     "asan": {
      "estado": "aguanta",
@@ -21471,7 +21471,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.005,
+    "real": 0.006,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -21497,7 +21497,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.068,
+    "real": 0.069,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -21510,7 +21510,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.016,
+    "real": 0.014,
     "stderr": "warning: unknown JPX colorspace; assuming RGB",
     "asan": {
      "estado": "aguanta",
@@ -21550,19 +21550,19 @@ window.ARENA_ESTABILIDAD = {
     "senal": null,
     "sanitizer": false,
     "real": 0.003,
-    "stderr": "warning: cannot load object (1 0 R) into cache",
+    "stderr": "warning: repairing PDF document",
     "asan": {
      "estado": "aguanta",
      "senal": null,
      "sanitizer": false,
-     "stderr": "warning: cannot load object (1 0 R) into cache"
+     "stderr": "warning: repairing PDF document"
     }
    },
    "ps4_ramas": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.087,
+    "real": 0.091,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -21575,7 +21575,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.02,
+    "real": 0.006,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -21588,7 +21588,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.01,
+    "real": 0.008,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -21601,7 +21601,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.028,
+    "real": 0.026,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -21614,7 +21614,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.007,
+    "real": 0.004,
     "stderr": "warning: repairing PDF document",
     "asan": {
      "estado": "aguanta",
@@ -21627,7 +21627,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.004,
+    "real": 0.003,
     "stderr": "format error: cycle in page tree",
     "asan": {
      "estado": "aguanta",
@@ -21637,13 +21637,13 @@ window.ARENA_ESTABILIDAD = {
     }
    },
    "capas_ciclo": {
-    "estado": "cuelgue",
+    "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 45.007,
+    "real": 0.01,
     "stderr": "",
     "asan": {
-     "estado": "cuelgue",
+     "estado": "aguanta",
      "senal": null,
      "sanitizer": false,
      "stderr": ""
@@ -21653,7 +21653,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.02,
+    "real": 0.024,
     "stderr": "warning: repairing PDF document",
     "asan": {
      "estado": "aguanta",
@@ -21666,7 +21666,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.021,
+    "real": 0.008,
     "stderr": "syntax error: missing font descriptor",
     "asan": {
      "estado": "aguanta",
@@ -21718,7 +21718,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.004,
     "stderr": "warning: FT_Load_Glyph(Caja,1,FT_LOAD_IGNORE_TRANSFORM | FT_LOAD_NO_HINTING): invalid composite glyph",
     "asan": {
      "estado": "aguanta",
@@ -21731,7 +21731,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.309,
+    "real": 0.218,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -21744,7 +21744,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.241,
+    "real": 0.157,
     "stderr": "warning: too many indirections (possible indirection cycle involving 19 0 R)",
     "asan": {
      "estado": "aguanta",
@@ -21757,7 +21757,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.024,
+    "real": 0.023,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -21770,13 +21770,13 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.012,
-    "stderr": "warning: exponential functions have at most one input",
+    "real": 0.005,
+    "stderr": "warning: encountered syntax errors; page may not be correct",
     "asan": {
      "estado": "aguanta",
      "senal": null,
      "sanitizer": false,
-     "stderr": "warning: exponential functions have at most one input"
+     "stderr": "warning: encountered syntax errors; page may not be correct"
     }
    }
   },
@@ -27378,13 +27378,21 @@ window.ARENA_ESTABILIDAD = {
    "asan": {
     "n": 150,
     "cuenta": {
-     "aguanta": 150,
-     "cierre": 0,
+     "aguanta": 149,
+     "cierre": 1,
      "cuelgue": 0,
      "memoria": 0,
-     "sanitizer": 0
+     "sanitizer": 1
     },
-    "peores": []
+    "peores": [
+     {
+      "fichero": "fuzz_imagen_0032.pdf",
+      "estado": "cierre",
+      "senal": "SIGABRT",
+      "sanitizer": true,
+      "detalle": "source/pdf/pdf-xref.c:996:17: runtime error: inf is outside the range of representable values of type 'int'"
+     }
+    ]
    }
   },
   "solstice": {
@@ -27556,7 +27564,7 @@ window.ARENA_ESTABILIDAD = {
   "cotapdf": "Arnés: se cuelga con un /Contents de 300.000 streams pequeños (contenidos_miles), el caso dirigido a él: descomprime los streams de /Contents con un hilo del sistema por stream, sin tope (render/content.rs: page_contents). Catalogados en la revisión, solo DoS: CCITT sin tope de filas, presupuesto de Inflate que se comprueba tarde, funciones de costura exponenciales, predictor PNG de 2 GB, JBIG2 a un byte por píxel y un pánico por desbordamiento en las object streams. Se cuelga además en fuente_directa (una fuente directa con un /W de un cuarto de millón de entradas y un millón de `Tf`). Se cuelga además en diccionario_ancho (400.000 nombres en los recursos de la página). Se cuelga además en fuentes_alias (lo mismo que fuente_directa, después de usar otros 200 nombres de fuente). Se cuelga además en capas_ciclo y trailer_miles. Se cuelga además en glifo_compuesto.",
   "parrocha": "La v0.1.13 (PR n.º 75) aguanta 68 de los 74 casos y el fuzzing (150/150, también con ASan y UBSan), y corrige tres en los que caía la v0.1.12: jpx_componente_vacio, funciones_lista y union_enorme. Cae en los cuatro nacidos de su revisión: escribe fuera de su memoria si el primer stream de /Contents se infla más de 64 veces (inflado_doble), aborta con /Resources tras 50 referencias (recursos_cadena) y, con ASan, lee memoria ya liberada (bbox_referencias) y fuera de la pila (dominio_ancho). Se cuelga en trailer_miles y en glifo_compuesto.",
   "zigzagpdf": "La v0.1.5 (PR n.º 71) aguanta 71 de los 74 casos y el fuzzing (150/150). Cae en los nacidos de su revisión: una imagen de un píxel de ancho cuyo predictor TIFF dice tener 32 colores la tira (resta fuera de la fila; image.zig:331). Leído en el código, sin caso: si el diccionario /Encrypt viene dentro de un object stream, guarda nombres de una memoria que luego libera (crypt.zig:85). Queda, solo por coste: en un grupo knockout, los elementos con transparencia se dibujan dos veces, y anidados, el trabajo se dobla en cada nivel. Se cuelga además en trailer_miles. Se cuelga además en patron_propio.",
-  "legio": "Aguanta 71 de los 74 casos, también con ASan y UBSan, y el fuzzing, 150/150 en los dos. Se cuelga en los dos dirigidos a él: ps4_negada (al simplificar una función tipo 4 mete el cambio de signo en cada sumando sin recordar los ya hechos: coste exponencial, funcion.c) y puntos_grosor (solo guarda la forma del punto del último grosor y la rehace en cada cambio, puntos.c). Su plazo interno de 280 s solo cubre a MuPDF, su reserva. En la revisión, sin caso propio: con unos 20.000 flujos pequeños en /Contents se deja parte del contenido sin avisar. Se cuelga además en capas_ciclo.",
+  "legio": "v0.2.1 (PR n.º 81). Aguanta los 74 casos, también con ASan y UBSan: arreglados los tres en que caía la v0.1.0 (ps4_negada, puntos_grosor y capas_ciclo). En el fuzzing, 150/150; con sanitizers, 149/150, por un número infinito convertido a entero al leer el índice, en el código de MuPDF que le sirve de reserva (pdf-xref.c). De la revisión: un operador `sc` sin operandos junto a un flujo de más de 4 MB lee un puntero nulo (vuelo.c), y los TJ de millones de letras, las líneas degeneradas y un contenido repetido cientos de veces gastan memoria sin tope.",
   "solstice": "La v0.2.4 (PR n.º 77) aguanta 71 de los 74 casos y el fuzzing (150/150). Se cuelga en form_doble, patron_propio y glifo_compuesto: algo que se llama a sí mismo más de una vez, y solo corta por profundidad. Comprobado con la v0.2.3, fuera del corpus: un JPEG enorme de dos componentes termina en un pánico de Rust, que cuenta como error limpio. Leído en el código, sin caso: al descomprimir en paralelo, el tope de memoria es por trozo y no por página (flate.rs:2984).",
   "corchete": "El 0.14 aguanta 68 de los 74 casos y 148 de las 150 mutaciones: no se cae nunca, pero se queda pensando más de 45 s en motas_colores, fuente_directa, ps4_negada, puntos_grosor y fuentes_alias. Es un intérprete de un solo hilo, así que lo que cuesta mucho no lo termina. Se cuelga además en ps4_ramas (64 `if` anidados).",
   "thorpedf": "Aguanta el fuzzing (150/150) y 71 de los 74 casos: en union_enorme, bajo UBSan, convierte a entero una coordenada que no cabe (thp_trazador_2d.c:2268), callado en la versión normal. Aparte, en el corpus de PDFs reales se cae en 36 de las 815 páginas. Anotado en la revisión: ASCII85 con la abreviatura z y los Forms anidados. Bajo UBSan cae además en guion_absurdo, callado en la versión normal. Se cierra además en patron_propio.",

@@ -252,7 +252,7 @@ window.ARENA_INTERACTIVIDAD = {
   },
   {
    "id": "legio",
-   "nombre": "Legio 0.1.0",
+   "nombre": "Legio 0.2.1",
    "nota": "motor propio en C, con MuPDF de reserva",
    "autor": "CarlosCaoLopez",
    "emoji": null
@@ -1053,21 +1053,21 @@ window.ARENA_INTERACTIVIDAD = {
    "dibujo": {}
   },
   "legio": {
-   "inter": 0.9475,
+   "inter": 0.9935,
    "ms": {
-    "scroll": 1.83,
-    "salto": 3.08,
-    "zoom": 8.87,
-    "gigante": 682.67
+    "scroll": 1.7,
+    "salto": 3.13,
+    "zoom": 8.57,
+    "gigante": 332.06
    },
    "notas": {
     "scroll": 1.0,
     "salto": 1.0,
     "zoom": 1.0,
-    "gigante": 0.7898
+    "gigante": 0.974
    },
-   "abrir": 0.49,
-   "zoom1000": 2.91,
+   "abrir": 1.0,
+   "zoom1000": 3.13,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",
