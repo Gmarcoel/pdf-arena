@@ -187,7 +187,10 @@ def comando(lector, fichero, prefijo, paginas):
     if tipo == 'churro':
         php = php_bin()
         return [php, '-d', 'memory_limit=-1', '-d', 'opcache.enable_cli=1', '-d', 'opcache.jit=tracing',
-                '-d', 'opcache.jit_buffer_size=128M', os.path.join(ADAPT, 'churro', 'churro.php'),
+                '-d', 'opcache.jit_buffer_size=128M',
+                # que el JIT espere a que algo se repita de verdad: en una página ligera, estudiarla tarda más que pintarla
+                *(x for k in ('loop', 'func', 'return', 'side_exit') for x in ('-d', 'opcache.jit_hot_%s=255' % k)),
+                os.path.join(ADAPT, 'churro', 'churro.php'),
                 fichero, str(LADO), prefijo, *pags] if php else None
     if tipo == 'pdfjs':
         ok = os.path.exists(os.path.join(MEDIR, 'node_modules', 'pdfjs-dist')) and shutil.which('node')

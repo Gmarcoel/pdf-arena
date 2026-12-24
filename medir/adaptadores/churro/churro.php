@@ -1,31 +1,32 @@
 <?php
-// Churro 2 (con chocolate): lector de PDF en PHP. Adaptador de la arena; protocolo: ver ../comun.h.
+// Churro 2.1 (con chocolate): lector de PDF en PHP. Adaptador de la arena; protocolo: ver ../comun.h.
 //
 //   php churro.php FICHERO.pdf LADO_PX PREFIJO PAGINA [PAGINA...]
 declare(strict_types=1);
 
-require __DIR__ . '/Filtros.php';
-require __DIR__ . '/Jpeg.php';
-require __DIR__ . '/Cifrado.php';
-require __DIR__ . '/Pdf.php';
-require __DIR__ . '/Raster.php';
-require __DIR__ . '/Bucle.php';
-require __DIR__ . '/Funcion.php';
-require __DIR__ . '/Color.php';
-require __DIR__ . '/Glifos.php';
-require __DIR__ . '/Fuente.php';
-require __DIR__ . '/Imagen.php';
-require __DIR__ . '/Capas.php';
-require __DIR__ . '/Interp.php';
-require __DIR__ . '/Patrones.php';
-require __DIR__ . '/Paralelo.php';
-require __DIR__ . '/Malla.php';
-require __DIR__ . '/Masa.php';
-require __DIR__ . '/Maquina.php';
-require __DIR__ . '/Nucleo.php';
-require __DIR__ . '/Bloste.php';
+// Cada fichero se carga la primera vez que hace falta: casi ninguna página los necesita todos. Los que llevan varias clases:
+const CLASES = [
+    'BlosteRoto' => 'Bloste',
+    'Simbolico' => 'Bucle',
+    'EspacioColor' => 'Color',
+    'CMap' => 'Fuente',
+    'Nombres' => 'Glifos', 'TrueType' => 'Glifos', 'Charstring' => 'Glifos', 'Cff' => 'Glifos', 'Type1' => 'Glifos',
+    'PintorImagen' => 'Imagen',
+    'Estado' => 'Interp', 'MasFino' => 'Interp', 'PintorMuestras' => 'Interp', 'PintorFuncion' => 'Interp', 'PintorLimitado' => 'Interp', 'PintorGradiente' => 'Interp',
+    'Arbolito' => 'Jpx',
+    'Mapa' => 'Jbig2', 'Aritmetico' => 'Jbig2', 'BitsHuffman' => 'Jbig2',
+    'Nd' => 'Nucleo',
+    'PintorCache' => 'Paralelo',
+    'PintorPatron' => 'Patrones', 'PintorTextura' => 'Patrones', 'PintorSombra' => 'Patrones',
+    'Ref' => 'Pdf', 'PStr' => 'Pdf', 'Stm' => 'Pdf', 'Corto' => 'Pdf',
+    'Capa' => 'Raster', 'Recorte' => 'Raster',
+];
+spl_autoload_register(function (string $c): void {
+    $f = __DIR__ . '/' . (CLASES[$c] ?? $c) . '.php';
+    if (is_file($f)) require $f;
+});
 
-const CHURRO_VERSION = '2';
+const CHURRO_VERSION = '2.1';
 const FINO_MAX = 2000000;           // píxeles; en un lienzo mayor las costuras ya se ven finas
 
 function evento(array $o): void {
@@ -42,6 +43,7 @@ function caja(Pdf $pdf, array $her): array {
         return [min($v[0], $v[2]), min($v[1], $v[3]), max($v[0], $v[2]), max($v[1], $v[3])];
     };
     $m = $lee('MediaBox') ?? [0.0, 0.0, 612.0, 792.0];
+    if ($m[2] <= $m[0] || $m[3] <= $m[1]) $m = [0.0, 0.0, 612.0, 792.0];
     $c = $lee('CropBox');
     if ($c === null) return $m;
     $c = [max($m[0], $c[0]), max($m[1], $c[1]), min($m[2], $c[2]), min($m[3], $c[3])];
@@ -81,6 +83,8 @@ function main(array $argv): int {
         $pdf = new Pdf($fichero);
         $n = $pdf->numPaginas();
         $nat = Bloste::nueva();
+        // el resto del motor que usan todas las páginas; lo demás (fuentes, imágenes, patrones...), cuando salga
+        foreach (['Capa', 'Interp', 'EspacioColor', 'Capas', 'PintorSombra', 'Fuente', 'TrueType'] as $c) class_exists($c);
     } catch (Throwable $e) {
         evento(['paso' => 'abrir', 'error' => $e->getMessage()]);
         return 1;

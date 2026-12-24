@@ -17,9 +17,15 @@ final class Jpeg {
     private int $ac = 0, $nb = 0;      // lector de bits
     private int $eob = 0;
 
-    /** @return array{0:string,1:int,2:int,3:int} [datos, ancho, alto, componentes] */
-    public static function decodificar(string $s, ?int $transform = null): array {
+    private bool $octavo = false;      // solo la media de cada bloque de 8x8
+
+    /**
+     * Con $octavo, la imagen a un octavo de su tamaño: el primer coeficiente de cada bloque es su media, y los demás no se miran.
+     * @return array{0:string,1:int,2:int,3:int,4:float,5:float} [datos, ancho, alto, componentes, ancho y alto sin redondear]
+     */
+    public static function decodificar(string $s, ?int $transform = null, bool $octavo = false): array {
         $j = new self();
+        $j->octavo = $octavo;
         return $j->todo($s, $transform);
     }
 
@@ -31,7 +37,7 @@ final class Jpeg {
         $p = 0;
         $hubo = false;
         while ($p < $this->n - 1) {
-            if ($s[$p] !== "\xff") { $p++; continue; }
+            if ($s[$p] !== "\xff") { $p = strpos($s, "\xff", $p); if ($p === false) break; continue; }
             $m = ord($s[$p + 1]);
             $p += 2;
             if ($m === 0xff) { $p--; continue; }
@@ -104,14 +110,15 @@ final class Jpeg {
                     }
                     $ss = ord($s[$q] ?? "\0"); $se = min(63, ord($s[$q + 1] ?? "\x3f")); $a = ord($s[$q + 2] ?? "\0");
                     $this->p = $p; $this->ac = 0; $this->nb = 0; $this->eob = 0;
-                    if ($cs) $this->barrido($cs, $ss, $this->prog ? $se : 63, $a >> 4, $a & 15);
+                    if ($cs && !($this->octavo && $this->prog && $ss > 0)) $this->barrido($cs, $ss, $this->prog ? $se : 63, $a >> 4, $a & 15);
                     $hubo = true;
                     $p = $this->p;
                     break;
             }
         }
         if (!$hubo) throw new RuntimeException('JPEG sin imagen');
-        return [$this->salida($transform), $this->w, $this->h, $this->nc];
+        if ($this->octavo) return [$this->salidaOctavo($transform), ($this->w + 7) >> 3, ($this->h + 7) >> 3, $this->nc, $this->w / 8, $this->h / 8];
+        return [$this->salida($transform), $this->w, $this->h, $this->nc, (float)$this->w, (float)$this->h];
     }
 
     /** Tabla de Huffman: consulta directa de 9 bits y, para los códigos largos, por longitud. */
@@ -184,6 +191,7 @@ final class Jpeg {
     }
 
     private function barrido(array $cs, int $ss, int $se, int $ah, int $al): void {
+        if ($this->octavo) { $this->barridoOctavo($cs, $ah, $al); return; }
         $dc = array_fill(0, 4, 0);
         $n = 0;
         try {
@@ -218,6 +226,45 @@ final class Jpeg {
         } catch (RuntimeException) {
             // datos corruptos: se queda con lo decodificado hasta aquí
         }
+    }
+
+    /** Lo mismo, pero de cada bloque solo se guarda el primer coeficiente, como entero. */
+    private function barridoOctavo(array $cs, int $ah, int $al): void {
+        $sec = !$this->prog;
+        $solo = count($cs) === 1;
+        $lista = [];      // los bloques de una MCU: [componente, tabla DC, tabla AC, dx, dy]
+        foreach ($cs as [$j, $td, $ta]) {
+            $c = $this->comp[$j];
+            for ($v = 0; $v < ($solo ? 1 : $c['v']); $v++) for ($h = 0; $h < ($solo ? 1 : $c['h']); $h++)
+                $lista[] = [$j, $this->hdc[$td] ?? [[], []], $this->hac[$ta] ?? [[], []], $h, $v, $solo ? 1 : $c['h'], $solo ? 1 : $c['v'], $c['bw']];
+        }
+        $c = $this->comp[$cs[0][0]];
+        $mx = $solo ? $c['rw'] : intdiv($c['bw'], $c['h']); $my = $solo ? $c['rh'] : intdiv($c['bh'], $c['v']);
+        $dc = [0, 0, 0, 0]; $n = 0; $B = [];
+        foreach ($cs as [$j]) $B[$j] = $this->comp[$j]['b'];
+        try {
+            for ($y = 0; $y < $my; $y++) for ($x = 0; $x < $mx; $x++) {
+                if ($this->dri && $n === $this->dri) { $this->reinicio(); $dc = [0, 0, 0, 0]; $n = 0; }
+                foreach ($lista as [$j, $hd, $ha, $dx, $dy, $ch, $cv, $bw]) {
+                    $o = ($y * $cv + $dy) * $bw + $x * $ch + $dx;
+                    if ($ah === 0) { $dc[$j] += $this->valor($this->simbolo($hd)); $B[$j][$o] = $dc[$j] * (1 << $al); }
+                    elseif ($this->bits(1)) $B[$j][$o] = ($B[$j][$o] ?? 0) | (1 << $al);
+                    if (!$sec) continue;
+                    for ($k = 1; $k < 64;) {
+                        $rs = $this->simbolo($ha);
+                        $s = $rs & 15;
+                        if ($s === 0) { if ($rs < 240) break; $k += 16; continue; }
+                        $k += ($rs >> 4) + 1;
+                        if ($this->nb < $s) $this->llenar();
+                        $this->nb -= $s;
+                    }
+                }
+                $n++;
+            }
+        } catch (RuntimeException) {
+            // datos corruptos: se queda con lo decodificado hasta aquí
+        }
+        foreach ($B as $j => $b) $this->comp[$j]['b'] = $b;
     }
 
     /** Un bloque de coeficientes; $b es disperso (posición natural => valor). */
@@ -320,13 +367,59 @@ final class Jpeg {
         return $o;
     }
 
-    private function salida(?int $transform): string {
-        $w = $this->w; $h = $this->h; $nc = $this->nc;
-        $hm = $this->comp[0]['hm']; $vm = $this->comp[0]['vm'];
+    /** ¿Van los colores en YCbCr? */
+    private function enYcc(?int $transform): bool {
+        $nc = $this->nc;
         if ($this->adobe >= 0) $tr = $this->adobe !== 0;
         elseif ($transform !== null) $tr = $transform !== 0;
         else $tr = $nc === 3 && !($this->comp[0]['id'] === 82 && $this->comp[1]['id'] === 71 && $this->comp[2]['id'] === 66);
-        if ($nc !== 3 && $nc !== 4) $tr = false;
+        return $tr && ($nc === 3 || $nc === 4);
+    }
+
+    private function salidaOctavo(?int $transform): string {
+        $w = ($this->w + 7) >> 3; $h = ($this->h + 7) >> 3; $nc = $this->nc;
+        $hm = $this->comp[0]['hm']; $vm = $this->comp[0]['vm'];
+        $tr = $this->enYcc($transform);
+        $out = [];
+        for ($y = 0; $y < $h; $y++) {
+            $lin = [];
+            foreach ($this->comp as $c) {
+                $q = ($this->q[$c['q']][0] ?? 1) / 8.0; $b = $c['b']; $ch = $c['h'];
+                $o = intdiv($y * $c['v'], $vm) * $c['bw']; $f = [];
+                for ($x = 0; $x < $w; $x++) { $v = (int)floor(($b[$o + ($ch === $hm ? $x : intdiv($x * $ch, $hm))] ?? 0) * $q + 128.5); $f[] = $v < 0 ? 0 : ($v > 255 ? 255 : $v); }
+                $lin[] = $f;
+            }
+            $out[] = self::fila($lin, $w, $nc, $tr);
+        }
+        return implode('', $out);
+    }
+
+    /** Una fila de muestras entrelazadas, a partir de la de cada componente. */
+    private static function fila(array $lin, int $w, int $nc, bool $tr): string {
+        $r = [];
+        if ($nc === 1) { $r = array_slice($lin[0], 0, $w); }
+        elseif ($nc === 2) { for ($x = 0; $x < $w; $x++) { $r[] = $lin[0][$x]; $r[] = $lin[1][$x]; } }
+        else {
+            [$A, $B, $C] = $lin;
+            $D = $lin[3] ?? null;
+            for ($x = 0; $x < $w; $x++) {
+                if ($tr) {
+                    $l = $A[$x]; $cb = $B[$x] - 128; $cr = $C[$x] - 128;
+                    $R = (int)($l + 1.402 * $cr + 0.5); $G = (int)($l - 0.344136 * $cb - 0.714136 * $cr + 0.5); $Bz = (int)($l + 1.772 * $cb + 0.5);
+                    $R = $R < 0 ? 0 : ($R > 255 ? 255 : $R); $G = $G < 0 ? 0 : ($G > 255 ? 255 : $G); $Bz = $Bz < 0 ? 0 : ($Bz > 255 ? 255 : $Bz);
+                    if ($D !== null) { $r[] = 255 - $R; $r[] = 255 - $G; $r[] = 255 - $Bz; }   // YCCK: C = 255 - R...
+                    else { $r[] = $R; $r[] = $G; $r[] = $Bz; }
+                } else { $r[] = $A[$x]; $r[] = $B[$x]; $r[] = $C[$x]; }
+                if ($D !== null) $r[] = $D[$x];
+            }
+        }
+        return pack('C*', ...$r);
+    }
+
+    private function salida(?int $transform): string {
+        $w = $this->w; $h = $this->h; $nc = $this->nc;
+        $hm = $this->comp[0]['hm']; $vm = $this->comp[0]['vm'];
+        $tr = $this->enYcc($transform);
         $uno = array_fill(0, 64, 1);
         $out = [];
         $fb = [];     // componente => [fila de bloques, muestras]
@@ -356,24 +449,7 @@ final class Jpeg {
                 $lin[] = $f;
             }
             unset($c);
-            $r = [];
-            if ($nc === 1) { $r = array_slice($lin[0], 0, $w); }
-            elseif ($nc === 2) { for ($x = 0; $x < $w; $x++) { $r[] = $lin[0][$x]; $r[] = $lin[1][$x]; } }
-            else {
-                [$A, $B, $C] = $lin;
-                $D = $lin[3] ?? null;
-                for ($x = 0; $x < $w; $x++) {
-                    if ($tr) {
-                        $l = $A[$x]; $cb = $B[$x] - 128; $cr = $C[$x] - 128;
-                        $R = (int)($l + 1.402 * $cr + 0.5); $G = (int)($l - 0.344136 * $cb - 0.714136 * $cr + 0.5); $Bz = (int)($l + 1.772 * $cb + 0.5);
-                        $R = $R < 0 ? 0 : ($R > 255 ? 255 : $R); $G = $G < 0 ? 0 : ($G > 255 ? 255 : $G); $Bz = $Bz < 0 ? 0 : ($Bz > 255 ? 255 : $Bz);
-                        if ($D !== null) { $r[] = 255 - $R; $r[] = 255 - $G; $r[] = 255 - $Bz; }   // YCCK: C = 255 - R...
-                        else { $r[] = $R; $r[] = $G; $r[] = $Bz; }
-                    } else { $r[] = $A[$x]; $r[] = $B[$x]; $r[] = $C[$x]; }
-                    if ($D !== null) $r[] = $D[$x];
-                }
-            }
-            $out[] = pack('C*', ...$r);
+            $out[] = self::fila($lin, $w, $nc, $tr);
         }
         return implode('', $out);
     }

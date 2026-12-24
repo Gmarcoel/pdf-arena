@@ -1,5 +1,6 @@
 <?php
-// Churro: rasterizador. Cobertura exacta por acumulación de áreas con signo (como font-rs/stb_truetype),
+// Churro: rasterizador. Cobertura exacta por acumulación de áreas con signo. Raster::acumular es una adaptación a PHP de
+// draw_line, de font-rs (Copyright 2015 Google Inc., licencia Apache 2.0: ver LICENSE-font-rs). Es por área exacta,
 // así que una arista menor que un píxel cuesta O(1) y lo finísimo no se engorda.
 declare(strict_types=1);
 
@@ -440,8 +441,8 @@ final class Raster {
             }
             $ax = $x0 - $ux * $ex0; $ay = $y0 - $uy * $ex0;
             $bx = $x1 + $ux * $ex1; $by = $y1 + $uy * $ex1;
-            $px = -$uy * $h; $py = $ux * $h;
-            // sentido fijo: (a+p) -> (b+p) -> (b-p) -> (a-p)
+            $px = $uy * $h; $py = -$ux * $h;
+            // sentido fijo, el mismo que el de las uniones y los remates (si no, se anularían): (a+p) -> (b+p) -> (b-p) -> (a-p)
             $e[] = $ax + $px; $e[] = $ay + $py; $e[] = $bx + $px; $e[] = $by + $py;
             $e[] = $bx + $px; $e[] = $by + $py; $e[] = $bx - $px; $e[] = $by - $py;
             $e[] = $bx - $px; $e[] = $by - $py; $e[] = $ax - $px; $e[] = $ay - $py;
@@ -513,8 +514,9 @@ final class Raster {
         $fase = fmod($fase, $per);
         if ($fase < 0) $fase += $per;
         $k = 0;
-        while ($fase >= $patron[$k]) { $fase -= $patron[$k]; $k = ($k + 1) % count($patron); }
-        $resta = $patron[$k] - $fase;
+        while ($fase > 0.0 && $fase >= $patron[$k]) {   // un guion de longitud cero al principio también se pinta
+             $fase -= $patron[$k]; $k = ($k + 1) % count($patron); }
+        $resta = max(1e-9, $patron[$k] - $fase);
         $on = ($k % 2) === 0;
         $out = [];
         $cur = $on ? [$pts[0], $pts[1]] : [];

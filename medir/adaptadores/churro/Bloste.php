@@ -88,17 +88,17 @@ final class Bloste {
      * Una imagen de 8 bits de $W x $H y $nc componentes, reducida a $w x $h: la columna x sale de $q[1] columnas a partir
      * de $q[0] + x * $q[1], y las filas, igual con $q[2] y $q[3]. Devuelve los $w * $h * 3 valores, o null si no puede.
      */
-    public function reducida(iterable $trozos, int $W, int $H, int $nc, int $w, int $h, array $q): ?array {
-        $rb = $W * $nc; $mitad = self::MAPA >> 1;
+    public function reducida(iterable $trozos, int $W, int $H, int $nc, int $w, int $h, array $q, bool $png = false): ?array {
+        $rb = $W * $nc + ($png ? 1 : 0); $mitad = self::MAPA >> 1;
         if ($this->mapa === null || $rb > $mitad - 8) return null;
         $this->pide(20, 0, $W, $H, $nc, $w, $h, datos: pack('d4', ...$q));
         // dos mitades del fichero compartido: mientras el núcleo suma una, aquí se descomprime la otra
         $cabe = intdiv($mitad - 8, $rb);          // las lecturas son de ocho en ocho bytes
          $buf = ''; $fila = 0; $cual = 0; $debe = 0;
-        $echa = function (string $s, int $n) use (&$fila, &$cual, &$debe, $mitad): void {
+        $echa = function (string $s, int $n) use (&$fila, &$cual, &$debe, $mitad, $png): void {
             if ($debe === 2) { $this->lee(8); $debe--; }
             fseek($this->mapa, $cual * $mitad); fwrite($this->mapa, $s);
-            $this->pide(21, 0, $cual * $mitad, $n, $fila);
+            $this->pide(21, 0, $cual * $mitad, $n, $fila, $png ? 1 : 0);
             $fila += $n; $cual ^= 1; $debe++;
         };
         foreach ($trozos as $t) {

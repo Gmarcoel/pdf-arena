@@ -44,7 +44,7 @@ final class Paralelo {
                     $esc += $w;
                 }
                 fclose($par[1]);
-                posix_kill(posix_getpid(), SIGKILL);
+                pcntl_exec('/usr/bin/true');      // acaba sin destruir lo que comparte con el padre
                 exit(0);
             }
             fclose($par[1]);
