@@ -118,16 +118,15 @@ final class EspacioColor {
      * cada una con la parte del papel que le toca (Demichel). La resta de ISO 32000-1, 10.3.5, da cianes y negros que ninguna
      * tinta tiene. Los 16 colores son los de la norma SWOP en sRGB, los mismos números que usan Xpdf, Poppler y MuPDF.
      */
-    private const TINTAS = [[255, 255, 255], [35, 31, 32], [255, 242, 0], [28, 26, 0], [236, 0, 140], [36, 0, 0], [237, 28, 36], [34, 0, 0],
-        [0, 173, 239], [0, 15, 36], [0, 166, 80], [0, 19, 0], [46, 49, 146], [0, 0, 2], [54, 54, 57], [0, 0, 0]];
 
     private static function tintas(float $c, float $m, float $y, float $k): array {
-        $r = $g = $b = 0.0;
-        foreach (self::TINTAS as $i => [$ri, $gi, $bi]) {
-            $w = ($i & 8 ? $c : 1.0 - $c) * ($i & 4 ? $m : 1.0 - $m) * ($i & 2 ? $y : 1.0 - $y) * ($i & 1 ? $k : 1.0 - $k);
-            if ($w > 0.0) { $r += $w * $ri; $g += $w * $gi; $b += $w * $bi; }
-        }
-        return [min(1.0, $r / 255.0), min(1.0, $g / 255.0), min(1.0, $b / 255.0)];
+        // sin bucle ni condiciones a propósito: con ellos, el JIT de PHP 8.6.0 (tracing) da a veces otro color
+        $C = 1.0 - $c; $M = 1.0 - $m; $Y = 1.0 - $y; $K = 1.0 - $k;
+        $p = $C * $M; $q = $C * $m; $s = $c * $M; $t = $c * $m;              // cian y magenta
+        $e = $Y * $K; $f = $Y * $k; $g = $y * $K; $h = $y * $k;              // amarillo y negro
+        return [min(1.0, ($p * ($e * 255.0 + $f * 35.0 + $g * 255.0 + $h * 28.0) + $q * ($e * 236.0 + $f * 36.0 + $g * 237.0 + $h * 34.0) + $t * ($e * 46.0 + $g * 54.0)) / 255.0),
+            min(1.0, ($p * ($e * 255.0 + $f * 31.0 + $g * 242.0 + $h * 26.0) + $q * ($g * 28.0) + $s * ($e * 173.0 + $f * 15.0 + $g * 166.0 + $h * 19.0) + $t * ($e * 49.0 + $g * 54.0)) / 255.0),
+            min(1.0, ($p * ($e * 255.0 + $f * 32.0) + $q * ($e * 140.0 + $g * 36.0) + $s * ($e * 239.0 + $f * 36.0 + $g * 80.0) + $t * ($e * 146.0 + $f * 2.0 + $g * 57.0)) / 255.0)];
     }
 
     private static function u(float $v): float { return $v < 0.0 ? 0.0 : ($v > 1.0 ? 1.0 : $v); }

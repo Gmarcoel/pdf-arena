@@ -9,6 +9,9 @@ Hay dos excepciones: `zlib`, que viene con PHP, y la acumulación de áreas de `
 el trabajo entre los núcleos. No usa ninguna otra extensión opcional: vale un PHP compilado con `--disable-all`, `--with-zlib` y
 `--enable-pcntl`.
 
+`arena.py` lo lanza con el JIT activado y con sus umbrales (`opcache.jit_hot_*`) a 255: así solo estudia lo que se repite de
+verdad, y las páginas ligeras, que ya pinta Bloste, no pagan por ello.
+
 Quien no se lo crea tiene la [demostración de que no puede existir](IMPOSIBLE.md). Este README explica cómo funciona.
 
 Se registra en `arena.py` si hay `php` en el PATH; no hay nada que compilar antes.
