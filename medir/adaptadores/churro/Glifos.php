@@ -590,7 +590,7 @@ final class Type1 extends Charstring {
         $e += 5;
         while (isset($s[$e]) && strpos(" \t\r\n", $s[$e]) !== false) $e++;
         $c = substr($s, $e);
-        if (ctype_xdigit(substr($c, 0, 4))) { $h = preg_replace('/[^0-9A-Fa-f]/', '', $c); if (strlen($h) & 1) $h .= '0'; $c = (string)hex2bin($h); }
+        if (strlen($c) >= 4 && strspn($c, '0123456789abcdefABCDEF', 0, 4) === 4) { $h = preg_replace('/[^0-9A-Fa-f]/', '', $c); if (strlen($h) & 1) $h .= '0'; $c = (string)hex2bin($h); }
         $d = substr(self::descifrar($c, 55665), 4);
         if (preg_match('/\/FontMatrix\s*\[([^\]]*)\]/', $claro, $m)) { $v = array_map('floatval', preg_split('/\s+/', trim($m[1]))); if (count($v) === 6 && $v[0] != 0.0) $this->mat = $v; }
         if (preg_match('/\/Encoding\s+StandardEncoding/', $claro)) $this->enc = Nombres::codificacion('StandardEncoding');

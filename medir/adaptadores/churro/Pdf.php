@@ -141,7 +141,7 @@ final class Pdf {
         $p += $l;
         $c = $t[0];
         if (($c >= '0' && $c <= '9') || $c === '-' || $c === '+' || $c === '.') {
-            if (ctype_digit($t)) {
+            if ($t !== '' && strspn($t, '0123456789') === strlen($t)) {
                 // ¿referencia indirecta "n g R"?
                 if (preg_match('/\G(?:\s|%[^\r\n]*)+(\d+)(?:\s|%[^\r\n]*)+R(?![^\s\/\[\]<>()%])/', $s, $m, 0, $p)) {
                     $p += strlen($m[0]);

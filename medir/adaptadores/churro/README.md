@@ -6,7 +6,8 @@ Lector de PDF escrito en **PHP**, por la única razón de que nadie lo esperaba.
 PDF, intérprete de contenidos, rasterizador, fuentes, JPEG, JBIG2, CCITT, cifrado, un Deflate en paralelo y un compilador.
 Hay dos excepciones: `zlib`, que viene con PHP, y la acumulación de áreas de `Raster::acumular`, que es una adaptación de
 `draw_line`, de [font-rs](https://github.com/raphlinus/font-rs) (Copyright 2015 Google Inc., Apache 2.0, en `LICENSE-font-rs`). No usa GD, Imagick, FFI ni ninguna librería de dibujo. Necesita PHP con `zlib`, y solo se ha probado con PHP 8.6.0; con `pcntl` reparte
-el trabajo entre los núcleos.
+el trabajo entre los núcleos. No usa ninguna otra extensión opcional: vale un PHP compilado con `--disable-all`, `--with-zlib` y
+`--enable-pcntl`.
 
 Quien no se lo crea tiene la [demostración de que no puede existir](IMPOSIBLE.md). Este README explica cómo funciona.
 

@@ -13,9 +13,15 @@ final class Maquina {
 
     /** Compila un programa en Masa; $entrada es la función por la que empieza. */
     public static function compilar(string $fuente, string $entrada): string {
-        $m = new Masa();
-        $m->leer($fuente);
-        [$cod, $bss] = $m->compilar($entrada);
+        // el compilador trabaja una sola vez: el JIT de PHP tardaría más en estudiarlo que él en acabar (147 ms frente a 47)
+        $jit = @ini_set('opcache.jit', 'off');
+        try {
+            $m = new Masa();
+            $m->leer($fuente);
+            [$cod, $bss] = $m->compilar($entrada);
+        } finally {
+            if (is_string($jit) && $jit !== '') @ini_set('opcache.jit', $jit);
+        }
         return self::macho(pack('V', 0xAA1303FC) . $cod, max($bss, 16384));       // mov x28, x19: las globales
     }
 
