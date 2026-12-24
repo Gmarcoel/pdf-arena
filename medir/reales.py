@@ -73,6 +73,7 @@ EXCLUIDOS = {n: por for por, nombres in {
     "gestión de color (CalRGB, CalGray, CMYK sin perfil): cada motor convierte a su manera":
         "calrgb calgray freeculture",
     "grosor de las líneas finas: engordarlas o no es una política de dibujo": "bug1743245 issue6127",
+    "rectángulos de ancho o alto cero: el consenso los pinta casi invisibles, contra ISO 32000-1 10.6.4 (1 px)": "issue4260_reduced",
     "páginas diminutas o ruidosas en las que el suavizado ya pasa del umbral":
         "issue5291 cidfont_cmap_overflow text_layer_kerning perf_images_inline perf_images_inline_raw",
     "los jueces se equivocan, o el PDF está roto y cada uno lo arregla a su manera": "bug2082236 recursiveCompositGlyf",
