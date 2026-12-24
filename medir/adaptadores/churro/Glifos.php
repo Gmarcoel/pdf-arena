@@ -198,9 +198,13 @@ final class TrueType {
 
     public function matriz(): array { return $this->cff ? $this->cff->matriz(0) : [1 / $this->em, 0.0, 0.0, 1 / $this->em, 0.0, 0.0]; }
 
+    private array $abiertos = [];      // glifos compuestos a medio hacer
+    private int $visitas = 0;
+
     public function contorno(int $g, int $prof = 0): array {
         if ($this->cff) return $this->cff->contorno($g);
-        if ($g < 0 || $g >= $this->n || $prof > 6) return [];
+        if ($prof === 0) { $this->abiertos = []; $this->visitas = 0; }
+        if ($g < 0 || $g >= $this->n || $prof > 6 || isset($this->abiertos[$g]) || ++$this->visitas > 2000) return [];   // ni ciclos ni explosiones
         $l = $this->tab['loca'][0];
         if ($this->larga) { $a = $this->u32($l + 4 * $g); $b = $this->u32($l + 4 * $g + 4); }
         else { $a = 2 * $this->u16($l + 2 * $g); $b = 2 * $this->u16($l + 2 * $g + 2); }
@@ -208,7 +212,12 @@ final class TrueType {
         $p = $this->tab['glyf'][0] + $a;
         $nc = $this->s16($p);
         $p += 10;
-        if ($nc < 0) return $this->compuesto($p, $prof);
+        if ($nc < 0) {
+            $this->abiertos[$g] = true;
+            $o = $this->compuesto($p, $prof);
+            unset($this->abiertos[$g]);
+            return $o;
+        }
         $fin = [];
         for ($i = 0; $i < $nc; $i++, $p += 2) $fin[] = $this->u16($p);
         $np = $nc ? end($fin) + 1 : 0;
@@ -312,6 +321,7 @@ final class Cff extends Charstring {
     private array $p = [];
     private int $tallos = 0;
     private ?float $ancho = null;
+    private bool $enSeac = false;
 
     public function __construct(private string $s) {
         $p = ord($s[2] ?? "\4");
@@ -514,9 +524,11 @@ final class Cff extends Charstring {
                         $e = Nombres::codificacion('StandardEncoding');
                         $gb = $this->porNombre($e[(int)$bc] ?? ''); $ga = $this->porNombre($e[(int)$ac] ?? '');
                         $w = $this->ancho; $ps = $this->pasos;
-                        if ($prof < 5 && $gb && $ga) {
+                        if ($prof < 5 && $gb && $ga && !$this->enSeac) {      // las piezas no pueden ser a su vez compuestas
+                            $this->enSeac = true;
                             $base = $this->contorno($gb);
                             $ac = $this->contorno($ga);
+                            $this->enSeac = false;
                             foreach ($ac as $q) { for ($j = 1; $j < count($q); $j += 2) { $q[$j] += $ax; $q[$j + 1] += $ay; } $base[] = $q; }
                             $this->o = $base;
                         }

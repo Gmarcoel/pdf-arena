@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 require __DIR__ . '/Filtros.php';
 require __DIR__ . '/Jpeg.php';
+require __DIR__ . '/Jbig2.php';
 require __DIR__ . '/Cifrado.php';
 require __DIR__ . '/Pdf.php';
 require __DIR__ . '/Raster.php';

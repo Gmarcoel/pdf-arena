@@ -58,6 +58,7 @@ final class Interp {
     private array $tm = [1.0, 0.0, 0.0, 1.0, 0.0, 0.0];
     private array $tlm = [1.0, 0.0, 0.0, 1.0, 0.0, 0.0];
     private int $prof = 0;
+    public array $abiertos = [];        // contenidos que se están dibujando, por su sitio en el fichero
     public array $patronBase = [1.0, 0.0, 0.0, 1.0, 0.0, 0.0];
     public int $contador = 0;
     public Patrones $patrones;
@@ -534,10 +535,10 @@ final class Interp {
             case 's': if ($this->S) $this->Cl[count($this->S) - 1] = true; $this->trazar(); $this->fin(); return;
             case 'f': case 'F': $this->rellenar(false); $this->fin(); return;
             case 'f*': $this->rellenar(true); $this->fin(); return;
-            case 'B': $this->rellenar(false); $this->trazar(); $this->fin(); return;
-            case 'B*': $this->rellenar(true); $this->trazar(); $this->fin(); return;
-            case 'b': if ($this->S) $this->Cl[count($this->S) - 1] = true; $this->rellenar(false); $this->trazar(); $this->fin(); return;
-            case 'b*': if ($this->S) $this->Cl[count($this->S) - 1] = true; $this->rellenar(true); $this->trazar(); $this->fin(); return;
+            case 'B': $this->rellenarYTrazar(false); $this->fin(); return;
+            case 'B*': $this->rellenarYTrazar(true); $this->fin(); return;
+            case 'b': if ($this->S) $this->Cl[count($this->S) - 1] = true; $this->rellenarYTrazar(false); $this->fin(); return;
+            case 'b*': if ($this->S) $this->Cl[count($this->S) - 1] = true; $this->rellenarYTrazar(true); $this->fin(); return;
             case 'n': $this->fin(); return;
             case 'W': $this->pendClip = 'nz'; return;
             case 'W*': $this->pendClip = 'eo'; return;
@@ -908,8 +909,47 @@ final class Interp {
         Raster::rellenar($this->L, $e, $eo, $color, $alpha, $st->bm, $st->clip, $st->sm);
     }
 
-    private function trazar(): void {
-        if (!$this->S) return;
+    /**
+     * Relleno y trazo de una vez (§11.7.4.4): son un solo objeto, y donde cae el trazo no se ve el relleno, aunque el
+     * trazo sea transparente. Al relleno se le quita lo que va a tapar el trazo.
+     */
+    private function rellenarYTrazar(bool $eo): void {
+        $st = $this->st;
+        if ($this->S && !$this->oculto && !is_object($st->stroke) && ($st->CA < 1.0 || $st->bm !== 'Normal' || $st->sm !== null)) {
+            [$e] = $this->trazar(true);
+            $rc = $st->clip;
+            $r = $e ? $this->recorteDeAristas($e, false, $rc) : $rc;
+            if ($e && !$r->vacio()) {
+                [$bx0, $by0, $bx1, $by1] = Raster::caja($this->P ? Raster::aristas($this->P, $this->S) : [0.0, 0.0, 0.0, 0.0]);
+                $x0 = max($rc->x0, (int)floor(max(-1e9, $bx0))); $y0 = max($rc->y0, (int)floor(max(-1e9, $by0)));
+                $x1 = min($rc->x1, (int)ceil(min(1e9, $bx1))); $y1 = min($rc->y1, (int)ceil(min(1e9, $by1)));
+                if ($x1 > $x0 && $y1 > $y0) {
+                    $rc->listo(); $r->listo();
+                    $w = $x1 - $x0; $m = [];
+                    for ($y = $y0; $y < $y1; $y++) {
+                        $hay = $y >= $r->y0 && $y < $r->y1;
+                        $p = ($y - $r->my0) * $r->mw - $r->mx0; $q = ($y - $rc->my0) * $rc->mw - $rc->mx0;
+                        for ($x = $x0; $x < $x1; $x++) {
+                            $v = $rc->m !== null ? $rc->m[$q + $x] : 1.0;
+                            if ($hay && $x >= $r->x0 && $x < $r->x1) $v = max(0.0, $v - ($r->m !== null ? $r->m[$p + $x] : $v));
+                            $m[] = $v;
+                        }
+                    }
+                    $st->clip = new Recorte($x0, $y0, $x1, $y1, $m, $x0, $y0, $w);
+                    $this->rellenar($eo);
+                    $st->clip = $rc;
+                }
+                $this->trazar();
+                return;
+            }
+        }
+        $this->rellenar($eo);
+        $this->trazar();
+    }
+
+    /** Con $solo no pinta: devuelve [aristas]. */
+    private function trazar(bool $solo = false): array {
+        if (!$this->S) return [[]];
         $st = $this->st;
         $c = $st->ctm;
         $escala = sqrt(abs($c[0] * $c[3] - $c[1] * $c[2]));
@@ -938,11 +978,12 @@ final class Interp {
             if (count($pat) & 1) $pat = array_merge($pat, $pat);
             $per = array_sum($pat);
             $perDev = $per * $escala;
-            $on = 0.0;
-            foreach ($pat as $i => $v) if (($i & 1) === 0) $on += $v;
-            // Con un periodo mucho menor que un píxel, lo que se ve es la proporción de guion y hueco.
+            // Con un periodo mucho menor que un píxel, lo que se ve es la proporción de guion y hueco. Los remates alargan cada
+            // guion medio grosor por cada lado: si tapan los huecos, la línea es maciza.
             if ($perDev < 0.25) {
-                $alpha *= $on / $per;
+                $hueco = 0.0;
+                foreach ($pat as $i => $v) if ($i & 1) $hueco += max(0.0, $v * $escala - ($st->cap ? $w : 0.0));
+                $alpha *= 1.0 - $hueco / $perDev;
             } else {
                 $usaGuiones = true;
             }
@@ -967,22 +1008,24 @@ final class Interp {
                     array_push($e, ...$e0);
                     continue;
                 }
-                foreach (Raster::guiones($pts, $this->Cl[$s], $pd, $dash[1] * $escala) as $g) {
+                foreach (Raster::guiones($pts, $this->Cl[$s], $pd, fmod($dash[1], $per) * $escala) as $g) {
                     if (count($g) >= 4) Raster::trazo($g, false, $w, $st->cap, $st->join, $e, $st->miter);
                 }
             } else {
                 Raster::trazo($pts, $this->Cl[$s], $w, $st->cap, $st->join, $e, $st->miter);
             }
         }
-        if (!$e) return;
+        if (!$e) return [[]];
         if ($N !== null) {
             for ($i = 0, $n = count($e); $i < $n; $i += 2) {
                 $x = $e[$i]; $y = $e[$i + 1];
                 $e[$i] = $N[0] * $x + $N[2] * $y; $e[$i + 1] = $N[1] * $x + $N[3] * $y;
             }
         }
+        if ($solo) return [$e];
         $this->contador += intdiv(count($e), 4);
         $this->rellenarAristas($e, false, $st->stroke, $alpha);
+        return [[]];
     }
 
     // ------------------------------------------------------------------ texto
@@ -1129,6 +1172,9 @@ final class Interp {
 
     /** Ejecuta el contenido de un formulario con el estado dado y deja todo como estaba. */
     private function dentro(Stm $f, Estado $n, array $base): void {
+        // un formulario (o un glifo) no puede dibujarse dentro de sí mismo
+        if (isset($this->abiertos[$f->off]) && $f->off > 0) return;
+        $this->abiertos[$f->off] = true;
         $s = $this->salvar();
         $b0 = $this->patronBase;
         $texto = [$this->tm, $this->tlm, $this->aristasTexto, $this->hayTextoRecorte];
@@ -1142,6 +1188,7 @@ final class Interp {
         $this->prof++;
         try { $this->flujos([$f]); }
         finally {
+            unset($this->abiertos[$f->off]);
             $this->restaurar($s);
             $this->patronBase = $b0;
             [$this->tm, $this->tlm, $this->aristasTexto, $this->hayTextoRecorte] = $texto;
@@ -1367,9 +1414,11 @@ final class Interp {
                 return;
             }
         }
-        $i = Imagen::crear($this->pdf, $im, $this->dicCs());
         $inv = self::inv($c);
         if ($inv === null) return;
+        // si a cada píxel le tocan ocho muestras o más por lado, de un JPEG basta la media de cada bloque
+        $this->pdf->octavo = $W * $H > 4000000 && (abs($inv[0]) + abs($inv[2])) * $W >= 8.0 && (abs($inv[1]) + abs($inv[3])) * $H >= 8.0;
+        try { $i = Imagen::crear($this->pdf, $im, $this->dicCs()); } finally { $this->pdf->octavo = false; }
         $L = $this->L;
         $st = $this->st;
         $tinta = null;
@@ -1404,8 +1453,9 @@ final class Interp {
         $sx = $W / ($dx1 - $dx0); $sy = $H / ($dy1 - $dy0);
         if ($sx >= 2 && $sy >= 2 && $this->L->nat !== null) {
             // el núcleo nativo suma todos los píxeles, en el orden de la imagen; aquí se le da la vuelta si hace falta
-            $s = $this->L->nat->reducida($this->pdf->trozos($im), $W, $H, $nc, $ow, $oh, [
-                $flipX ? $W - ($ix1 - $dx0) * $sx : ($ix0 - $dx0) * $sx, $sx, $flipY ? $H - ($iy1 - $dy0) * $sy : ($iy0 - $dy0) * $sy, $sy]);
+            $png = $this->pdf->filtroPng($im, $W, $nc);      // el filtro de cada fila también lo quita el núcleo
+            $s = $this->L->nat->reducida($this->pdf->trozos($im, 1 << 18, $png), $W, $H, $nc, $ow, $oh, [
+                $flipX ? $W - ($ix1 - $dx0) * $sx : ($ix0 - $dx0) * $sx, $sx, $flipY ? $H - ($iy1 - $dy0) * $sy : ($iy0 - $dy0) * $sy, $sy], $png);
             if ($s !== null) { $this->ponerReducida($s, $ix0, $iy0, $ow, $oh, $flipX, $flipY, $inv); return; }
         }
         $mc = max(1, min(6, (int)floor($sx)));   // muestras por lado en cada caja
@@ -1583,7 +1633,10 @@ final class Interp {
     public function restaurar(array $s): void { [$this->st, $this->est, $this->res, $this->pila, $this->P, $this->S, $this->Cl, $this->L, $this->prof, $this->memoCs, $this->memoFu, $this->sinColor, $this->arr, $this->enArr, $this->pendClip, $this->idRes] = $s; }
     public function ponerRecursos(array $r): void { $this->res = $r; $this->idRes = null; $this->memoCs = []; $this->memoFu = []; }
     public function limpiar(): void { $this->est = []; $this->P = []; $this->S = []; $this->Cl = []; $this->pila = []; $this->arr = []; $this->enArr = 0; $this->pendClip = null; }
-    public function correrForma(Stm $f, bool $sinColor = false): void { $this->sinColor = $sinColor; $this->flujos([$f]); }
+    public function correrForma(Stm $f, bool $sinColor = false): void { $this->sinColor = $sinColor;
+        if ($f->off > 0) $this->abiertos[$f->off] = true;
+        try { $this->flujos([$f]); } finally { unset($this->abiertos[$f->off]); }
+    }
 }
 
 /** Los valores de una función ya calculados en cada píxel de una ventana. */

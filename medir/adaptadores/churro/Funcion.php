@@ -155,6 +155,14 @@ final class Funcion {
         return eval($src);
     }
 
+    /** Un `roll` cuyos operandos no se conocen hasta ejecutarlo. */
+    public static function girar(array $p, int $n, int $j): array {
+        if ($n < 2 || $n > count($p)) return $p;
+        $a = array_splice($p, -$n);
+        $j = ($j % $n + $n) % $n;
+        return [...$p, ...array_slice($a, $n - $j), ...array_slice($a, 0, $n - $j)];
+    }
+
     private static function lit(float|int $v): string {
         return is_int($v) ? (string)$v : var_export((float)$v, true);
     }
@@ -188,14 +196,25 @@ final class Funcion {
                     for ($i = 0; $i < $n; $i++) self::empuja($c, '$s' . ($d - $n + $i), $c->b[$d - $n + $i], $c->k[$d - $n + $i]);
                     break;
                 case 'index':
-                    $n = $c->k[$d - 1]; if (!is_int($n)) throw new RuntimeException('index con n desconocido');
-                    $c->d--; $d--;
+                    $n = $c->k[$d - 1]; $c->d--; $d--;
+                    if (!is_int($n)) {      // el índice sale de las cuentas: se elige al ejecutar
+                        if ($d === 0) throw new RuntimeException('index con la pila vacía');
+                        $c->l[] = '$s' . $d . '=[' . implode(',', array_map(fn($i) => '$s' . ($d - 1 - $i), range(0, $d - 1))) . '][(int)$s' . $d . ']??0.0;';
+                        $c->k[$d] = null; $c->b[$d] = false; $c->d++;
+                        break;
+                    }
                     self::empuja($c, '$s' . ($d - 1 - $n), $c->b[$d - 1 - $n], $c->k[$d - 1 - $n]);
                     break;
                 case 'roll':
                     $j = $c->k[$d - 1]; $n = $c->k[$d - 2];
-                    if (!is_int($n) || !is_int($j)) throw new RuntimeException('roll con operandos desconocidos');
                     $c->d -= 2; $d -= 2;
+                    if (!is_int($n) || !is_int($j)) {
+                        if ($d < 1) break;
+                        $c->l[] = '[' . implode(',', array_map(fn($i) => '$s' . $i, range(0, $d - 1))) . ']=Funcion::girar(['
+                            . implode(',', array_map(fn($i) => '$s' . $i, range(0, $d - 1))) . '],(int)$s' . $d . ',(int)$s' . ($d + 1) . ');';
+                        for ($i = 0; $i < $d; $i++) { $c->k[$i] = null; $c->b[$i] = $c->b[$i] && !in_array(false, array_slice($c->b, 0, $d), true); }
+                        break;
+                    }
                     if ($n > 0) {
                         $j = (($j % $n) + $n) % $n;
                         if ($j) {
@@ -255,8 +274,8 @@ final class Funcion {
                     self::bloque($b, $c);
                     if ($c->d !== $d0) throw new RuntimeException('if con la pila desequilibrada');
                     $c->l[] = '}';
+                    for ($i = 0; $i < $d0; $i++) if ($c->k[$i] !== $k0[$i]) $k0[$i] = null;
                     $c->k = $k0; $c->b = $b0;
-                    for ($i = 0; $i < $d0; $i++) { $c->k[$i] = null; }
                     break;
                 case 'ifelse':
                     $b2 = array_pop($pend); $b1 = array_pop($pend);

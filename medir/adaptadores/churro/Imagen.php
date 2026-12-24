@@ -9,6 +9,7 @@ final class Imagen {
     public ?string $rgb = null;            // 3 bytes por píxel; null: plantilla (/ImageMask), que pinta el color actual
     public ?string $alfa = null;           // 1 byte por píxel, de tamaño $AW x $AH
     public int $AW = 0, $AH = 0;
+    public float $fw = 0.0, $fh = 0.0;     // tamaño en muestras de $rgb: no es entero si se ha leído a un octavo
 
     /** @param array $csRes el diccionario /ColorSpace de los recursos */
     public static function crear(Pdf $pdf, Stm $im, array $csRes, bool $soloGris = false, int $prof = 0): self {
@@ -46,6 +47,7 @@ final class Imagen {
         $cv = $d['ColorSpace'] ?? ($im->mem !== null ? $d['CS'] ?? null : null);
         $jpeg = $pdf->jpeg;
         if ($jpeg !== null) { $bpc = 8; if ($jpeg[0] !== $W || $jpeg[1] !== $H) { $W = $o->W = $jpeg[0]; $H = $o->H = $jpeg[1]; } }
+        $o->fw = (float)($jpeg[3] ?? $W); $o->fh = (float)($jpeg[4] ?? $H);
         if (!in_array($bpc, [1, 2, 4, 8, 16], true)) $bpc = 8;
         $cs = $cv !== null ? EspacioColor::crear($pdf, $cv, $csRes) : EspacioColor::porComponentes($jpeg[2] ?? 1);
         if ($jpeg !== null && $cs->n !== $jpeg[2]) $cs = EspacioColor::porComponentes($jpeg[2]);
@@ -118,9 +120,9 @@ final class PintorImagen {
     }
 
     /** Media de $canales canales de $s ($W x $H) en la caja centrada en (u,v) del cuadrado unidad. */
-    private function media(string $s, int $W, int $H, int $canales, float $u, float $v): array {
-        $w = $this->du * $W; $h = $this->dv * $H;
-        $cx = $u * $W; $cy = $v * $H;
+    private function media(string $s, int $W, int $H, int $canales, float $u, float $v, float $fw, float $fh): array {
+        $w = $this->du * $fw; $h = $this->dv * $fh;
+        $cx = $u * $fw; $cy = $v * $fh;
         $nx = $w <= 1.0 ? 1 : (int)min(8.0, ceil($w)); $ny = $h <= 1.0 ? 1 : (int)min(8.0, ceil($h));
         $x0 = $nx === 1 ? $cx : $cx - $w / 2 + $w / (2 * $nx); $y0 = $ny === 1 ? $cy : $cy - $h / 2 + $h / (2 * $ny);
         $o = array_fill(0, $canales, 0);
@@ -145,14 +147,14 @@ final class PintorImagen {
         $u = $i[0] * $px + $i[2] * $py + $i[4];
         $v = 1.0 - ($i[1] * $px + $i[3] * $py + $i[5]);
         $im = $this->im;
-        $a = $im->alfa !== null ? $this->media($im->alfa, $im->AW, $im->AH, 1, $u, $v)[0] : 1.0;
+        $a = $im->alfa !== null ? $this->media($im->alfa, $im->AW, $im->AH, 1, $u, $v, (float)$im->AW, (float)$im->AH)[0] : 1.0;
         if ($a <= 0.0) return [0.0, 0.0, 0.0, 0.0];
         if ($im->rgb === null) {
             if (is_array($this->tinta)) return [$this->tinta[0], $this->tinta[1], $this->tinta[2], $a];
             $q = $this->tinta->at($x, $y);
             return [$q[0], $q[1], $q[2], $q[3] * $a];
         }
-        $c = $this->media($im->rgb, $im->W, $im->H, 3, $u, $v);
+        $c = $this->media($im->rgb, $im->W, $im->H, 3, $u, $v, $im->fw, $im->fh);
         return [$c[0], $c[1], $c[2], $a];
     }
 }

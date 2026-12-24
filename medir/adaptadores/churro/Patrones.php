@@ -107,7 +107,7 @@ final class Patrones {
             return new PintorSombra($pdf->res($s['Shading'] ?? null), $m);
         }
         if (!$s instanceof Stm) return null;
-        if ((int)$pdf->res($s->d['PatternType'] ?? 0) !== 1) return null;
+        if ((int)$pdf->res($s->d['PatternType'] ?? 0) !== 1 || isset($this->in->abiertos[$s->off])) return null;   // ni mosaicos hechos de sí mismos
         Interp::afinar(2);
         $nums = fn($a, $def) => is_array($pdf->res($a)) ? array_map(fn($v) => (float)$pdf->res($v), $pdf->res($a)) : $def;
         $m = $nums($s->d['Matrix'] ?? null, [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]);

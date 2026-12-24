@@ -26,6 +26,9 @@ final class Pdf {
     private array $enCurso = [];      // objetos que se están cargando: una referencia a uno de ellos es un ciclo
     public ?array $jpeg = null;       // [ancho, alto, componentes] del último JPEG decodificado
 
+    private bool $enGlobales = false;
+    public bool $octavo = false;      // los JPEG, a un octavo de su tamaño
+
     private string $ruta = '';
 
     /** Un proceso hijo (tras pcntl_fork) comparte con su padre el descriptor y su posición: necesita el suyo. */
@@ -402,7 +405,7 @@ final class Pdf {
 
     public function decodificar(Stm $s): string {
         $raw = $this->crudo($s);
-        foreach ($this->filtros($s) as [$nom, $par]) $raw = $this->filtro((string)$nom, $par, $raw);
+        foreach ($this->filtros($s) as [$nom, $par]) $raw = $this->filtro((string)$nom, $par, $raw, $s);
         return $raw;
     }
 
@@ -419,7 +422,7 @@ final class Pdf {
         return $this->cifrado($s) ? $this->cif->descifrar($raw, $s->num, $s->gen, false) : $raw;
     }
 
-    private function filtro(string $nom, array $par, string $raw): string {
+    private function filtro(string $nom, array $par, string $raw, Stm $s): string {
         switch ($nom) {
             case 'FlateDecode': case 'Fl':
                 $o = @gzuncompress($raw);
@@ -436,9 +439,17 @@ final class Pdf {
                 return Filtros::ccitt($raw, array_map(fn($v) => $this->res($v), $par));
             case 'DCTDecode': case 'DCT':
                 $t = $this->res($par['ColorTransform'] ?? null);
-                [$d, $w, $h, $nc] = Jpeg::decodificar($raw, is_int($t) ? $t : null);
-                $this->jpeg = [$w, $h, $nc];
+                [$d, $w, $h, $nc, $rw, $rh] = Jpeg::decodificar($raw, is_int($t) ? $t : null, $this->octavo);
+                $this->jpeg = [$w, $h, $nc, $rw, $rh];
                 return $d;
+            case 'JBIG2Decode':
+                $g = $this->res($par['JBIG2Globals'] ?? null);
+                $gl = '';
+                if ($g instanceof Stm && !$this->enGlobales) {      // los de unos globales no cuentan: podrían ser un ciclo
+                    $this->enGlobales = true;
+                    try { $gl = $this->decodificar($g); } finally { $this->enGlobales = false; }
+                }
+                return Jbig2::decodificar($raw, $gl, max(1, min(1 << 26, (int)$this->res($s->d['Width'] ?? $s->d['W'] ?? 1))), max(1, min(1 << 26, (int)$this->res($s->d['Height'] ?? $s->d['H'] ?? 1))));
             case 'Crypt': return $raw;
             case 'ASCIIHexDecode': case 'AHx':
                 $h = preg_replace('/[^0-9a-fA-F]/', '', explode('>', $raw)[0]);
@@ -500,10 +511,19 @@ final class Pdf {
         return $s->off + $s->len + 64 <= $this->size && strlen($this->ruta) < 32000 ? [$this->ruta, $s->off, $s->len] : null;
     }
 
-    /** Datos decodificados en trozos: no guarda en memoria streams de varios GB. */
-    public function trozos(Stm $s, int $paso = 1 << 18): Generator {
+    /** ¿Es una imagen de $W x $nc bytes por fila, solo con Flate y con un filtro PNG en cada fila? */
+    public function filtroPng(Stm $s, int $W, int $nc): bool {
+        if ($s->mem !== null || $this->cifrado($s)) return false;
         $fl = $this->filtros($s);
-        if ($s->mem === null && !$this->cifrado($s) && count($fl) === 1 && ($fl[0][0] === 'FlateDecode' || $fl[0][0] === 'Fl') && (int)$this->res($fl[0][1]['Predictor'] ?? 1) < 2) {
+        if (count($fl) !== 1 || !in_array($fl[0][0], ['FlateDecode', 'Fl'], true)) return false;
+        $p = array_map(fn($v) => $this->res($v), $fl[0][1]);
+        return (int)($p['Predictor'] ?? 1) >= 10 && (int)($p['Columns'] ?? 1) === $W && (int)($p['Colors'] ?? 1) === $nc && (int)($p['BitsPerComponent'] ?? 8) === 8;
+    }
+
+    /** Datos decodificados en trozos: no guarda en memoria streams de varios GB. Con $png, sin quitar el filtro de las filas. */
+    public function trozos(Stm $s, int $paso = 1 << 18, bool $png = false): Generator {
+        $fl = $this->filtros($s);
+        if ($s->mem === null && !$this->cifrado($s) && count($fl) === 1 && ($fl[0][0] === 'FlateDecode' || $fl[0][0] === 'Fl') && ($png || (int)$this->res($fl[0][1]['Predictor'] ?? 1) < 2)) {
             $ctx = inflate_init(ZLIB_ENCODING_DEFLATE);
             $falta = $s->len;
             $off = $s->off;
