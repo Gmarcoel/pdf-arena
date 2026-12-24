@@ -119,7 +119,7 @@ FIUUBOOM_TAG = 'v0.2.0'
 # Etiqueta de H1st0ry PDF que se compila (ver compilar), commit 6efdcb7; su binario `h1st0ry` ya es el adaptador.
 H1ST0RY_TAG = 'v0.1.2'
 # Etiqueta de COBOL PDF que se compila (ver compilar); su binario `cobolpdf` ya es el adaptador.
-COBOLPDF_TAG = 'v0.6.0'
+COBOLPDF_TAG = 'v0.6.1'
 # Etiqueta de Sangría que se compila y el Blood oficial con el que se compila (ver compilar).
 SANGRIA_TAG = 'v0.1.1'
 BLOOD_VERSION = '0.0.21'
