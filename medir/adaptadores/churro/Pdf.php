@@ -143,9 +143,14 @@ final class Pdf {
         if (($c >= '0' && $c <= '9') || $c === '-' || $c === '+' || $c === '.') {
             if ($t !== '' && strspn($t, '0123456789') === strlen($t)) {
                 // ¿referencia indirecta "n g R"?
-                if (preg_match('/\G(?:\s|%[^\r\n]*)+(\d+)(?:\s|%[^\r\n]*)+R(?![^\s\/\[\]<>()%])/', $s, $m, 0, $p)) {
-                    $p += strlen($m[0]);
-                    return new Ref((int)$t);
+                // (sin expresión regular: hasta PCRE 10.44, cada número recorría lo que queda de búfer buscando la R)
+                $q = self::blancos($s, $p);
+                if ($q > $p && $q < $n && ($k = strspn($s, '0123456789', $q)) > 0) {
+                    $r = self::blancos($s, $q + $k);
+                    if ($r > $q + $k && $r < $n && $s[$r] === 'R' && ($r + 1 >= $n || strspn($s, " \t\r\n\f\v\0/[]<>()%", $r + 1, 1))) {
+                        $p = $r + 1;
+                        return new Ref((int)$t);
+                    }
                 }
                 return (int)$t;
             }
