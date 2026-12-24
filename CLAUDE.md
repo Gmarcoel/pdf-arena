@@ -46,7 +46,7 @@ GoodhartPDF aprobaba todo copiando el modelo de `referencia.py`. Desde entonces 
   - gigapixel: margen, piezas lisas y que la imagen no sea lisa;
   - abismo: los guiones del nivel 0 y el cuadro de texto con la fuente incrustada;
   - babel: que el patrón no sea liso;
-  - ovillo: tres cuadros (macizo, rayado y de agujas);
+  - ovillo: tres cuadros (macizo, rayado y de agujas) y, desde el 24-12-2026, las 24 figuras al azar que van en el mismo path;
   - guiones: tres bandas de guiones visibles;
   - fractal: la hoja dibujada una vez en grande;
   - helipuerto: los dos anillos trampa, que no pintan.
@@ -54,7 +54,7 @@ GoodhartPDF aprobaba todo copiando el modelo de `referencia.py`. Desde entonces 
 - **Los dibujos van por medición** (pedido por el usuario el 24-12-2026, tras enseñar la web los de versiones sin publicar): ver «Cada medición, en su carpeta».
 - **Las referencias van por ronda**, en `out/medidas/referencias/<semilla>/`. Hay que conservar las de toda semilla con resultados en la web.
 - **Operadores neutros, envoltura en Form y PostScript reescrito** (`NEUTROS`, `PDF.envolver`, `Pluma.postscript`): solo en los contenidos pequeños. En el ovillo, el abismo y el helipuerto cambiarían el coste.
-- **Una referencia solo vale para los PDFs generados con el código actual**: `con_gemelos`, `ovillo_con_agujas`, `infinito_con_noto`, `fractal_con_testigo` y `lado_ronda` miran qué lleva cada ronda. Regenerar una semilla de antes la apunta como nueva: no hacerlo, y tampoco en pruebas sueltas con la carpeta `out/` de verdad.
+- **Una referencia solo vale para los PDFs generados con el código actual**: `con_gemelos`, `ovillo_con_agujas`, `ovillo_con_figuras`, `infinito_con_noto`, `fractal_con_testigo` y `lado_ronda` miran qué lleva cada ronda. Regenerar una semilla de antes la apunta como nueva: no hacerlo, y tampoco en pruebas sueltas con la carpeta `out/` de verdad.
 
 ## Semillas para todo (22-12-2026)
 
@@ -100,7 +100,7 @@ Rasgos nuevos en los monstruos, sacados de los PDFs con los que se vio quién so
 - **Enigma**: la segunda mitad de las rondas es binaria (`ENIGMA_TIPOS`: `add` o `xor`, y `4096 mod` o `4095 and`). Las dos mitades no se pueden barajar: una ronda módulo p detrás de una de 12 bits no es una biyección, y las órbitas se irían juntando. Todo por debajo de 2^24 justo (4095² + 2·4095 = 2^24 − 1).
 - **Babel**: un disco y un triángulo en cada celda, cada uno entero en una mitad (para que las medias sigan siendo exactas).
 - **Cebolla**: la mitad de las vueltas, estrellas de ocho puntas que giran (`cebolla_estrellas`).
-- **Ovillo**: un octavo de las agujas, seis veces (`OVILLO_REPES`), en sitios lejanos del path. El total no cambia.
+- **Ovillo**: un octavo de las agujas, seis veces (`OVILLO_REPES`), en sitios lejanos del path. El total no cambia. Desde el 24-12-2026, además, 24 figuras al azar de diez clases (`ovillo_figuras`, `OVILLO_FIGURAS`), unas con curvas y otras solo de rectas; las rondas de antes no las llevan (`ovillo_con_figuras`).
 - **Helipuerto**: de cada veinte filas, siete de segmentos de una unidad (0,006 px) y cinco de cuadraditos rellenos (con el doble de puntos, porque cuestan menos). Las trampas, siempre de longitud cero.
 - **Abismo**: el plano, girado de 8 a 22° y encogido a 0,76 (fijo, para que cueste lo mismo). `testigo_abismo` lee a lo largo de los lados girados; el cuadro testigo de texto va sin girar. Los colores medios exactos de antes ya no valen.
 - **Gigapixel**: predictor PNG, cada fila con uno de sus cinco filtros. **Ojo**: si `/Filter` va como array, `/DecodeParms` también; con un diccionario suelto, MuPDF, PDFKit y LaminaPDF no lo aplican.
@@ -165,6 +165,7 @@ Rasgos nuevos en los monstruos, sacados de los PDFs con los que se vio quién so
 
 Las cifras están en la web. Lo que conviene saber al medir y al juzgar (el resto, ronda a ronda, en `HISTORIAL.md`):
 
+- **Nunca lanzar un lector sin tope de memoria**, tampoco en una prueba suelta: usar `estabilidad.ejecutar(cmd, segundos)`, que corta a los 24 GB (BloodPDF llegó a pedir 185 con un PDF normal).
 - macOS no trae `timeout`: `perl -e 'alarm shift; exec @ARGV' SEGUNDOS comando...`, con `/usr/bin/time -lp` para la memoria.
 - **Se permite** cualquier técnica mientras el dibujo salga bien, JIT y GPU incluidos (la GPU, si el tiempo incluye leer los píxeles), y las rutas rápidas que comprueban sus condiciones y, si no se cumplen, vuelven al camino normal.
 - **Políticas de dibujo legítimas, que no son N/A**: engordar las líneas finísimas a 1 px (PDFKit, pdf.js, PDFium en el abismo y el fractal), pintar todo píxel tocado (Ghostscript, Poppler y Xpdf en guiones y ovillo) y los distintos filtros al reducir una imagen.

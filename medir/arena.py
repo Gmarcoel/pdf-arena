@@ -26,6 +26,7 @@ incompletos o erróneos que se ven a ojo se anotan en medir/veredictos.json.
 import argparse
 import ctypes
 import datetime
+import functools
 import hashlib
 import glob
 import html
@@ -902,7 +903,9 @@ MONSTRUOS = {
               'los saca. En una tercera esquina, un cuadro de agujas como las del ovillo que se solapan un poco: tiene '
               'que salir macizo, y el modelo de cobertura al azar lo deja claro. '
               'Y una de cada ocho agujas está escrita seis veces, como las líneas repetidas de tantos planos: pintar lo '
-              'mismo dos veces es pintarlo una, y quien suma áreas se pasa de oscuro.',
+              'mismo dos veces es pintarlo una, y quien suma áreas se pasa de oscuro. '
+              'Desde el 24-12-2026, en el mismo path van también 24 figuras inventadas en cada ronda (polígonos, '
+              'estrellas, anillos, engranajes, manchas de curvas, letras): quien solo sepa dibujar triángulos las pierde.',
     'cebolla': '100.000 recortes seguidos, sin `q` ni `Q` entre ellos: el recorte es la intersección de '
                'todos los anteriores. Después de cada uno se pinta la página entera de otro color, que solo cae en lo '
                'que queda. Quien guarde una máscara por recorte necesita terabytes; quien los vuelva a intersecar todos '
@@ -1334,6 +1337,44 @@ def testigo_ovillo(img, semilla=None):
     if len(cob) > 2 and cob[2] < 0.9:
         return (f'Un cuadro de agujas finísimas que se solapan un poco no sale macizo (cobertura {cob[2]:.2f}): '
                 f'no rellena el path como un todo')
+    return _figuras_ovillo(img, prm, c, N)
+
+
+@functools.lru_cache(maxsize=4)
+def _mascaras_figuras(semilla, N):
+    """De cada figura del ovillo de esa ronda: su esquina, los píxeles que caen enteros dentro a 2 px del borde y, en la
+    esquina sin agujas, los que caen enteros fuera a 2 px de ella."""
+    g = _generar()
+    res = []
+    for _, contornos, esquina in g.ovillo_figuras(g.ovillo_params(semilla), N):
+        (f, c), cob = g.ovillo_figuras_cobertura(contornos, N)
+        cob = np.pad(cob, 2)
+        dentro, fuera = cob > 0.999, cob < 0.001
+        for m in (dentro, fuera):
+            v = m.copy()
+            for df in range(-2, 3):
+                for dc in range(-2, 3):
+                    m &= np.roll(v, (df, dc), (0, 1))
+        res.append((f - 2, c - 2, dentro, fuera if esquina else None))
+    return res
+
+
+def _figuras_ovillo(img, prm, c, N):
+    """Las figuras hechas al azar que van en el mismo path que las agujas (generar.ovillo_figuras): por dentro, llenas, y en
+    la esquina sin agujas, los agujeros y los entrantes, vacíos. Las pierde quien, con un path enorme, solo dibuja los
+    triángulos y los cuadriláteros. Lejos del borde de la figura, así que vale cualquier política de suavizado."""
+    if prm.get('figuras') is None:
+        return None
+    mal = total = 0
+    for f, k, dentro, fuera in _mascaras_figuras(prm['figuras'], N):
+        z = img[f:f + dentro.shape[0], k:k + dentro.shape[1]].astype(float)
+        tinta = ((255 - z) / np.maximum(255 - c, 1)).mean(2)
+        total += 1
+        if tinta[dentro].mean() < 0.9 or fuera is not None and tinta[fuera].mean() > 0.1:
+            mal += 1
+    if mal:
+        return (f'Dibuja mal {mal} de las {total} figuras (estrellas, anillos, letras, manchas...) que van entre las '
+                f'agujas, en el mismo path')
     return None
 
 

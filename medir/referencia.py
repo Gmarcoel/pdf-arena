@@ -434,7 +434,8 @@ def ref_ovillo(semilla=None):
     la regla no nula cuando todas van en el mismo sentido. Con `semilla`, el ovillo de esa ronda
     (generar.ovillo_params), y en sus cuadros testigo la cobertura exacta: las tiras van alineadas con los píxeles (el
     macizo, todo; el rayado, una columna sí y otra no), y el cuadro de agujas, si lo lleva, todo (las agujas de los
-    extremos se salen menos de 0,08 px, que no se cuentan). Unos 2 minutos.
+    extremos se salen menos de 0,08 px, que no se cuentan). Las figuras (generar.ovillo_figuras), exactas también, menos
+    en los píxeles de su borde, donde se supone que las agujas y la figura se tapan al azar. Unos 2 minutos.
 
     Hasta el 22-12-2026 era un modelo, 1 - exp(-área), que supone que las agujas se solapan al azar: se quedaba a 7,8
     de la cobertura exacta (en el ovillo van casi ordenadas y se tapan menos), así que salía ganando quien copiaba ese
@@ -451,6 +452,10 @@ def ref_ovillo(semilla=None):
             cob[f[0], f[1].start + 1:f[1].stop:2] = 0.0
     if prm['agujas'] is not None:
         cob[ovillo_testigo_zona(prm['agujas'])] = 1.0
+    for _, contornos, _ in g.ovillo_figuras(prm, N):  # donde hay figura, lleno; en su borde, lo que dejen ver las agujas
+        (f, c), fig = g.ovillo_figuras_cobertura(contornos, N)
+        z = (slice(f, f + fig.shape[0]), slice(c, c + fig.shape[1]))
+        cob[z] = 1 - (1 - cob[z]) * (1 - fig)
     return 1 + cob[..., None] * (rgb(prm['color']) - 1)
 
 

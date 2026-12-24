@@ -2475,7 +2475,7 @@ def ovillo_agujas(n, mult=OVILLO_MULT, giro=0.0):
     return np.stack([a - normal, b, a + normal], 1) + C
 
 
-def ovillo_puentes(v, pl, trozo=2000):
+def ovillo_puentes(v, pl, trozo=2000, figuras=()):
     """
     Las mismas agujas, escritas de forma que no parezcan agujas. Cientos de agujas seguidas van en un
     único subpath: de la primera se pasa a la siguiente por un puente, y al final se vuelve por los
@@ -2494,6 +2494,21 @@ def ovillo_puentes(v, pl, trozo=2000):
     s = np.char.mod("%.4f", vr).tolist()
     n, r = len(vr), pl.r
     sal, i = [], 0
+    def contorno(c):
+        x, y = ("%.4f" % q for q in c[0])
+        for t in c[1]:
+            t = ["%.4f" % q for q in t]
+            sal.append(pl.lado(x, y, *t) if len(t) == 2 and r.random() < CURVAS_OVILLO else " ".join(t) + (" l" if len(t) == 2 else " c"))
+            x, y = t[-2:]
+    # Los contornos de `figuras`: la mitad, detrás de una aguja al azar, por un puente; la otra, en su propio subpath,
+    # entre dos tandas de agujas, y algunos sin la `h`, que el relleno cierra igual.
+    puente, sueltos = {}, []
+    for c in r.sample(figuras, len(figuras)):
+        if len(sueltos) * 2 < len(figuras):
+            sueltos.append(c)
+        else:
+            puente.setdefault(r.randrange(n), []).append(c)
+    donde = sorted(r.randrange(n) for _ in sueltos)
     while i < n:
         k = r.randint(400, 1600)  # de 200 a 800 subpaths en total, en vez de uno por aguja
         inicios, ant = [], None
@@ -2517,12 +2532,24 @@ def ovillo_puentes(v, pl, trozo=2000):
                     sal.append(pl.lado(*P[q], *P[(q + 1) % nv]))
                 else:
                     sal.append(f"{P[(q + 1) % nv][0]} {P[(q + 1) % nv][1]} l")
+            for c in puente.get(t, ()):
+                inicios.append(["%.4f" % q for q in c[0]])
+                sal.append(" ".join(inicios[-1]) + " l")
+                contorno(c)
+                ant = np.array(c[0])
             if len(sal) >= 6 * trozo:
                 yield "\n".join(sal) + "\n"
                 sal = []
         sal += [f"{x} {y} l" for x, y in reversed(inicios[:-1])]
         sal.append("h")
         i += k
+        while sueltos and donde[0] < i:
+            donde.pop(0)
+            c = sueltos.pop()
+            sal.append("%.4f %.4f m" % c[0])
+            contorno(c)
+            if r.random() < 0.7:
+                sal.append("h")
     yield "\n".join(sal) + "\n"
 
 
@@ -2566,6 +2593,177 @@ def registrar_ovillo_agujas(semilla):
         os.replace(tmp, OVILLO_AGUJAS_REG)
 
 
+# Figuras mezcladas entre las agujas (desde el 24-12-2026). BloodPDF, con más de 200.000 segmentos en un path, trataba
+# cada triángulo como una aguja o un cuadro testigo, cada cuadrilátero como un cuadro testigo, y lo demás no lo pintaba. Ahora el mismo path lleva
+# OVILLO_FIGURAS figuras hechas al azar: siempre las mismas clases, para que toda ronda cueste y pruebe lo mismo, y la
+# semilla cambia la forma, el tamaño y el sitio. La mitad van enganchadas a las agujas por un puente de ida y vuelta, y
+# la otra mitad, en subpaths propios. Cuatro caben en la esquina que dejan libre los otros testigos, donde no hay agujas:
+# ahí se ve también si los agujeros quedan huecos. Todas giran en el sentido de las agujas, y sus agujeros, al revés: el
+# número de vueltas nunca baja de cero y la respuesta es la unión.
+OVILLO_FIGURAS = ("poligono", "estrella", "cruzada", "mancha", "anillo", "agujereado", "engranaje", "queso", "letra", "cometa")
+OVILLO_ESQUINA = ("anillo", "agujereado", "estrella", "mancha")
+OVILLO_FIGURAS_REG = os.path.join(RAIZ, "out", "ovillo_figuras.json")
+
+
+def ovillo_con_figuras(semilla):
+    """Si el ovillo de esa semilla lleva figuras entre las agujas (se generó después de añadirlas)."""
+    if semilla is None or not os.path.exists(OVILLO_FIGURAS_REG):
+        return False
+    return semilla in json.load(open(OVILLO_FIGURAS_REG))
+
+
+def registrar_ovillo_figuras(semilla):
+    """Apunta que el ovillo de esa semilla lleva figuras. Ojo: regenerar el de una semilla de antes también la apunta."""
+    registro = json.load(open(OVILLO_FIGURAS_REG)) if os.path.exists(OVILLO_FIGURAS_REG) else []
+    if semilla not in registro:
+        tmp = OVILLO_FIGURAS_REG + ".tmp"
+        with open(tmp, "w") as f:
+            json.dump(sorted(registro + [semilla]), f, indent=1)
+        os.replace(tmp, OVILLO_FIGURAS_REG)
+
+
+def _polar(radios, fase=0.0):
+    a = fase + np.arange(len(radios)) * 2 * math.pi / len(radios)
+    return np.stack([np.cos(a), np.sin(a)], 1) * np.asarray(radios)[:, None]
+
+
+def _suave(pts):
+    """Contorno cerrado de curvas de Bézier que pasa por esos puntos (Catmull-Rom)."""
+    n = len(pts)
+    return [tuple(np.concatenate([pts[i] + (pts[(i + 1) % n] - pts[i - 1]) / 6,
+                                  pts[(i + 1) % n] - (pts[(i + 2) % n] - pts[i]) / 6, pts[(i + 1) % n]])) for i in range(n)]
+
+
+def _arco(r, a0, a1):
+    """Curvas de Bézier del arco de radio r, de a0 a a1, sin el punto inicial."""
+    n = max(1, math.ceil(abs(a1 - a0) / (math.pi / 3)))
+    d, res = (a1 - a0) / n, []
+    k = 4 / 3 * math.tan(d / 4)
+    for i in range(n):
+        p, q = a0 + i * d, a0 + (i + 1) * d
+        res.append((r * (math.cos(p) - k * math.sin(p)), r * (math.sin(p) + k * math.cos(p)),
+                    r * (math.cos(q) + k * math.sin(q)), r * (math.sin(q) - k * math.cos(q)), r * math.cos(q), r * math.sin(q)))
+    return res
+
+
+def _figura(clase, r):
+    """Los contornos de una figura de radio 1 más o menos, en sentido antihorario y los agujeros al revés. Un contorno es
+    (punto inicial, tramos), y un tramo, un punto (recta) o seis números (Bézier); acaba donde empieza."""
+    rectas = lambda p: (tuple(p[0]), [tuple(q) for q in p[1:]] + [tuple(p[0])])
+    fase = r.uniform(0, 2 * math.pi)
+    if clase == "poligono":
+        n = r.randint(5, 12)
+        return [rectas(_polar([r.uniform(0.85, 1) for _ in range(n)], fase))]
+    if clase == "estrella":
+        n = r.randint(5, 9)
+        return [rectas(_polar([r.uniform(0.9, 1) if i % 2 == 0 else r.uniform(0.45, 0.6) for i in range(2 * n)], fase))]
+    if clase == "cruzada":  # se corta a sí misma: el centro da dos o tres vueltas, y va lleno
+        n, salto = r.choice(((5, 2), (7, 2), (7, 3), (8, 3), (9, 4)))
+        p = _polar([1.0] * n, fase)
+        return [rectas(p[[i * salto % n for i in range(n)]])]
+    if clase == "mancha":
+        p = _polar([r.uniform(0.7, 1) for _ in range(r.randint(5, 9))], fase)
+        return [(tuple(p[0]), _suave(p))]
+    if clase == "anillo":
+        d = r.uniform(0.5, 0.62)
+        return [((1.0, 0.0), _arco(1.0, 0, 2 * math.pi)), ((d, 0.0), _arco(d, 0, -2 * math.pi))]
+    if clase == "agujereado":
+        n, m = r.randint(5, 10), r.randint(3, 7)
+        return [rectas(_polar([r.uniform(0.92, 1) for _ in range(n)], fase)),
+                rectas(_polar([r.uniform(0.5, 0.6) for _ in range(m)], r.uniform(0, 6.28))[::-1])]
+    if clase == "engranaje":
+        n = r.randint(12, 30)
+        return [rectas(_polar([1.0 if i % 6 < 3 else 0.8 for i in range(6 * n)], fase))]
+    if clase == "queso":
+        a = r.uniform(3.6, 5.2)
+        c = [((0.0, 0.0), [(1.0, 0.0)] + _arco(1.0, 0, a) + [(0.0, 0.0)])]
+        return [_mover(k, 1, fase, 0, 0) for k in c]
+    if clase == "letra":  # polígonos con todos los lados rectos y esquinas hacia dentro
+        p = r.choice(([(0, 0), (3, 0), (3, 1), (1, 1), (1, 2), (3, 2), (3, 3), (1, 3), (1, 4), (3, 4), (3, 5), (0, 5)],
+                      [(1, 0), (2, 0), (2, 4), (3.5, 4), (3.5, 5), (-0.5, 5), (-0.5, 4), (1, 4)],
+                      [(0, 0), (1, 0), (1, 2), (2.5, 2), (2.5, 0), (3.5, 0), (3.5, 5), (2.5, 5), (2.5, 3), (1, 3), (1, 5), (0, 5)],
+                      [(0, 0), (3, 0), (3, 1.2), (1.2, 1.2), (1.2, 5), (0, 5)]))
+        p = (np.array(p, float) - np.array([1.6, 2.5])) / 3
+        return [_mover(rectas(p), 1, fase, 0, 0)]
+    # cometa: un triángulo rechoncho con un lado curvo, recto por los otros dos
+    c = ((-0.9, -0.6), [(0.9, -0.7), (0.3, 0.9), (-0.1, 0.2, -0.9, 0.4, -0.9, -0.6)])
+    return [_mover(c, 1, fase, 0, 0)]
+
+
+def _mover(contorno, escala, giro, x, y):
+    c, s = math.cos(giro) * escala, math.sin(giro) * escala
+    f = lambda t: tuple(round(v, 4) for i in range(0, len(t), 2)
+                        for v in (c * t[i] - s * t[i + 1] + x, s * t[i] + c * t[i + 1] + y))
+    return f(contorno[0]), [f(t) for t in contorno[1]]
+
+
+def _al_reves(contorno):
+    ini, tramos = contorno
+    fin = [ini] + [t[-2:] for t in tramos]
+    return fin[-1], [fin[i] if len(tramos[i]) == 2 else tramos[i][2:4] + tramos[i][:2] + fin[i]
+                     for i in range(len(tramos) - 1, -1, -1)]
+
+
+def ovillo_figuras(prm, lado=LADO_ARENA):
+    """Las figuras del ovillo de una ronda: [(clase, contornos en puntos, si va en la esquina)]. Vacío si no las lleva."""
+    if prm.get("figuras") is None:
+        return []
+    r, px = azar_dibujo(prm["figuras"], "ovillo-figuras"), W_ABISMO / lado
+    esquina = ({0, 1, 2, 3} - set(prm["testigos"]) - {prm["agujas"]}).pop()
+    x0, y0, t = ovillo_testigo_caja(esquina, lado)
+    res = []
+    for i, clase in enumerate(r.sample(OVILLO_ESQUINA, 4)):
+        radio = r.uniform(16, 18.5) * px
+        x, y = x0 + t * (0.25 + 0.5 * (i % 2)), y0 + t * (0.25 + 0.5 * (i // 2))
+        res.append((clase, [_mover(c, radio, 0, x, y) for c in _figura(clase, r)], True))
+    puestas = []
+    for clase in r.sample(OVILLO_FIGURAS * 2, 2 * len(OVILLO_FIGURAS)):
+        radio = r.uniform(20, 32)
+        while True:  # sin pisarse: si dos se tocaran, el agujero de una caería en la otra
+            a, d = r.uniform(0, 2 * math.pi), r.uniform(0, 300)
+            x, y = lado / 2 + d * math.cos(a), lado / 2 + d * math.sin(a)
+            if all(math.hypot(x - u, y - v) > radio + w + 4 for u, v, w in puestas):
+                break
+        puestas.append((x, y, radio))
+        res.append((clase, [_mover(c, radio * px, 0, x * px, y * px) for c in _figura(clase, r)], False))
+    return res
+
+
+def ovillo_figuras_cobertura(contornos, lado, filas=16, curva=24):
+    """Cobertura de una figura con la regla no nula: ((fila, columna) del primer píxel, matriz), con la fila 0 arriba.
+    En cada una de las `filas` líneas de cada píxel, exacta en horizontal."""
+    px, aristas = W_ABISMO / lado, []
+    for ini, tramos in contornos:
+        p = [np.array(ini)]
+        for t in tramos:
+            if len(t) == 2:
+                p.append(np.array(t))
+            else:
+                a, (b, c, d) = p[-1], np.array(t).reshape(3, 2)
+                for u in np.arange(1, curva + 1) / curva:
+                    p.append((1 - u) ** 3 * a + 3 * u * (1 - u) ** 2 * b + 3 * u * u * (1 - u) * c + u ** 3 * d)
+        p = np.array(p) / px
+        p[:, 1] = lado - p[:, 1]
+        aristas.append(np.concatenate([p[:-1], p[1:]], 1))
+    e = np.concatenate(aristas)
+    e = e[e[:, 1] != e[:, 3]]
+    c0, c1 = math.floor(e[:, [0, 2]].min()), math.ceil(e[:, [0, 2]].max())
+    f0, f1 = math.floor(e[:, [1, 3]].min()), math.ceil(e[:, [1, 3]].max())
+    cob = np.zeros((f1 - f0, c1 - c0))
+    bordes = np.arange(c1 - c0 + 1)
+    for k in range((f1 - f0) * filas):
+        y = f0 + (k + 0.5) / filas
+        q = e[(np.minimum(e[:, 1], e[:, 3]) <= y) & (np.maximum(e[:, 1], e[:, 3]) > y)]
+        if not len(q):
+            continue
+        x = q[:, 0] + (y - q[:, 1]) * (q[:, 2] - q[:, 0]) / (q[:, 3] - q[:, 1]) - c0
+        o = np.argsort(x)
+        x, vueltas = x[o], np.cumsum(np.sign(q[:, 3] - q[:, 1])[o])
+        for i in np.nonzero(vueltas[:-1])[0]:
+            cob[k // filas] += np.diff(np.clip(bordes, x[i], x[i + 1])) / filas
+    return (f0, c0), cob
+
+
 def ovillo_params(semilla):
     """El dibujo del ovillo en una ronda: el múltiplo (la epicicloide), el giro, el color y en qué esquinas van los
     cuadros testigo (0: abajo a la izquierda, 1: abajo a la derecha, 2: arriba a la derecha, 3: arriba a la
@@ -2579,7 +2777,8 @@ def ovillo_params(semilla):
     mult, giro = r.choice((5, 6, 7, 8, 9)), round(r.uniform(0, 2 * math.pi), 6)
     esq = r.sample(range(4), 3)  # las dos primeras, las mismas que daba r.sample(range(4), 2)
     return dict(mult=mult, giro=giro, color=" ".join(f"{c:.3f}" for c in col), testigos=tuple(esq[:2]),
-                agujas=esq[2] if ovillo_con_agujas(semilla) else None, repes=con_gemelos(semilla))
+                agujas=esq[2] if ovillo_con_agujas(semilla) else None, repes=con_gemelos(semilla),
+                figuras=semilla if ovillo_con_figuras(semilla) else None)
 
 
 # Con gemelos, un octavo seguido de las agujas (una zona del ovillo) va escrito OVILLO_REPES veces, en sitios lejanos del
@@ -2650,8 +2849,9 @@ def ovillo_cuadro_agujas(prm, lado=LADO_ARENA):
 
 def ovillo_base(agujas, prm, lado=LADO_ARENA):
     """Cuántas agujas del ovillo quedan con los testigos: cada tira cuenta como dos triángulos, cada aguja del cuadro
-    de agujas como una, y el total no cambia."""
-    return agujas - 2 * len(ovillo_testigos(prm)) - len(ovillo_cuadro_agujas(prm, lado))
+    de agujas como una, cada tres tramos de las figuras, otra, y el total no cambia."""
+    tramos = sum(len(t) for _, contornos, _ in ovillo_figuras(prm, lado) for _, t in contornos)
+    return agujas - 2 * len(ovillo_testigos(prm)) - len(ovillo_cuadro_agujas(prm, lado)) - tramos // 3
 
 
 def gen_ovillo(out, agujas=333_334, pluma=None):
@@ -2660,9 +2860,11 @@ def gen_ovillo(out, agujas=333_334, pluma=None):
     catalog, pages, page = p.ids(3)
     if pluma:
         registrar_ovillo_agujas(pluma.semilla)
+        registrar_ovillo_figuras(pluma.semilla)
     prm = ovillo_params(pluma.semilla if pluma else None)
     lado = lado_de(pluma.semilla) if pluma else LADO_ARENA
     testigos = ovillo_testigos(prm, lado)
+    figuras = [c for _, contornos, _ in ovillo_figuras(prm, lado) for c in contornos]
     distintas, repes = ovillo_distintas(ovillo_base(agujas, prm, lado), prm)
     v = ovillo_agujas(distintas, prm["mult"], prm["giro"])
     fmt = "{0:.4f} {1:.4f} m {2:.4f} {3:.4f} l {4:.4f} {5:.4f} l h\n"
@@ -2686,12 +2888,13 @@ def gen_ovillo(out, agujas=333_334, pluma=None):
             v = v[::-1]
         if pluma.si():  # todos al revés, testigos incluidos: la regla no nula sigue sumando lo mismo
             v, testigos = v[:, ::-1], testigos[:, ::-1]
+            figuras = [_al_reves(c) for c in figuras]
 
     def trozos():
         color = f"{prm['color']} rg"
         yield (pluma.contenido(color, True) if pluma else color) + "\n"
         if pluma:
-            yield from ovillo_puentes(v, pluma)
+            yield from ovillo_puentes(v, pluma, figuras=figuras)
             if len(testigos):
                 orden = pluma.r.sample(range(2), 2)  # los dos cuadros, en cualquier orden
                 partes = [testigos[:80], testigos[80:]]  # el macizo y el rayado

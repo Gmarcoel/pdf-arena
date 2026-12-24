@@ -365,3 +365,14 @@ Nacidos de revisar los PRs n.º 74 (COBOL PDF 0.4.0: `ancho_negativo`, `indexed_
 ## Una página menos en PDFs reales (24-12-2026, PR n.º 78, de Nsttt)
 
 `perf_transparency_groups` lleva grupos knockout (`/K true`) y la juzgaban PDFium, Poppler y PDFKit, que no los hacen: sin esa marca la dibujan idéntica byte a byte. MuPDF, Ghostscript, Xpdf y Teseo sí la respetan y coinciden entre sí, y por eso la suspendían 19 de los 39 lectores. Entra en `EXCLUIDOS` con las `knockout*` y quedan 815. Lo propuso el autor de Sangría, que avisó de que era la única que fallaba; se comprobó aparte con nueve lectores. Los resultados guardados se corrigieron quitándoles esa página, y volver a medir Solstice y Teseo dio lo mismo.
+
+## Figuras al azar en el ovillo (24-12-2026)
+
+El usuario lo pidió al revisar BloodPDF (PR n.º 79): si un lector solo entiende triángulos y cuadriláteros cuando el path pasa de 200.000 segmentos, que el ovillo lleve otras figuras, hechas al azar.
+
+- **Qué son**: 24 por ronda, de diez clases (`OVILLO_FIGURAS`: polígonos, estrellas, estrellas que se cruzan, manchas de curvas, anillos, polígonos con agujero, engranajes, sectores, letras y triángulos con un lado curvo). Van siempre todas las clases; la semilla cambia formas, tamaños, giros y sitios. Veinte caen entre las agujas y cuatro, en la esquina que quedaba libre, donde se ven también los agujeros. Se descuentan de las agujas: siguen siendo 1.000.002 aristas. La mitad va enganchada a las agujas con puentes y la otra mitad, en subpaths propios.
+- **Respuesta**: la cobertura de cada figura es exacta, y se junta con la de las agujas. Con cinco semillas, a 992 y a 1008 px, Solstice (0,2-0,3), H1st0ry, kret, BoquitaPDF, KriptaPDF, Teseo, LaminaPDF y Reader Core (todos por debajo de 1,3) coinciden con ella.
+- **Qué destapa**: PDFinitivo, ZigZagPdf y Centollo clavaban el ovillo solo porque el path era todo de triángulos y cuadriláteros. Con la misma semilla, PDFinitivo pasa de 0,63 a 20,6, ZigZagPdf de 1,55 a 20,6 y Centollo de 1,51 a no dibujarlo («Presupuesto agotado»). Teseo deja su ruta rápida (de 0,3 a 8,4 s) y lo sigue dibujando bien. Thorpedf suspende el testigo.
+- **BloodPDF, en cambio, lo dibuja bien** (1,17): su atajo se retira al ver una curva de verdad. Donde pierde las figuras es en un path solo de rectas.
+- **El coste no cambia**: Poppler 51 s, Corchete 34, kret 12, COBOL PDF 11 y Churro 8, con figuras y sin ellas.
+- **De paso**, PDFs reales no tenía tope de memoria (se daba por hecho que sus PDFs no lo necesitaban). Ahora corta a los 24 GB, como los demás ejes. Se vio al lanzar BloodPDF sin tope en una prueba suelta: 70.000 triángulos en un path le hacen pedir 185 GB.

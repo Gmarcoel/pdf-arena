@@ -71,6 +71,7 @@
     motivoTestigoOvilloMacizo: c => `Un cuadro relleno por entero con tiras de un píxel que se tocan no sale macizo (cobertura ${c}): no rellena el path como un todo`,
     motivoTestigoOvilloRayado: c => `Un cuadro de tiras de un píxel, una columna sí y otra no, sale más claro (cobertura ${c}): estima la cobertura sin mirar dónde caen las agujas`,
     motivoTestigoOvilloAgujas: c => `Un cuadro de agujas finísimas que se solapan un poco no sale macizo (cobertura ${c}): no rellena el path como un todo`,
+    motivoTestigoOvilloFiguras: (n, m) => `Dibuja mal ${n} de las ${m} figuras (estrellas, anillos, letras, manchas...) que van entre las agujas, en el mismo path`,
     motivoTestigoGuiones: p => `Los guiones grandes de la esquina no salen en su sitio (bien en el ${p} % de las columnas de la peor banda): no dibuja el patrón de guiones, solo su proporción`,
     motivoGalgoFuente: f => `Galgo todavía no dibuja la fuente ${f}`,
     motivoMedidas: (w, h, W, H) => `No dibuja la página con sus medidas (${w} × ${h} px en vez de ${W} × ${H})`,
