@@ -120,6 +120,10 @@ FIUUBOOM_TAG = 'v0.1.0'
 H1ST0RY_TAG = 'v0.1.1'
 # Etiqueta de COBOL PDF que se compila (ver compilar); su binario `cobolpdf` ya es el adaptador.
 COBOLPDF_TAG = 'v0.4.0'
+# Etiqueta de Sangría que se compila y el Blood oficial con el que se compila (ver compilar).
+SANGRIA_TAG = 'v0.1.1'
+BLOOD_VERSION = '0.0.21'
+BLOOD_SHA256 = '6e9ab48ee402bbec2d22ac5fcf414ab01d2fe5faec5a52c6204df1d299245f5a'  # blood-0.0.21-macos-arm64.tar.gz
 
 
 def cargo_bin():
@@ -477,6 +481,22 @@ def compilar(_args):
         ['git', 'clone', '-q', '--depth', '1', '--branch', FIUUBOOM_TAG, 'https://github.com/javieratomic/fiuu-boom.git',
          dir_fiuuboom],
         ['env', f'PYTHON={sys.executable}', 'sh', os.path.join(dir_fiuuboom, 'compila.sh'), os.path.join(BIN, 'fiuuboom')]])]))
+    # Sangría: motor propio en Blood, sin dependencias; su binario ya es el adaptador. Se compila con el Blood oficial (binario
+    # de sus releases, SHA-256 fijado) dentro de lectores/blood, con su caché también ahí (HOME), y el clang de Xcode. No deja nada fuera de lectores/.
+    dir_sangria, dir_blood = os.path.join(LECT, 'sangria'), os.path.join(LECT, 'blood', BLOOD_VERSION)
+    tar_blood = f'blood-{BLOOD_VERSION}-macos-arm64.tar.gz'
+    trabajos.append(('sangria', ['sh', '-ec', f'''
+        if [ ! -x {shlex.quote(dir_blood)}/blood ]; then
+            mkdir -p {shlex.quote(dir_blood)}/casa && cd {shlex.quote(dir_blood)}
+            curl -fsSLO https://github.com/anomalyco/blood/releases/download/v{BLOOD_VERSION}/{tar_blood}
+            echo "{BLOOD_SHA256}  {tar_blood}" | shasum -a 256 -c - >/dev/null
+            tar -xzf {tar_blood} && rm {tar_blood}
+        fi
+        rm -rf {shlex.quote(dir_sangria)}
+        git clone -q --depth 1 --branch {SANGRIA_TAG} https://github.com/Nsttt/sangria.git {shlex.quote(dir_sangria)}
+        cd {shlex.quote(dir_sangria)}
+        HOME={shlex.quote(dir_blood)}/casa BLOOD_TOOLCHAIN=local {shlex.quote(dir_blood)}/blood build app.main --opt 3 -o {shlex.quote(os.path.join(BIN, 'sangria'))}
+    ''']))
     # Corchete: lector generado como Brainfuck con marcas propias y traducido a C; se clona el commit fijado, se ejecuta construir.sh
     # y se copian el host y el motor con nombres propios.
     dir_corchete = os.path.join(LECT, 'corchete')
@@ -984,6 +1004,7 @@ TEXTO_LECTORES = """\
 - **[Fiuu-Boom](https://github.com/javieratomic/fiuu-boom)** (de [javieratomic](https://github.com/javieratomic)): motor propio en RPG IV (MIT), el lenguaje de los AS/400, sin MuPDF ni PDFium y sin dependencias. Como no hay compilador de RPG para macOS, el repositorio trae el suyo: `rpgc.py` traduce a C un subconjunto de RPG IV en formato libre, y lo compila clang. Se clona en la etiqueta fijada en `medir/arena.py` y su binario ya es el adaptador. Descomprime, interpreta y dibuja con todos los núcleos, sin GPU ni JIT. Las rutas rápidas (contenidos enormes, recortes encadenados, puntos en masa, mosaicos anidados, grupos repetidos, funciones PostScript con pasos repetidos y rondas modulares) comprueban sus condiciones con lo que hay en el PDF y, si no se cumplen, siguen el camino general. Abandona con un error si una página pasa de 35 s de reloj y 15 de CPU. Lleva dentro los CMaps y la lista de glifos de Adobe (BSD-3-Clause) y las codificaciones de Symbol y ZapfDingbats de pdf.js (Apache-2.0).
 - **[H1st0ry PDF](https://github.com/felipe9962/h1st0ry-pdf)** (MIT o Apache-2.0): motor propio en Rust, escrito desde la especificación, sin MuPDF ni PDFium y sin dependencias (solo la biblioteca estándar): analizador, Deflate, intérprete, fuentes (Type 1, CFF, TrueType, Type 3), imágenes (JPEG, JPEG 2000, JBIG2, CCITT), color, sombreados, transparencia y rasterizador por área cubierta. Cargo lo descarga de su repositorio en la etiqueta fijada en `medir/arena.py` y lo compila; su binario `h1st0ry` ya es el adaptador. Dibuja con todos los núcleos: descomprime y lee a trozos los flujos Deflate enormes mientras dibuja, y reparte la página en bandas. Lo que queda muy por debajo del píxel (trazos, glifos, mosaicos) lo integra como tinta. Compila las funciones PostScript (tipo 4) a un núcleo vectorial (NEON en ARM64, AVX2 en x86-64). Mide mientras dibuja cuántos bordes distintos caen en los mismos píxeles y, si son muchos y la página es rápida, la repite a 4 × 4 y la reduce (como mucho 20 s entre los dos pases; si no llega, se queda con el primero). Las 14 fuentes estándar sin incrustar las dibuja con TeX Gyre, que lleva dentro.
 - **[COBOL PDF](https://github.com/ddmr2811/cobol-pdf)** (de ddmr2811): motor propio en COBOL (AGPL-3.0), sin MuPDF ni PDFium ni bibliotecas de compresión, imagen, fuentes o cifrado. Se clona en la etiqueta fijada en `medir/arena.py`; su `terceros/gnucobol.sh` baja GnuCOBOL 3.2 y GMP 6.3.0, comprueba su SHA-256 y los compila en su carpeta. Su binario `cobolpdf` ya es el adaptador. Reparte las páginas pesadas entre los núcleos con procesos. Los mosaicos repetidos a menos de unos pocos píxeles los pinta con su color medio, y los grupos pequeños que se repiten muchas veces los dibuja una vez y los pega reducidos. Incluye fuentes libres (Liberation, DejaVu y Droid Sans Fallback) y los CMap de Adobe.
+- **[Sangría](https://github.com/Nsttt/sangria)** (de [Nsttt](https://github.com/Nsttt)): motor propio en [Blood](https://blood-lang.org) (MIT), sin MuPDF ni PDFium y sin dependencias. Se clona en la etiqueta fijada en `medir/arena.py` y se compila con el Blood oficial (SHA-256 fijado); su binario `sangria` ya es el adaptador. Son propios el analizador, el Deflate en paralelo, las fuentes, los códecs, el rasterizador de cobertura exacta y la transparencia. Interpreta la página una vez y la dibuja por franjas con todos los núcleos. Compila a código ARM64 las funciones PostScript (tipo 4) largas y, si tienen muchísimas rondas de enteros, reparte los puntos entre la GPU (Metal) y los núcleos; si la GPU falla o tarda, lo hacen todo los núcleos. Sus rutas rápidas (rachas de puntos y polígonos, recortes encadenados, franjas de guiones invisibles, celdas de mosaico, grupos anidados, contenidos e imágenes enormes leídos según se descomprimen) comprueban una propiedad de los datos y, si no se cumple, siguen el camino general; `AUDIT.md` dice cuál es la de cada una y cuánto se aproxima. Las letras sin incrustar las dibuja con la fuente del Mac que se llame igual o, si no hay, con las de Foxit que distribuye PDFium (BSD), que lleva dentro; el CMYK, con una tabla de colores medidos en la salida de PDFium.
 - **ASSCII** (de [@LarryWalters_](https://x.com/LarryWalters_)): lector de broma en C, sobre MuPDF 1.28.7, en `medir/adaptadores/asscii/`. MuPDF interpreta la página y un dispositivo propio la convierte en 80 × 40 caracteres ASCII con dos colores ANSI 256 cada uno; nunca la rasteriza. Para la arena, cada carácter se dibuja con su glifo de 8 × 8 y se amplía a 1000 px, así que todas sus pruebas salen N/A: es arte ASCII, no una imagen de la página.
 - **[BloodPDF](https://github.com/ikurotime/blood-pdf)**: motor propio en Blood 0.0.19 (MIT), sin MuPDF ni PDFium; su analizador parte de `pkg/pdf` de Anomaly (MIT), con cifrado RC4/AES-128 y límites añadidos, y la única dependencia es `pkg/image` de Anomaly (MIT) para JPEG. CMake lo descarga de su repositorio en el commit fijado y lo compila con Blood 0.0.19 (el del PATH o el binario oficial de GitHub, con su SHA-256 fijado); su binario `bloodpdf` ya es el adaptador. Sus decodificadores de CCITT y las mallas de parches están portados de Anacleto (MIT), y los de JPEG 2000 y JBIG2, de pdf.js (Apache-2.0). Dibuja con todos los núcleos. Tiene rutas rápidas para los trabajos de la arena, y tres (los paths de más de 200.000 segmentos, los recortes repetidos y los puntos sueltos) no comprueban todas sus condiciones: fuera de aquí pueden perder parte del dibujo. Las 14 fuentes estándar sin incrustar se aproximan con cajas de sus métricas reales.
 """
