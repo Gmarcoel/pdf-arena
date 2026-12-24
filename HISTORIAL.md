@@ -313,6 +313,17 @@ BoquitaPDF 3.2.0, Darkline 1.5.11 y Fiuu-Boom 0.1.0 (PRs n.º 66, 67 y 68) daban
 - `conforme.lzw_encode` no vaciaba su acumulador y tardaba 33 s con un megabyte; corregido, da lo mismo byte a byte.
 - **Medición** (semilla 268360979): siete de 37 lectores dan las 200 (MuPDF y tres hechos con él, Ghostscript, Quijote y Teseo). BoquitaPDF, 187; Fiuu-Boom, 185; Darkline, 197; parrocha, 192; ZigZagPdf, 190; Centollo, 198 (se le acaba el presupuesto en las curvas de 70.000 puntos). En la clasificación, BoquitaPDF pasa del 2.º al 4.º (94 %) y Fiuu-Boom del 3.º al 7.º (92 %); Legio sube al 2.º y Centollo al 3.º.
 
+### Veinticuatro páginas más (24-12-2026)
+
+La revisión de BloodPDF 0.1.0 (PR n.º 79) encontró tres rutas rápidas que solo servían para nuestros monstruos, y el usuario pidió probar más cosas, hechas al azar. Se añadieron tres tipos en 24 páginas; las 200 primeras no cambian.
+
+- **`masa`**: un path de más de 200.000 segmentos con un terreno ondulado de triángulos o de cuadritos que encajan y, repartidas entre ellos, cuatro figuras sueltas, solo de rectas o con curvas. Es el complemento del ovillo: BloodPDF se retira de su atajo si ve una curva, y aquí la mitad de las páginas no la llevan.
+- **`lote`**: 49 recortes seguidos, cada uno en su `q … Q` y pintado entero de un color: rectángulos, polígonos, curvas o cuadros con agujero (`W*`).
+- **`suelto`**: puntos gordos (trazos de longitud cero con remate redondo), uno por `S` o varios en el mismo path, entre rellenos y trazos normales.
+- **Comprobado** con tres semillas: MuPDF, PDFium, Poppler, Xpdf y Ghostscript aciertan las 24 (en la medición, Poppler falla una con mosaico). pdf.js no pinta los puntos que van solos en su path y OnlyOffice, ninguno: la norma los pide (§8.4.3.3), así que cuentan.
+- **Medición** (semilla 534420686, los 40 lectores): 23 aciertan las 24 nuevas. BloodPDF, 6; Anacleto, 5; Galgo, 9; kret, 12; GoodhartPDF, 18.
+- Cada página tiene un tope de 6 GB por lector (`MEMORIA_GB`, en `paginas_corrientes.py`), porque van cuatro a la vez.
+
 ### El ruido que contaba como «ok» (24-12-2026)
 
 Corchete (PR n.º 56) no sabe leer el infinito: devuelve ruido, con las medidas de una carta vertical. Contaba como «ok» y le daba 3 de las 16: el infinito no tiene testigo ni N/A por distancia (hay políticas legítimas que quedan lejos), y al no coincidir las medidas con las de la respuesta, la diferencia salía vacía. Ahora un dibujo que no tiene las medidas de la página, con un píxel de margen, es N/A (`otras_medidas`, en `arena.py`). Vueltos a juzgar los 35 lectores anteriores: no cambia ninguno.
