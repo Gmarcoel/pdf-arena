@@ -13,6 +13,7 @@ const CLASES = [
     'Nombres' => 'Glifos', 'TrueType' => 'Glifos', 'Charstring' => 'Glifos', 'Cff' => 'Glifos', 'Type1' => 'Glifos',
     'PintorImagen' => 'Imagen',
     'Estado' => 'Interp', 'MasFino' => 'Interp', 'PintorMuestras' => 'Interp', 'PintorFuncion' => 'Interp', 'PintorLimitado' => 'Interp', 'PintorGradiente' => 'Interp',
+    'Arbolito' => 'Jpx',
     'Mapa' => 'Jbig2', 'Aritmetico' => 'Jbig2', 'BitsHuffman' => 'Jbig2',
     'Nd' => 'Nucleo',
     'PintorCache' => 'Paralelo',
@@ -42,6 +43,7 @@ function caja(Pdf $pdf, array $her): array {
         return [min($v[0], $v[2]), min($v[1], $v[3]), max($v[0], $v[2]), max($v[1], $v[3])];
     };
     $m = $lee('MediaBox') ?? [0.0, 0.0, 612.0, 792.0];
+    if ($m[2] <= $m[0] || $m[3] <= $m[1]) $m = [0.0, 0.0, 612.0, 792.0];
     $c = $lee('CropBox');
     if ($c === null) return $m;
     $c = [max($m[0], $c[0]), max($m[1], $c[1]), min($m[2], $c[2]), min($m[3], $c[3])];

@@ -50,7 +50,7 @@ i64 leido, escrito, *PE, cab, malo, corto, sucio, ini0, herF, herS;      // ver 
 f64 *PP; i64 *PS; i64 np, ns, cerr, pend; f64 cx, cy; i64 *PC;
 u8 *buf; i64 fin, pos, capBuf, finalB, quieto;
 f64 ov[4100]; i64 oa[4100], ob[4100]; u8 ot[4100]; i64 no, mucho;
-u8 cls[256]; f64 pot[24]; u8 *cad;
+u8 cls[256]; f64 pot[24]; u8 *cad; i64 TINTAS[16];
 i64 tub[128]; u8 *mapa;
 enum { FIGNZ, FIGEO, ARINZ, ARIEO, TRAZO, TEXTO, PUNTOS, RECT, SELLO };
 enum { NADA, OPERADOR, GLIFO, FALLO, SERIE };
@@ -817,7 +817,7 @@ i64 cadenaDe(i64 k) {
     if (c != 92) { *d = c; d++; continue; }
     if (p >= e) break;
     c = *p; p++;
-    if (c == 'n') c = 10; else if (c == 'r') c = 13; else if (c == 't') c = 9; else if (c == 'b') c = 8; else if (c == 'f') c = 12; else if (c == 10) continue;
+    if (c == 'n') c = 10; else if (c == 'r') c = 13; else if (c == 't') c = 9; else if (c == 'b') c = 8; else if (c == 'f') c = 12; else if (c == 10) continue; else if (c == 13) { if (p < e && *p == 10) p++; continue; }
     else if (c >= '0' && c <= '7') { i64 i; c = c - '0'; for (i = 0; i < 2; i++) if (p < e && *p >= '0' && *p <= '7') { c = c * 8 + *p - '0'; p++; } c = c & 255; }
     *d = c; d++;
   }
@@ -888,7 +888,16 @@ static inline f64 uno(f64 v) { return mind(maxd(v, 0.0), 1.0); }
 void color(f64 *c, f64 *v, i64 n) {
   if (n == 1) { c[0] = uno(v[0]); c[1] = c[0]; c[2] = c[0]; }
   else if (n == 3) { c[0] = uno(v[0]); c[1] = uno(v[1]); c[2] = uno(v[2]); }
-  else { f64 k = uno(v[3]); c[0] = 1.0 - mind(1.0, uno(v[0]) + k); c[1] = 1.0 - mind(1.0, uno(v[1]) + k); c[2] = 1.0 - mind(1.0, uno(v[2]) + k); }
+  else {
+    // las 16 mezclas de tintas, con la parte de papel de cada una: ver EspacioColor::tintas
+    f64 a[4], w; i64 i, j, t; for (j = 0; j < 4; j++) a[j] = uno(v[j]);
+    c[0] = 0.0; c[1] = 0.0; c[2] = 0.0;
+    for (i = 0; i < 16; i++) {
+      w = 1.0; for (j = 0; j < 4; j++) if (i >> 3 - j & 1) w = w * a[j]; else w = w * (1.0 - a[j]);
+      t = TINTAS[i]; c[0] = c[0] + w * (f64)(t >> 16); c[1] = c[1] + w * (f64)(t >> 8 & 255); c[2] = c[2] + w * (f64)(t & 255);
+    }
+    for (j = 0; j < 3; j++) c[j] = mind(1.0, c[j] / 255.0);
+  }
 }
 
 // ------------------------------------------------------------------ operadores: 0 hecho, 1 que lo haga PHP, 2 faltan glifos
@@ -1331,6 +1340,7 @@ void clases() {
   for (i = 0; i < 256; i++) cls[i] = 0;
   cls[0] = 1; cls[9] = 1; cls[10] = 1; cls[12] = 1; cls[13] = 1; cls[32] = 1; cls['('] = 2; cls[')'] = 2; cls['<'] = 2; cls['>'] = 2; cls['['] = 2; cls[']'] = 2; cls['{'] = 2; cls['}'] = 2; cls['/'] = 2; cls['%'] = 2;
   for (i = '0'; i <= '9'; i++) cls[i] = 3; cls['+'] = 3; cls['-'] = 3; cls['.'] = 3;
+  TINTAS[0] = 0xffffff; TINTAS[1] = 0x231f20; TINTAS[2] = 0xfff200; TINTAS[3] = 0x1c1a00; TINTAS[4] = 0xec008c; TINTAS[5] = 0x240000; TINTAS[6] = 0xed1c24; TINTAS[7] = 0x220000; TINTAS[8] = 0x00adef; TINTAS[9] = 0x000f24; TINTAS[10] = 0x00a650; TINTAS[11] = 0x001300; TINTAS[12] = 0x2e3192; TINTAS[13] = 0x000002; TINTAS[14] = 0x363639; TINTAS[15] = 0x000000;
   f64 v = 1.0; for (i = 0; i < 24; i++) { pot[i] = v; v = v * 10.0; }
   for (i = 0; i < 256; i++) trad[i] = i;
   tablasFijas();

@@ -218,9 +218,11 @@ final class Interp {
             else { $buf = $antes . $ch; $antes = ''; $f->contenido($buf, $this->empaqueta($f), $fin, $base, $base, false); }
             $f->dueno = $yo; $hay = true;
             unset($ch);
+            $repe = null;
             if ($falta) { $g->next(); $falta = false; }
             for (;;) {
                 [$mot, $a, $b, $np, $ns, $prof, $p, $pend] = $f->respuesta();
+                $aqui = $p;
                 if ($mot === Bloste::NADA) {
                     if ($dir !== null) { [$buf] = $f->texto($p, PHP_INT_MAX); $antes = ''; $p = 0; self::$directos--; $g->next(); $fin = !$g->valid(); }
                     $pos = $p; if ($fin) $this->desempaqueta($f); break;
@@ -246,7 +248,8 @@ final class Interp {
                 }
                 $this->pendClip = [null, 'nz', 'eo'][$pend];
                 if ($mot === Bloste::FALLO) { $L->traer(); $p = $a; }
-                elseif ($mot === Bloste::GLIFO) $this->faltan($f, substr($buf, $a, $b - $a));
+                elseif ($mot === Bloste::GLIFO && $aqui === $repe) { $L->traer(); $p = $a; }      // los que faltan no son los que PHP cree
+                elseif ($mot === Bloste::GLIFO) { $repe = $aqui; $this->faltan($f, substr($buf, $a, $b - $a)); }
                 elseif ($mot === Bloste::OPERADOR) {
                     if ($b - $a >= 2 && substr($buf, $b - 2, 2) === 'BI') {
                         // imagen en línea: hasta que esté entera
@@ -400,6 +403,7 @@ final class Interp {
             $c = $t[0];
             if ($c === '/') {
                 $v = substr($t, 1);
+                if (strpos($v, '#') !== false) $v = preg_replace_callback('/#([0-9a-fA-F]{2})/', fn($m) => chr(hexdec($m[1])), $v);
                 if ($enArr) $arr[$enArr - 1][] = $v; else $s[] = $v;
                 continue;
             }
@@ -423,7 +427,13 @@ final class Interp {
                 continue;
             }
             if ($c === '%') continue;
-            $this->op($t, $s);
+            try {
+                $this->op($t, $s);
+            } catch (MasFino | BlosteRoto $e) {
+                throw $e;
+            } catch (Exception | TypeError | ValueError | ArithmeticError $e) {      // lo que no se puede dibujar no se lleva por delante lo demás
+                if (count($this->avisos) < 20) $this->avisos[] = "$t: " . $e->getMessage();
+            }
             $s = [];
         }
         $this->arr = $arr;
@@ -447,6 +457,7 @@ final class Interp {
                     case 'b': $o .= "\x08"; break;
                     case 'f': $o .= "\x0c"; break;
                     case "\n": break;
+                    case "\r": if (($x[$i + 1] ?? '') === "\n") $i++; break;
                     default:
                         if ($e >= '0' && $e <= '7') {
                             $v = (int)$e;
@@ -692,6 +703,8 @@ final class Interp {
         $fuera = $val($f);
         if ($capa === null) return [0, 0, 0, 0, [], $fuera];
         $n = $capa->w * $capa->h;
+        // un grupo que no pinta nada, sin /BC y sin un /CS del que saber el fondo (en CMYK, el papel): la máscara no dice nada, y no se aplica
+        if ($lum && !isset($d['BC']) && in_array($this->pdf->get($this->pdf->get($g, 'Group'), 'CS'), [null, 'DeviceCMYK'], true) && $capa->A && max($capa->A) <= 0.0) return null;
         $o = array_fill(0, $n, 0.0);
         if (!$lum) for ($i = 0; $i < $n; $i++) $o[$i] = $val($capa->A[$i]);
         else for ($i = 0; $i < $n; $i++) $o[$i] = $val(0.3 * $capa->R[$i] + 0.59 * $capa->G[$i] + 0.11 * $capa->B[$i] + (1.0 - $capa->A[$i]) * $f);
@@ -1418,7 +1431,8 @@ final class Interp {
         if ($inv === null) return;
         // si a cada píxel le tocan ocho muestras o más por lado, de un JPEG basta la media de cada bloque
         $this->pdf->octavo = $W * $H > 4000000 && (abs($inv[0]) + abs($inv[2])) * $W >= 8.0 && (abs($inv[1]) + abs($inv[3])) * $H >= 8.0;
-        try { $i = Imagen::crear($this->pdf, $im, $this->dicCs()); } finally { $this->pdf->octavo = false; }
+        $this->pdf->destino = [1.0 / max(1e-9, abs($inv[0]) + abs($inv[2])), 1.0 / max(1e-9, abs($inv[1]) + abs($inv[3]))];
+        try { $i = Imagen::crear($this->pdf, $im, $this->dicCs()); } finally { $this->pdf->octavo = false; $this->pdf->destino = null; }
         $L = $this->L;
         $st = $this->st;
         $tinta = null;

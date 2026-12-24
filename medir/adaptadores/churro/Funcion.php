@@ -60,7 +60,8 @@ final class Funcion {
             case 4:
                 $nout = intdiv(count($ran), 2);
                 $cuerpo = $pdf->decodificar($f);
-                $fn = self::compilar($cuerpo, $nin, $nout);
+                try { $fn = self::compilar($cuerpo, $nin, $nout); }
+                catch (RuntimeException) { $fn = self::interprete(self::leer($cuerpo), $nout); }    // la altura de la pila depende de los datos
                 return [function (array $in) use ($fn, $dom, $ran, $nin, $nout) {
                     for ($i = 0; $i < $nin; $i++) $in[$i] = min(max($in[$i], $dom[2 * $i]), $dom[2 * $i + 1]);
                     $o = $fn(...$in);
@@ -133,6 +134,52 @@ final class Funcion {
         }
         $raiz = $pila[0][0] ?? [];
         return is_array($raiz) ? $raiz : [];
+    }
+
+    /** Lo que no se puede compilar porque la pila no mide siempre lo mismo se ejecuta orden a orden. */
+    private static function interprete(array $cod, int $nout): callable {
+        $corre = function (array $cod, array &$p) use (&$corre): void {
+            foreach ($cod as $i => $t) {
+                if (is_array($t)) continue;
+                if (is_numeric($t)) { $p[] = (float)$t; continue; }
+                if ($t === 'if') { if (array_pop($p)) $corre($cod[$i - 1], $p); continue; }
+                if ($t === 'ifelse') { $corre($cod[array_pop($p) ? $i - 2 : $i - 1], $p); continue; }
+                $n = count($p);
+                switch ($t) {
+                    case 'true': $p[] = true; continue 2;
+                    case 'false': $p[] = false; continue 2;
+                    case 'pop': array_pop($p); continue 2;
+                    case 'dup': $p[] = $p[$n - 1] ?? 0.0; continue 2;
+                    case 'copy': $k = (int)array_pop($p); if ($k > 0) array_push($p, ...array_slice($p, -$k)); continue 2;
+                    case 'index': $k = (int)array_pop($p); $p[] = $p[$n - 2 - $k] ?? 0.0; continue 2;
+                    case 'roll':
+                        $j = (int)array_pop($p); $k = (int)array_pop($p);
+                        if ($k > 0 && $k <= count($p)) { $x = array_splice($p, -$k); $j = (($j % $k) + $k) % $k; array_push($p, ...array_slice($x, $k - $j), ...array_slice($x, 0, $k - $j)); }
+                        continue 2;
+                }
+                $b = array_pop($p) ?? 0.0;
+                $r = match ($t) {
+                    'neg' => -$b, 'abs' => abs($b), 'sqrt' => sqrt(max(0, $b)), 'floor' => floor($b), 'ceiling' => ceil($b), 'round' => floor($b + 0.5),
+                    'cvi', 'truncate' => (float)(int)$b, 'cvr' => (float)$b, 'ln' => log(max(1e-300, $b)), 'log' => log10(max(1e-300, $b)),
+                    'sin' => sin(deg2rad($b)), 'cos' => cos(deg2rad($b)), 'not' => is_bool($b) ? !$b : ~(int)$b, default => null };
+                if ($r !== null) { $p[] = $r; continue; }
+                $a = array_pop($p) ?? 0.0;
+                if ($t === 'exch') { $p[] = $b; $p[] = $a; continue; }
+                $p[] = match ($t) {
+                    'add' => $a + $b, 'sub' => $a - $b, 'mul' => $a * $b, 'div' => $b == 0 ? 0.0 : $a / $b, 'exp' => $a ** $b,
+                    'idiv' => (int)$b === 0 ? 0 : intdiv((int)$a, (int)$b), 'mod' => (int)$b === 0 ? 0 : (int)$a % (int)$b,
+                    'atan' => fmod(rad2deg(atan2($a, $b)) + 360.0, 360.0),
+                    'eq' => $a == $b, 'ne' => $a != $b, 'gt' => $a > $b, 'ge' => $a >= $b, 'lt' => $a < $b, 'le' => $a <= $b,
+                    'and' => is_bool($a) ? $a && $b : (int)$a & (int)$b, 'or' => is_bool($a) ? $a || $b : (int)$a | (int)$b, 'xor' => is_bool($a) ? $a xor $b : (int)$a ^ (int)$b,
+                    'bitshift' => $b >= 0 ? (int)$a << min(63, (int)$b) : (int)$a >> min(63, -(int)$b),
+                    default => throw new RuntimeException("operador PostScript desconocido: $t") };
+            }
+        };
+        return function (...$in) use ($cod, $nout, $corre): array {
+            $p = $in;
+            $corre($cod, $p);
+            return array_map('floatval', array_pad(array_slice($p, -$nout), -$nout, 0.0));
+        };
     }
 
     public static function compilar(string $texto, int $nin, int $nout): callable {

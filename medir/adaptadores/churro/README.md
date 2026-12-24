@@ -17,7 +17,7 @@ Se registra en `arena.py` si hay `php` en el PATH; no hay nada que compilar ante
 
 Desde la versión 2, «con chocolate», lo pesado no lo hace PHP directamente, sino **Bloste**, su motor nativo. En un Mac con Apple Silicon, Churro:
 
-1. compila `Inflado.masa` y `Bloste.masa` (un C pequeño) y las funciones PostScript del PDF a **código ARM64**, con un compilador
+1. compila `Inflado.masa`, `Bloste.masa` y, si hay JPEG 2000, `Jpx.masa` (un C pequeño) y las funciones PostScript del PDF a **código ARM64**, con un compilador
    escrito en PHP (`Masa.php`);
 2. escribe con él un **ejecutable Mach-O temporal**, con su firma ad hoc hecha también en PHP (`Maquina.php`), en el
    directorio temporal del sistema;
@@ -35,8 +35,9 @@ la misma conformidad (68/68). Si el proceso nativo cae a mitad de una página, l
 | Fichero | Qué resuelve |
 |---|---|
 | `churro.php` | El adaptador, con el protocolo de `comun.h` |
-| `Pdf.php` | Xref clásica y por streams, object streams, Flate en streaming, árbol de páginas sin recursión y con control de ciclos |
-| `Filtros.php`, `Jpeg.php`, `Cifrado.php` | LZW, ASCII85, ASCIIHex, RunLength, CCITT G3 y G4; JPEG secuencial y progresivo; RC4 y AES-128 con la contraseña vacía |
+| `Pdf.php` | Xref clásica y por streams (y, si no sirve, se rehace recorriendo el fichero), object streams, Flate en streaming, árbol de páginas sin recursión y con control de ciclos |
+| `Filtros.php`, `Jpeg.php`, `Cifrado.php` | LZW, ASCII85, ASCIIHex, RunLength, CCITT G3 y G4; JPEG secuencial y progresivo; RC4, AES-128 y AES-256 con la contraseña vacía |
+| `Jpx.php`, `Jpx.masa`, `JpxPuro.php` | JPEG 2000 (T.800): cajas, paquetes y todas las progresiones en PHP; planos de bits, wavelet y color en Bloste, repartidos entre núcleos, o las mismas cuentas en PHP. Solo decodifica las resoluciones que se van a ver |
 | `Jbig2.php` | JBIG2 (T.88) entero: regiones genéricas, de refinamiento, de texto y de semitonos; aritmético, Huffman y MMR |
 | `Interp.php` | Estado gráfico, grupos (aislados o no, knockout), fusiones, máscaras, recortes, formularios, anotaciones, sombreados |
 | `Raster.php` | Rasterizador en PHP: cobertura por área con signo, trazos, uniones, remates y guiones |
@@ -87,9 +88,11 @@ al azar.
 
 ## Qué no hace
 
-- JPEG 2000 y JPEG aritmético o sin pérdida. Tampoco cifrado AES-256 ni contraseñas.
-- Gestión de color: los perfiles ICC se tratan según su número de componentes.
-- Las fuentes sin incrustar se sustituyen por una del sistema que se les parezca o, si no hay, por la Noto Sans de
+- JPEG aritmético o sin pérdida, ni `/BrotliDecode` (su diccionario pesa 122 KB). Tampoco abre lo que pide contraseña.
+- Gestión de color: los perfiles ICC se tratan según su número de componentes. El CMYK sin perfil se pasa a pantalla
+  mezclando los 16 colores que dan las cuatro tintas al superponerse (ecuaciones de Neugebauer, con los valores SWOP que
+  usan también Xpdf, Poppler y MuPDF), sin ganancia de punto.
+- Las fuentes sin incrustar se sustituyen por la del sistema que se llame igual, por una que se les parezca o, si no hay, por la Noto Sans de
   `fuentes/`. No ejecuta el hinting de TrueType.
 
 ## Para depurar

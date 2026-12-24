@@ -42,6 +42,10 @@ final class EspacioColor {
                 $alt = $pdf->get($f, 'Alternate');
                 if (is_array($alt)) { $a = self::crear($pdf, $alt, $res, $prof + 1); if ($a->t === 'Lab' && $a->n === $n) return $a; }
                 return self::porComponentes($n);
+            case 'CalRGB':
+                $d = $pdf->res($v[1] ?? null);
+                $lee = fn(string $k, array $def) => count($x = array_map(fn($x) => (float)$pdf->res($x), (array)$pdf->get($d, $k, $def))) === count($def) ? $x : $def;
+                return new self('Cal', 3, null, [$lee('WhitePoint', [0.9505, 1.0, 1.089]), $lee('Gamma', [1.0, 1.0, 1.0]), $lee('Matrix', [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0])]);
             case 'Lab':
                 $d = $pdf->res($v[1] ?? null);
                 $w = array_map(fn($x) => (float)$pdf->res($x), $pdf->get($d, 'WhitePoint', [0.9505, 1.0, 1.089]));
@@ -97,19 +101,49 @@ final class EspacioColor {
             case 'Gray': $g = self::u($c[0] ?? 0.0); return [$g, $g, $g];
             case 'RGB': return [self::u($c[0] ?? 0.0), self::u($c[1] ?? 0.0), self::u($c[2] ?? 0.0)];
             case 'CMYK':
-                $k = self::u($c[3] ?? 0.0);
-                return [1.0 - min(1.0, self::u($c[0] ?? 0.0) + $k), 1.0 - min(1.0, self::u($c[1] ?? 0.0) + $k), 1.0 - min(1.0, self::u($c[2] ?? 0.0) + $k)];
+                return self::tintas(self::u($c[0] ?? 0.0), self::u($c[1] ?? 0.0), self::u($c[2] ?? 0.0), self::u($c[3] ?? 0.0));
             case 'Indexed':
                 $i = max(0, min($this->max, (int)floor(($c[0] ?? 0.0) + 0.5)));
                 return $this->dato[$i] ?? [0.0, 0.0, 0.0];
             case 'Tinta':
                 return $this->base->rgb(($this->dato[0])(array_map('floatval', array_pad(array_slice($c, 0, $this->n), $this->n, 0.0))));
             case 'Lab': return $this->lab($c);
+            case 'Cal': return $this->cal($c);
         }
         return [0.0, 0.0, 0.0];
     }
 
+    /**
+     * CMYK sin perfil, como sale de una imprenta (ecuaciones de Neugebauer): las 16 maneras de superponer las cuatro tintas,
+     * cada una con la parte del papel que le toca (Demichel). La resta de ISO 32000-1, 10.3.5, da cianes y negros que ninguna
+     * tinta tiene. Los 16 colores son los de la norma SWOP en sRGB, los mismos números que usan Xpdf, Poppler y MuPDF.
+     */
+    private const TINTAS = [[255, 255, 255], [35, 31, 32], [255, 242, 0], [28, 26, 0], [236, 0, 140], [36, 0, 0], [237, 28, 36], [34, 0, 0],
+        [0, 173, 239], [0, 15, 36], [0, 166, 80], [0, 19, 0], [46, 49, 146], [0, 0, 2], [54, 54, 57], [0, 0, 0]];
+
+    private static function tintas(float $c, float $m, float $y, float $k): array {
+        $r = $g = $b = 0.0;
+        foreach (self::TINTAS as $i => [$ri, $gi, $bi]) {
+            $w = ($i & 8 ? $c : 1.0 - $c) * ($i & 4 ? $m : 1.0 - $m) * ($i & 2 ? $y : 1.0 - $y) * ($i & 1 ? $k : 1.0 - $k);
+            if ($w > 0.0) { $r += $w * $ri; $g += $w * $gi; $b += $w * $bi; }
+        }
+        return [min(1.0, $r / 255.0), min(1.0, $g / 255.0), min(1.0, $b / 255.0)];
+    }
+
     private static function u(float $v): float { return $v < 0.0 ? 0.0 : ($v > 1.0 ? 1.0 : $v); }
+
+    private function cal(array $c): array {
+        [$w, $g, $m] = $this->dato;
+        $a = self::u($c[0] ?? 0.0) ** $g[0]; $b = self::u($c[1] ?? 0.0) ** $g[1]; $d = self::u($c[2] ?? 0.0) ** $g[2];
+        return self::srgb(0.95047 / max(1e-6, $w[0]) * ($m[0] * $a + $m[3] * $b + $m[6] * $d), $m[1] * $a + $m[4] * $b + $m[7] * $d, 1.08883 / max(1e-6, $w[2]) * ($m[2] * $a + $m[5] * $b + $m[8] * $d));
+    }
+
+    /** De XYZ, con el blanco D65, a sRGB. */
+    private static function srgb(float $X, float $Y, float $Z): array {
+        $f = fn(float $v) => self::u($v <= 0.0031308 ? 12.92 * $v : 1.055 * $v ** (1 / 2.4) - 0.055);
+        return [$f(3.2404542 * $X - 1.5371385 * $Y - 0.4985314 * $Z), $f(-0.9692660 * $X + 1.8760108 * $Y + 0.0415560 * $Z),
+            $f(0.0556434 * $X - 0.2040259 * $Y + 1.0572252 * $Z)];
+    }
 
     private function lab(array $c): array {
         [$w, $r] = $this->dato;
@@ -119,9 +153,7 @@ final class EspacioColor {
         $g = fn(float $x) => $x >= 6 / 29 ? $x ** 3 : 108 / 841 * ($x - 4 / 29);
         // adaptación de von Kries al blanco D65 de sRGB: basta con usar la proporción respecto al blanco
         $X = 0.95047 * $g($m + $a / 500); $Y = $g($m); $Z = 1.08883 * $g($m - $b / 200);
-        $f = fn(float $v) => self::u($v <= 0.0031308 ? 12.92 * $v : 1.055 * $v ** (1 / 2.4) - 0.055);
-        return [$f(3.2404542 * $X - 1.5371385 * $Y - 0.4985314 * $Z), $f(-0.9692660 * $X + 1.8760108 * $Y + 0.0415560 * $Z),
-            $f(0.0556434 * $X - 0.2040259 * $Y + 1.0572252 * $Z)];
+        return self::srgb($X, $Y, $Z);
     }
 
     /** Muestras de una imagen (bytes ya desempaquetados o cadena de 8 bits) a una cadena RGB, con su /Decode. */

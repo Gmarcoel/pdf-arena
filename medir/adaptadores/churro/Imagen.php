@@ -51,6 +51,8 @@ final class Imagen {
         if (!in_array($bpc, [1, 2, 4, 8, 16], true)) $bpc = 8;
         $cs = $cv !== null ? EspacioColor::crear($pdf, $cv, $csRes) : EspacioColor::porComponentes($jpeg[2] ?? 1);
         if ($jpeg !== null && $cs->n !== $jpeg[2]) $cs = EspacioColor::porComponentes($jpeg[2]);
+        if ($cv === null && ($jpeg[6] ?? 0) === 18 && $jpeg[2] === 3) $datos = self::deYcc($datos);
+        if (isset($jpeg[5])) { $o->alfa = $jpeg[5]; $o->AW = $W; $o->AH = $H; }
         $nc = max(1, $cs->n);
         $def = $cs->decode($bpc);
         if ($dec === null || count($dec) < 2 * $nc) $dec = $def;
@@ -58,8 +60,22 @@ final class Imagen {
         $clave = $soloGris ? null : $pdf->res($d['Mask'] ?? null);
         $rangos = is_array($clave) && count($clave) >= 2 * $nc ? array_map(fn($v) => (int)$pdf->res($v), $clave) : null;
         $directo = $bpc === 8 && $dec === $def && $rangos === null;
-        $falta = str_repeat("\0", $fila);
         $rgb = []; $alfa = [];
+        if ($nc === 1 && $bpc <= 8 && $rangos === null && !($directo && $soloGris && $cs->t === 'Gray')) {
+            // de un componente: una tabla con lo que da cada byte entero
+            $mk = (1 << $bpc) - 1; $q = $cs->convertir(range(0, $mk), $dec, $bpc); $una = [];
+            for ($i = 0; $i <= $mk; $i++) $una[] = $soloGris ? chr((int)(0.3 * ord($q[3 * $i]) + 0.59 * ord($q[3 * $i + 1]) + 0.11 * ord($q[3 * $i + 2]) + 0.5)) : substr($q, 3 * $i, 3);
+            $t = [];
+            for ($i = 0; $i < 256; $i++) { $z = ''; for ($k = 8 - $bpc; $k >= 0; $k -= $bpc) $z .= $una[($i >> $k) & $mk]; $t[chr($i)] = $z; }
+            $largo = $W * ($soloGris ? 1 : 3);
+            for ($y = 0, $ant = null, $z = ''; $y < $H; $y++) {
+                $r = str_pad(substr($datos, $y * $fila, $fila), $fila, "\0");
+                if ($r !== $ant) { $z = substr(strtr($r, $t), 0, $largo); $ant = $r; }
+                $rgb[] = $z;
+            }
+            $o->rgb = implode('', $rgb);
+            return self::conMascara($pdf, $o, $d, $clave, $soloGris || $prof > 0);
+        }
         for ($y = 0; $y < $H; $y++) {
             $r = str_pad(substr($datos, $y * $fila, $fila), $fila, "\0");
             if ($directo && $cs->t === 'RGB') { $rgb[] = $r; continue; }
@@ -85,10 +101,31 @@ final class Imagen {
         }
         $o->rgb = implode('', $rgb);
         if ($alfa) { $o->alfa = implode('', $alfa); $o->AW = $W; $o->AH = $H; }
-        if ($soloGris || $prof > 0) return $o;
+        return self::conMascara($pdf, $o, $d, $clave, $soloGris || $prof > 0);
+    }
+
+    /** sYCC, uno de los espacios que puede declarar un JPEG 2000. */
+    private static function deYcc(string $s): string {
+        $o = '';
+        foreach (str_split($s, 30000) as $t) {
+            $v = array_values(unpack('C*', $t)); $q = [];
+            for ($i = 0, $n = count($v) - 2; $i < $n; $i += 3) {
+                [$y, $b, $r] = [$v[$i], $v[$i + 1] - 128, $v[$i + 2] - 128];
+                foreach ([$y + 1.402 * $r, $y - 0.344136 * $b - 0.714136 * $r, $y + 1.772 * $b] as $x) $q[] = (int)max(0, min(255, $x + 0.5));
+            }
+            $o .= pack('C*', ...$q);
+        }
+        return $o;
+    }
+
+    private static function conMascara(Pdf $pdf, self $o, array $d, mixed $clave, bool $esMascara): self {
+        if ($esMascara) return $o;
         $sm = $pdf->res($d['SMask'] ?? null);
         if ($sm instanceof Stm) {
             $m = self::crear($pdf, $sm, [], true, 1);
+            $o->alfa = $m->rgb; $o->AW = $m->W; $o->AH = $m->H;
+        } elseif ($clave instanceof Stm && $pdf->res($clave->d['ImageMask'] ?? null) !== true && isset($clave->d['ColorSpace'])) {
+            $m = self::crear($pdf, $clave, [], true, 1);          // no es una plantilla sino una imagen en gris: vale como /SMask
             $o->alfa = $m->rgb; $o->AW = $m->W; $o->AH = $m->H;
         } elseif ($clave instanceof Stm) {
             // una máscara explícita se lee como una plantilla: tapa donde la muestra vale 1
