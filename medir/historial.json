@@ -8184,8 +8184,8 @@ null
 ]
 ]
 },
-"49ba1f437aeafc1d7acaba435815f1381b358ecc": {
-"fecha": "2026-12-25T15:12:03+01:00",
+"0c383a5de16b1f3819777d7fcf1c2bba92e321dc": {
+"fecha": "2026-12-25T15:00:16+01:00",
 "notas": [
 [
 "pdfium",
@@ -8354,8 +8354,8 @@ null
 ],
 [
 "solstice",
-"Solstice 0.2.5",
-0.9515
+"Solstice 0.2.6",
+0.9913
 ],
 [
 "corchete",
@@ -8399,8 +8399,8 @@ null
 ]
 ]
 },
-"3f92b79041c6a0beaed4e5c8a9d63e6e450b6845": {
-"fecha": "2026-12-25T15:12:07+01:00",
+"1e7c92f0bbe8b2baf2ee204d22e907e50442772a": {
+"fecha": "2026-12-25T15:53:02+01:00",
 "notas": [
 [
 "pdfium",
@@ -8569,8 +8569,8 @@ null
 ],
 [
 "solstice",
-"Solstice 0.2.5",
-0.9638
+"Solstice 0.2.6",
+0.9913
 ],
 [
 "corchete",

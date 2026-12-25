@@ -287,7 +287,7 @@ window.ARENA_INTERACTIVIDAD = {
   },
   {
    "id": "cobolpdf",
-   "nombre": "COBOL PDF 0.6.1",
+   "nombre": "COBOL PDF 0.6.2",
    "nota": "motor propio en COBOL",
    "autor": "ddmr2811",
    "emoji": null
@@ -1200,21 +1200,21 @@ window.ARENA_INTERACTIVIDAD = {
    }
   },
   "cobolpdf": {
-   "inter": 0.8487,
+   "inter": 0.8427,
    "ms": {
-    "scroll": 2.83,
-    "salto": 5.0,
-    "zoom": 16.39,
-    "gigante": 1901.43
+    "scroll": 3.0,
+    "salto": 5.46,
+    "zoom": 16.06,
+    "gigante": 1990.63
    },
    "notas": {
-    "scroll": 0.8922,
+    "scroll": 0.874,
     "salto": 1.0,
-    "zoom": 0.9747,
-    "gigante": 0.528
+    "zoom": 0.9805,
+    "gigante": 0.5163
    },
-   "abrir": 12.04,
-   "zoom1000": 5.0,
+   "abrir": 11.96,
+   "zoom1000": 5.46,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",
