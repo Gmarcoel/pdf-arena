@@ -625,7 +625,7 @@
       parrocha: "v0.1.13（PR #75）扛住 当时的 74 个用例中的 68 个和模糊测试（150/150，在 ASan 和 UBSan 下也一样），并修好了 v0.1.12 倒下的三个：jpx_componente_vacio、funciones_lista 和 union_enorme。它倒在从它的审查中得出的四个用例上：如果 /Contents 的第一个流膨胀超过 64 倍，就写到自己的内存之外（inflado_doble）；/Resources 藏在 50 个引用之后就中止（recursos_cadena）；在 ASan 下，还会读取已释放的内存（bbox_referencias）和栈之外的内存（dominio_ancho）。它在 trailer_miles 和 glifo_compuesto 上卡死。",
       boquitapdf: "v3.2.1（PR #69）扛住 当时的 74 个用例中的 70 个，fuzzing 150/150，开着 ASan 和 UBSan 也一样。v3.2.0 倒下的五个用例都修好了：cff_indice_desordenado、malla_fila_enorme、ps4_cuadrados、ccitt_tramos_cero 和 guion_lejano。只在代码里读到、没有用例的：复合字形和字体子程序的工作量没有上限，4 型函数的嵌套花括号没有深度限制。另外在 capas_ciclo 和 trailer_miles 上卡死。另外在 guion_nulo 上耗尽内存。另外在 glifo_compuesto 上卡死。",
       bloodpdf: "扛住 当时的 74 个用例中的 70 个和模糊测试（150/150）。遇到以自身为基础的颜色空间和 JBIG2（indexed_ciclo、jbig2_ciclo），以及用自己填充自己的平铺图案（patron_propio），会撑爆栈；遇到调用自己两次的 Form（form_doble）会卡死，因为它只按深度截断。",
-      cobolpdf: "v0.6.0（PR #87）撑住 当时的 74 个用例中的 73 个以及模糊测试（150/150）；v0.4.0 是 68 个。只倒在 indexed_hival：读到调色板之外。审查时发现、尚无专门用例：Form 里连续裁剪、内容流又超过 4 MB 时，会读到遮罩表之外（aplazados.cpy）。",
+      cobolpdf: "v0.6.1（PR #93）扛住了全部 120 个用例和模糊测试（150/150）；修好了 v0.6.0 唯一剩下的 indexed_hival。它每次画的不一定相同：“真实 PDF”里有一页，每 1000 次大约有 7 次会丢掉渐变。",
       h1st0ry: "v0.1.5（PR #92）扛住了全部 120 个用例和模糊测试（150/150）。审查中确认：成千上万条重复的极粗线条配上极小的虚线会让它卡死（stroke.rs）；v0.1.2 就已经会为每条超长细线预留整页大小的网格（exec.rs，未确认）。",
       teseo: "引擎 3e96b46（PR #70）当时的 74 个用例全部扛住，fuzzing 150/150，在 diccionario_ancho 上也不再卡死。只在代码里读到、没有用例的：JBIG2 的工作量上限是按图像算的，不是按页面算的，所以一连串巨大的图像会累加起来。",
       gopdf: "v0.1.5（PR #85）扛住了全部 当时的 74 个用例和 fuzzing（150/150）：让 v0.1.2 倒下的四个（malla_fila_enorme、capas_ciclo、trailer_miles 和 form_doble）都修好了。审查中发现、尚无专门用例：范围达数十亿的 /ToUnicode 或 /W 会让它陷入循环；/BBox 极大的平铺图案会使单元计数溢出；含数千分量和图块的 JPEG 2000 会无上限地占用内存；从负对象号开始的索引会以 panic 收场。",
