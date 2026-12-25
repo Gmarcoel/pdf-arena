@@ -73,7 +73,17 @@
       <div class="kick"><span class="pill" title="seed 525608750 · 992/1008 px side"><i></i>Round of December 25, 2026</span></div>
       <h1>KriptaPDF wins the round with <b>99.8%</b></h1>
       <p class="lede"><strong>We came here to see whose reader is bigger.</strong> We write perfectly valid ISO 32000 PDFs designed to torture viewers: a million pages, an image of more than 2³¹ pixels, Mandelbrot in PostScript, a page 381 km wide. Whoever cannot render them is not worthy of the competition.</p>
-      <p class="golpe">The best reader that ships in a browser scores <b>53%</b>; 25 arena readers beat it.</p>
+      <div class="golpe">
+        <p class="golpe-h"><span>The browsers' readers, in the arena</span><span class="marca"><i aria-hidden="true"></i>KriptaPDF, the arena's number one</span></p>
+        <div class="golpe-n"><button type="button" class="nv top" data-id="pdfkit">
+          <span class="nb">Safari</span><b class="nn">53.4%</b>
+          <span class="nm"><span>PDFKit macOS</span><span>#26 of 41</span></span><i></i></button><button type="button" class="nv" data-id="pdfium">
+          <span class="nb">Chrome · Edge</span><b class="nn">49.2%</b>
+          <span class="nm"><span>PDFium</span><span>#30 of 41</span></span><i></i></button><button type="button" class="nv" data-id="pdfjs">
+          <span class="nb">Firefox</span><b class="nn">42.8%</b>
+          <span class="nm"><span>pdf.js</span><span>#34 of 41</span></span><i></i></button></div>
+        <p class="golpe-t">The best reader that ships in a browser scores <b>53%</b>; 25 arena readers beat it.</p>
+      </div>
       <div class="cta"><a class="btn pri" href="#clasificacion">See the leaderboard</a><a class="btn" href="#participa">Enter my reader</a></div>
       <div class="stats">
         <div><b>41</b><span>readers measured</span></div>
@@ -81,7 +91,9 @@
         <div><b>7</b><span>scoring axes</span></div>
         <div><b>90&nbsp;s</b><span>per session, not a second more</span></div>
       </div>
-      <p class="contador">Reviewing the readers and building the arena has cost us <b>106</b> million fresh tokens (2,757 million counting the cache).</p>
+      <div class="contador" id="contador"><b class="ct-n"><span data-hasta="105.6">0.0</span>&nbsp;M</b>
+        <span class="ct-t">fresh tokens spent reviewing the readers and building the arena</span>
+        <span class="ct-s">2,757 million counting the cache · since December 15, 2026</span></div>
     </div>
   </div>
 </section>

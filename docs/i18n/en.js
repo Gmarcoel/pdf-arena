@@ -492,7 +492,7 @@
     fichaReproducirTexto: semilla => `With the seed it was measured with (${semilla}). The times will depend on your machine; the drawings won't.`,
     comoSeMide: 'How it\'s measured',
     fichaHistorial: 'Its score, version by version',
-    fichaHistorialNota: "Every score is recomputed with today's rules from what was measured back then. Changes to the arena move it too: seeds, everyday pages and new loose figures.",
+    fichaHistorialNota: "Each dot is a measurement, and the big ones, a new version. Every score is recomputed with today's rules from what was measured back then. Changes to the arena move it too: seeds, everyday pages and new loose figures.",
     mapaDif: dif => `Where it strays from the answer (mean difference ${dif})`,
     estColumnas: 'Which cases to show',
     estSoloFallos: (n, tot) => `The ${n} that knock someone down`,
@@ -501,7 +501,13 @@
     confSoloFallos: (n, tot) => `The ${n} that someone fails`,
     confTodas: tot => `All ${tot}`,
     queEsCadaPrueba: 'What each test is',
-    tokensTotal: (nuevos, total) => `Reviewing the readers and building the arena has cost us ${nuevos} million fresh tokens (${total} million counting the cache).`,
+    navsTit: "The browsers' readers, in the arena",
+    navsMarca: n => `${n}, the arena's number one`,
+    millonesCorto: "M",
+    tokensTit: "fresh tokens spent reviewing the readers and building the arena",
+    tokensSub: (total, desde) => `${total} million counting the cache · since ${desde}`,
+    fichaHistorialAria: (de, a, n) => `Its score goes from ${de} to ${a} over ${n} measurements`,
+    fichaHistorialLista: n => `All ${n} measurements, one by one`,
   },
 
   datos: {
