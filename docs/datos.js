@@ -400,7 +400,7 @@ window.ARENA = {
      "pagina": 1,
      "titulo": "Página 1",
      "texto": "Abrir el documento y dibujar la página 1.",
-     "referencia": "img/referencia_fractal_p1.webp"
+     "referencia": "img/referencia_fractal_p1.9a6b1dd2.webp"
     }
    ]
   },
@@ -415,7 +415,7 @@ window.ARENA = {
      "pagina": 1,
      "titulo": "Página 1",
      "texto": "Abrir el documento y dibujar la página 1.",
-     "referencia": "img/referencia_gigapixel_p1.webp"
+     "referencia": "img/referencia_gigapixel_p1.224bb3b5.webp"
     }
    ]
   },
@@ -460,21 +460,21 @@ window.ARENA = {
      "pagina": 1,
      "titulo": "Página 1",
      "texto": "Abrir el documento y dibujar la página 1.",
-     "referencia": "img/referencia_infinito_p1.webp"
+     "referencia": "img/referencia_infinito_p1.9167c185.webp"
     },
     {
      "id": "aleatoria",
      "pagina": 982335,
      "titulo": "Página 982.335",
      "texto": "Abrir el documento y saltar directamente a una página lejana, sacada al azar una vez, sin pasar por la primera.",
-     "referencia": "img/referencia_infinito_p982335.webp"
+     "referencia": "img/referencia_infinito_p982335.5b74caf0.webp"
     },
     {
      "id": "honda",
      "pagina": 999999,
      "titulo": "Página 999.999",
      "texto": "Abrir el documento y saltar directamente a la página que está en lo más hondo del árbol de páginas.",
-     "referencia": "img/referencia_infinito_p999999.webp"
+     "referencia": "img/referencia_infinito_p999999.7ab857e8.webp"
     }
    ]
   },
@@ -489,14 +489,14 @@ window.ARENA = {
      "pagina": 1,
      "titulo": "Página 1",
      "texto": "Abrir el documento y dibujar la página 1.",
-     "referencia": "img/referencia_babel_p1.webp"
+     "referencia": "img/referencia_babel_p1.eb9dc5d6.webp"
     },
     {
      "id": "zoom",
      "pagina": 2,
      "titulo": "Página 2 (× 10^20)",
      "texto": "La página 2 es la primera ampliada 10^20 veces sobre su centro.",
-     "referencia": "img/referencia_babel_p2.webp"
+     "referencia": "img/referencia_babel_p2.e568bd6c.webp"
     }
    ]
   },
@@ -511,7 +511,7 @@ window.ARENA = {
      "pagina": 1,
      "titulo": "Página 1",
      "texto": "Abrir el documento y dibujar la página 1.",
-     "referencia": "img/referencia_oraculo_p1.webp"
+     "referencia": "img/referencia_oraculo_p1.b0fa4460.webp"
     }
    ]
   },
@@ -526,7 +526,7 @@ window.ARENA = {
      "pagina": 1,
      "titulo": "Página 1",
      "texto": "Abrir el documento y dibujar la página 1.",
-     "referencia": "img/referencia_firmamento_p1.webp"
+     "referencia": "img/referencia_firmamento_p1.73a5b16d.webp"
     }
    ]
   },
@@ -541,7 +541,7 @@ window.ARENA = {
      "pagina": 1,
      "titulo": "Página 1",
      "texto": "Abrir el documento y dibujar la página 1.",
-     "referencia": "img/referencia_enigma_p1.webp"
+     "referencia": "img/referencia_enigma_p1.40bc60ac.webp"
     }
    ]
   },
@@ -556,7 +556,7 @@ window.ARENA = {
      "pagina": 1,
      "titulo": "Página 1",
      "texto": "Abrir el documento y dibujar la página 1.",
-     "referencia": "img/referencia_guiones_p1.webp"
+     "referencia": "img/referencia_guiones_p1.acc4d147.webp"
     }
    ]
   },
@@ -571,7 +571,7 @@ window.ARENA = {
      "pagina": 1,
      "titulo": "Página 1",
      "texto": "Abrir el documento y dibujar la página 1.",
-     "referencia": "img/referencia_ovillo_p1.webp"
+     "referencia": "img/referencia_ovillo_p1.a0077dab.webp"
     }
    ]
   },
@@ -586,7 +586,7 @@ window.ARENA = {
      "pagina": 1,
      "titulo": "Página 1",
      "texto": "Abrir el documento y dibujar la página 1.",
-     "referencia": "img/referencia_cebolla_p1.webp"
+     "referencia": "img/referencia_cebolla_p1.368a70a3.webp"
     }
    ]
   },
@@ -601,7 +601,7 @@ window.ARENA = {
      "pagina": 1,
      "titulo": "Página 1",
      "texto": "Abrir el documento y dibujar la página 1.",
-     "referencia": "img/referencia_helipuerto_p1.webp"
+     "referencia": "img/referencia_helipuerto_p1.f502b687.webp"
     }
    ]
   }
@@ -635,7 +635,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 46.685,
-   "imagen": "img/pdfium_gigapixel_p1.webp"
+   "imagen": "img/pdfium_gigapixel_p1.1c20e5fe.webp",
+   "mapa_dif": "img/dif/pdfium_gigapixel_p1_s525608750.7105be3f.webp"
   },
   "pdfium:abismo:portada": {
    "clase": "limite",
@@ -665,7 +666,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/pdfium_malla_p1.webp"
+   "imagen": "img/pdfium_malla_p1.bed3e8d6.webp"
   },
   "pdfium:infinito:portada": {
    "clase": "ok",
@@ -680,7 +681,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 14.128,
-   "imagen": "img/pdfium_infinito_p1.webp"
+   "imagen": "img/pdfium_infinito_p1.d987c967.webp",
+   "mapa_dif": "img/dif/pdfium_infinito_p1_s525608750.c8f1e5ce.webp"
   },
   "pdfium:babel:portada": {
    "clase": "limite",
@@ -755,7 +757,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 51.241,
-   "imagen": "img/pdfium_guiones_p1.webp"
+   "imagen": "img/pdfium_guiones_p1.c54d90a5.webp",
+   "mapa_dif": "img/dif/pdfium_guiones_p1_s525608750.204b942e.webp"
   },
   "pdfium:ovillo:portada": {
    "clase": "na",
@@ -770,7 +773,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 44.157,
-   "imagen": "img/pdfium_ovillo_p1.webp"
+   "imagen": "img/pdfium_ovillo_p1.8c45da3f.webp",
+   "mapa_dif": "img/dif/pdfium_ovillo_p1_s525608750.2816faef.webp"
   },
   "pdfium:cebolla:portada": {
    "clase": "na",
@@ -800,7 +804,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 2.964,
-   "imagen": "img/pdfium_helipuerto_p1.webp"
+   "imagen": "img/pdfium_helipuerto_p1.62ff3b3b.webp",
+   "mapa_dif": "img/dif/pdfium_helipuerto_p1_s525608750.7982b44e.webp"
   },
   "pdfium:infinito:aleatoria": {
    "clase": "na",
@@ -845,7 +850,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 109.419,
-   "imagen": "img/pdfium_babel_p2.webp"
+   "imagen": "img/pdfium_babel_p2.d05a3151.webp",
+   "mapa_dif": "img/dif/pdfium_babel_p2_s525608750.71a9e1fa.webp"
   },
   "mupdf:fractal:portada": {
    "clase": "limite",
@@ -875,7 +881,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 2.087,
-   "imagen": "img/mupdf_gigapixel_p1.webp"
+   "imagen": "img/mupdf_gigapixel_p1.40518a4e.webp",
+   "mapa_dif": "img/dif/mupdf_gigapixel_p1_s525608750.c6a79a7f.webp"
   },
   "mupdf:abismo:portada": {
    "clase": "ok",
@@ -890,7 +897,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/mupdf_abismo_p1.webp"
+   "imagen": "img/mupdf_abismo_p1.78696457.webp"
   },
   "mupdf:malla:portada": {
    "clase": "ok",
@@ -905,7 +912,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/mupdf_malla_p1.webp"
+   "imagen": "img/mupdf_malla_p1.a082f657.webp"
   },
   "mupdf:infinito:portada": {
    "clase": "ok",
@@ -920,7 +927,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 4.364,
-   "imagen": "img/mupdf_infinito_p1.webp"
+   "imagen": "img/mupdf_infinito_p1.ef6a1e79.webp",
+   "mapa_dif": "img/dif/mupdf_infinito_p1_s525608750.0c9c9f87.webp"
   },
   "mupdf:babel:portada": {
    "clase": "limite",
@@ -950,7 +958,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 4.991,
-   "imagen": "img/mupdf_oraculo_p1.webp"
+   "imagen": "img/mupdf_oraculo_p1.017231e8.webp",
+   "mapa_dif": "img/dif/mupdf_oraculo_p1_s525608750.71b3228e.webp"
   },
   "mupdf:firmamento:portada": {
    "clase": "limite",
@@ -995,7 +1004,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 51.456,
-   "imagen": "img/mupdf_guiones_p1.webp"
+   "imagen": "img/mupdf_guiones_p1.88ca226c.webp",
+   "mapa_dif": "img/dif/mupdf_guiones_p1_s525608750.262e97e3.webp"
   },
   "mupdf:ovillo:portada": {
    "clase": "limite",
@@ -1040,7 +1050,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.386,
-   "imagen": "img/mupdf_helipuerto_p1.webp"
+   "imagen": "img/mupdf_helipuerto_p1.6ef3575a.webp",
+   "mapa_dif": "img/dif/mupdf_helipuerto_p1_s525608750.2b67467f.webp"
   },
   "mupdf:infinito:aleatoria": {
    "clase": "limite",
@@ -1130,7 +1141,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/asscii_abismo_p1.webp"
+   "imagen": "img/asscii_abismo_p1.a275f23f.webp"
   },
   "asscii:malla:portada": {
    "clase": "na",
@@ -1190,7 +1201,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 32.212,
-   "imagen": "img/asscii_oraculo_p1.webp"
+   "imagen": "img/asscii_oraculo_p1.f80a4ab0.webp",
+   "mapa_dif": "img/dif/asscii_oraculo_p1_s525608750.8a108f65.webp"
   },
   "asscii:firmamento:portada": {
    "clase": "limite",
@@ -1355,7 +1367,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 2.087,
-   "imagen": "img/sumatrapdf_gigapixel_p1.webp"
+   "imagen": "img/sumatrapdf_gigapixel_p1.40518a4e.webp",
+   "mapa_dif": "img/dif/sumatrapdf_gigapixel_p1_s525608750.c6a79a7f.webp"
   },
   "sumatrapdf:abismo:portada": {
    "clase": "ok",
@@ -1370,7 +1383,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/sumatrapdf_abismo_p1.webp"
+   "imagen": "img/sumatrapdf_abismo_p1.78696457.webp"
   },
   "sumatrapdf:malla:portada": {
    "clase": "ok",
@@ -1385,7 +1398,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/sumatrapdf_malla_p1.webp"
+   "imagen": "img/sumatrapdf_malla_p1.a082f657.webp"
   },
   "sumatrapdf:infinito:portada": {
    "clase": "na",
@@ -1430,7 +1443,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 4.991,
-   "imagen": "img/sumatrapdf_oraculo_p1.webp"
+   "imagen": "img/sumatrapdf_oraculo_p1.017231e8.webp",
+   "mapa_dif": "img/dif/sumatrapdf_oraculo_p1_s525608750.71b3228e.webp"
   },
   "sumatrapdf:firmamento:portada": {
    "clase": "limite",
@@ -1475,7 +1489,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 51.456,
-   "imagen": "img/sumatrapdf_guiones_p1.webp"
+   "imagen": "img/sumatrapdf_guiones_p1.88ca226c.webp",
+   "mapa_dif": "img/dif/sumatrapdf_guiones_p1_s525608750.262e97e3.webp"
   },
   "sumatrapdf:ovillo:portada": {
    "clase": "limite",
@@ -1520,7 +1535,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.386,
-   "imagen": "img/sumatrapdf_helipuerto_p1.webp"
+   "imagen": "img/sumatrapdf_helipuerto_p1.6ef3575a.webp",
+   "mapa_dif": "img/dif/sumatrapdf_helipuerto_p1_s525608750.2b67467f.webp"
   },
   "sumatrapdf:infinito:aleatoria": {
    "clase": "na",
@@ -1625,7 +1641,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/pdfjs_malla_p1.webp"
+   "imagen": "img/pdfjs_malla_p1.203cccac.webp"
   },
   "pdfjs:infinito:portada": {
    "clase": "na",
@@ -1715,7 +1731,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 116.699,
-   "imagen": "img/pdfjs_guiones_p1.webp"
+   "imagen": "img/pdfjs_guiones_p1.826eee3b.webp",
+   "mapa_dif": "img/dif/pdfjs_guiones_p1_s525608750.792c72ea.webp"
   },
   "pdfjs:ovillo:portada": {
    "clase": "limite",
@@ -1835,7 +1852,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.74,
-   "imagen": "img/pdfkit_gigapixel_p1.webp"
+   "imagen": "img/pdfkit_gigapixel_p1.14a6f780.webp",
+   "mapa_dif": "img/dif/pdfkit_gigapixel_p1_s525608750.78539aaa.webp"
   },
   "pdfkit:abismo:portada": {
    "clase": "ok",
@@ -1850,7 +1868,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/pdfkit_abismo_p1.webp"
+   "imagen": "img/pdfkit_abismo_p1.49e1ef25.webp"
   },
   "pdfkit:malla:portada": {
    "clase": "ok",
@@ -1865,7 +1883,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/pdfkit_malla_p1.webp"
+   "imagen": "img/pdfkit_malla_p1.db5351be.webp"
   },
   "pdfkit:infinito:portada": {
    "clase": "ok",
@@ -1880,7 +1898,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 14.536,
-   "imagen": "img/pdfkit_infinito_p1.webp"
+   "imagen": "img/pdfkit_infinito_p1.f8ec8015.webp",
+   "mapa_dif": "img/dif/pdfkit_infinito_p1_s525608750.0de83d76.webp"
   },
   "pdfkit:babel:portada": {
    "clase": "limite",
@@ -1955,7 +1974,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 51.215,
-   "imagen": "img/pdfkit_guiones_p1.webp"
+   "imagen": "img/pdfkit_guiones_p1.4073970e.webp",
+   "mapa_dif": "img/dif/pdfkit_guiones_p1_s525608750.1a501509.webp"
   },
   "pdfkit:ovillo:portada": {
    "clase": "limite",
@@ -1985,7 +2005,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.698,
-   "imagen": "img/pdfkit_cebolla_p1.webp"
+   "imagen": "img/pdfkit_cebolla_p1.f1fbe3a5.webp",
+   "mapa_dif": "img/dif/pdfkit_cebolla_p1_s525608750.81792f59.webp"
   },
   "pdfkit:helipuerto:portada": {
    "clase": "na",
@@ -2000,7 +2021,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.643,
-   "imagen": "img/pdfkit_helipuerto_p1.webp"
+   "imagen": "img/pdfkit_helipuerto_p1.70cc6a7d.webp",
+   "mapa_dif": "img/dif/pdfkit_helipuerto_p1_s525608750.e335da7d.webp"
   },
   "pdfkit:infinito:aleatoria": {
    "clase": "na",
@@ -2045,7 +2067,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 109.315,
-   "imagen": "img/pdfkit_babel_p2.webp"
+   "imagen": "img/pdfkit_babel_p2.b1575bff.webp",
+   "mapa_dif": "img/dif/pdfkit_babel_p2_s525608750.1f64660a.webp"
   },
   "poppler:fractal:portada": {
    "clase": "limite",
@@ -2075,7 +2098,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 46.709,
-   "imagen": "img/poppler_gigapixel_p1.webp"
+   "imagen": "img/poppler_gigapixel_p1.b10759ba.webp",
+   "mapa_dif": "img/dif/poppler_gigapixel_p1_s525608750.5133111b.webp"
   },
   "poppler:abismo:portada": {
    "clase": "ok",
@@ -2090,7 +2114,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/poppler_abismo_p1.webp"
+   "imagen": "img/poppler_abismo_p1.2728e3f1.webp"
   },
   "poppler:malla:portada": {
    "clase": "na",
@@ -2105,7 +2129,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/poppler_malla_p1.webp"
+   "imagen": "img/poppler_malla_p1.09aaac19.webp"
   },
   "poppler:infinito:portada": {
    "clase": "ok",
@@ -2120,7 +2144,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 4.439,
-   "imagen": "img/poppler_infinito_p1.webp"
+   "imagen": "img/poppler_infinito_p1.64c44ce4.webp",
+   "mapa_dif": "img/dif/poppler_infinito_p1_s525608750.3a2baac7.webp"
   },
   "poppler:babel:portada": {
    "clase": "limite",
@@ -2150,7 +2175,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 142.374,
-   "imagen": "img/poppler_oraculo_p1.webp"
+   "imagen": "img/poppler_oraculo_p1.642c0110.webp",
+   "mapa_dif": "img/dif/poppler_oraculo_p1_s525608750.667b12c4.webp"
   },
   "poppler:firmamento:portada": {
    "clase": "na",
@@ -2165,7 +2191,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 196.257,
-   "imagen": "img/poppler_firmamento_p1.webp"
+   "imagen": "img/poppler_firmamento_p1.ce71a8a7.webp",
+   "mapa_dif": "img/dif/poppler_firmamento_p1_s525608750.6532a2ba.webp"
   },
   "poppler:enigma:portada": {
    "clase": "limite",
@@ -2210,7 +2237,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 94.481,
-   "imagen": "img/poppler_ovillo_p1.webp"
+   "imagen": "img/poppler_ovillo_p1.10ac48b8.webp",
+   "mapa_dif": "img/dif/poppler_ovillo_p1_s525608750.0d972cd8.webp"
   },
   "poppler:cebolla:portada": {
    "clase": "limite",
@@ -2240,7 +2268,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.405,
-   "imagen": "img/poppler_helipuerto_p1.webp"
+   "imagen": "img/poppler_helipuerto_p1.4c253559.webp",
+   "mapa_dif": "img/dif/poppler_helipuerto_p1_s525608750.cb770af0.webp"
   },
   "poppler:infinito:aleatoria": {
    "clase": "limite",
@@ -2315,7 +2344,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 3.25,
-   "imagen": "img/ghostscript_gigapixel_p1.webp"
+   "imagen": "img/ghostscript_gigapixel_p1.febe4d1b.webp",
+   "mapa_dif": "img/dif/ghostscript_gigapixel_p1_s525608750.5064119a.webp"
   },
   "ghostscript:abismo:portada": {
    "clase": "limite",
@@ -2360,7 +2390,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 9.773,
-   "imagen": "img/ghostscript_infinito_p1.webp"
+   "imagen": "img/ghostscript_infinito_p1.17dcba91.webp",
+   "mapa_dif": "img/dif/ghostscript_infinito_p1_s525608750.99fdf2dd.webp"
   },
   "ghostscript:babel:portada": {
    "clase": "limite",
@@ -2390,7 +2421,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 142.397,
-   "imagen": "img/ghostscript_oraculo_p1.webp"
+   "imagen": "img/ghostscript_oraculo_p1.5e4b8825.webp",
+   "mapa_dif": "img/dif/ghostscript_oraculo_p1_s525608750.756e4eb1.webp"
   },
   "ghostscript:firmamento:portada": {
    "clase": "na",
@@ -2405,7 +2437,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 196.242,
-   "imagen": "img/ghostscript_firmamento_p1.webp"
+   "imagen": "img/ghostscript_firmamento_p1.bc9ee2db.webp",
+   "mapa_dif": "img/dif/ghostscript_firmamento_p1_s525608750.9c3e7c14.webp"
   },
   "ghostscript:enigma:portada": {
    "clase": "limite",
@@ -2435,7 +2468,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 52.665,
-   "imagen": "img/ghostscript_guiones_p1.webp"
+   "imagen": "img/ghostscript_guiones_p1.fc1dd5e6.webp",
+   "mapa_dif": "img/dif/ghostscript_guiones_p1_s525608750.f16c0817.webp"
   },
   "ghostscript:ovillo:portada": {
    "clase": "limite",
@@ -2555,7 +2589,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.733,
-   "imagen": "img/xpdf_gigapixel_p1.webp"
+   "imagen": "img/xpdf_gigapixel_p1.91623075.webp",
+   "mapa_dif": "img/dif/xpdf_gigapixel_p1_s525608750.040ba127.webp"
   },
   "xpdf:abismo:portada": {
    "clase": "na",
@@ -2630,7 +2665,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 142.35,
-   "imagen": "img/xpdf_oraculo_p1.webp"
+   "imagen": "img/xpdf_oraculo_p1.ae919854.webp",
+   "mapa_dif": "img/dif/xpdf_oraculo_p1_s525608750.55317069.webp"
   },
   "xpdf:firmamento:portada": {
    "clase": "na",
@@ -2645,7 +2681,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 196.242,
-   "imagen": "img/xpdf_firmamento_p1.webp"
+   "imagen": "img/xpdf_firmamento_p1.2c8815d3.webp",
+   "mapa_dif": "img/dif/xpdf_firmamento_p1_s525608750.ac96b0b9.webp"
   },
   "xpdf:enigma:portada": {
    "clase": "limite",
@@ -2675,7 +2712,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 51.886,
-   "imagen": "img/xpdf_guiones_p1.webp"
+   "imagen": "img/xpdf_guiones_p1.ec770e98.webp",
+   "mapa_dif": "img/dif/xpdf_guiones_p1_s525608750.0afc3843.webp"
   },
   "xpdf:ovillo:portada": {
    "clase": "limite",
@@ -2720,7 +2758,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.348,
-   "imagen": "img/xpdf_helipuerto_p1.webp"
+   "imagen": "img/xpdf_helipuerto_p1.84c0a234.webp",
+   "mapa_dif": "img/dif/xpdf_helipuerto_p1_s525608750.6c7acdb9.webp"
   },
   "xpdf:infinito:aleatoria": {
    "clase": "limite",
@@ -2795,7 +2834,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 2.087,
-   "imagen": "img/puntillista_gigapixel_p1.webp"
+   "imagen": "img/puntillista_gigapixel_p1.40518a4e.webp",
+   "mapa_dif": "img/dif/puntillista_gigapixel_p1_s525608750.c6a79a7f.webp"
   },
   "puntillista:abismo:portada": {
    "clase": "ok",
@@ -2810,7 +2850,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/puntillista_abismo_p1.webp"
+   "imagen": "img/puntillista_abismo_p1.78696457.webp"
   },
   "puntillista:malla:portada": {
    "clase": "ok",
@@ -2825,7 +2865,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/puntillista_malla_p1.webp"
+   "imagen": "img/puntillista_malla_p1.a082f657.webp"
   },
   "puntillista:infinito:portada": {
    "clase": "ok",
@@ -2840,7 +2880,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 4.364,
-   "imagen": "img/puntillista_infinito_p1.webp"
+   "imagen": "img/puntillista_infinito_p1.ef6a1e79.webp",
+   "mapa_dif": "img/dif/puntillista_infinito_p1_s525608750.0c9c9f87.webp"
   },
   "puntillista:babel:portada": {
    "clase": "limite",
@@ -2870,7 +2911,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 4.991,
-   "imagen": "img/puntillista_oraculo_p1.webp"
+   "imagen": "img/puntillista_oraculo_p1.017231e8.webp",
+   "mapa_dif": "img/dif/puntillista_oraculo_p1_s525608750.71b3228e.webp"
   },
   "puntillista:firmamento:portada": {
    "clase": "limite",
@@ -2915,7 +2957,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 51.456,
-   "imagen": "img/puntillista_guiones_p1.webp"
+   "imagen": "img/puntillista_guiones_p1.88ca226c.webp",
+   "mapa_dif": "img/dif/puntillista_guiones_p1_s525608750.262e97e3.webp"
   },
   "puntillista:ovillo:portada": {
    "clase": "limite",
@@ -2960,7 +3003,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.386,
-   "imagen": "img/puntillista_helipuerto_p1.webp"
+   "imagen": "img/puntillista_helipuerto_p1.6ef3575a.webp",
+   "mapa_dif": "img/dif/puntillista_helipuerto_p1_s525608750.2b67467f.webp"
   },
   "puntillista:infinito:aleatoria": {
    "clase": "limite",
@@ -3020,7 +3064,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 37.562,
-   "imagen": "img/laminapdf_fractal_p1.webp"
+   "imagen": "img/laminapdf_fractal_p1.dbaae915.webp",
+   "mapa_dif": "img/dif/laminapdf_fractal_p1_s525608750.33360a95.webp"
   },
   "laminapdf:gigapixel:portada": {
    "clase": "ok",
@@ -3035,7 +3080,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 2.237,
-   "imagen": "img/laminapdf_gigapixel_p1.webp"
+   "imagen": "img/laminapdf_gigapixel_p1.e1b392f2.webp",
+   "mapa_dif": "img/dif/laminapdf_gigapixel_p1_s525608750.86d260d5.webp"
   },
   "laminapdf:abismo:portada": {
    "clase": "ok",
@@ -3050,7 +3096,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/laminapdf_abismo_p1.webp"
+   "imagen": "img/laminapdf_abismo_p1.40b6bd02.webp"
   },
   "laminapdf:malla:portada": {
    "clase": "ok",
@@ -3065,7 +3111,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/laminapdf_malla_p1.webp"
+   "imagen": "img/laminapdf_malla_p1.72bb6c41.webp"
   },
   "laminapdf:infinito:portada": {
    "clase": "ok",
@@ -3080,7 +3126,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 13.839,
-   "imagen": "img/laminapdf_infinito_p1.webp"
+   "imagen": "img/laminapdf_infinito_p1.62bf0cdd.webp",
+   "mapa_dif": "img/dif/laminapdf_infinito_p1_s525608750.ed9c5d37.webp"
   },
   "laminapdf:babel:portada": {
    "clase": "ok",
@@ -3095,7 +3142,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 4.539,
-   "imagen": "img/laminapdf_babel_p1.webp"
+   "imagen": "img/laminapdf_babel_p1.c03e085a.webp",
+   "mapa_dif": "img/dif/laminapdf_babel_p1_s525608750.0739aa39.webp"
   },
   "laminapdf:oraculo:portada": {
    "clase": "ok",
@@ -3110,7 +3158,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.576,
-   "imagen": "img/laminapdf_oraculo_p1.webp"
+   "imagen": "img/laminapdf_oraculo_p1.e379160b.webp",
+   "mapa_dif": "img/dif/laminapdf_oraculo_p1_s525608750.5e5fb05d.webp"
   },
   "laminapdf:firmamento:portada": {
    "clase": "ok",
@@ -3125,7 +3174,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.084,
-   "imagen": "img/laminapdf_firmamento_p1.webp"
+   "imagen": "img/laminapdf_firmamento_p1.162e39ca.webp",
+   "mapa_dif": "img/dif/laminapdf_firmamento_p1_s525608750.066a7cce.webp"
   },
   "laminapdf:enigma:portada": {
    "clase": "ok",
@@ -3140,7 +3190,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.058,
-   "imagen": "img/laminapdf_enigma_p1.webp"
+   "imagen": "img/laminapdf_enigma_p1.21fab7fd.webp",
+   "mapa_dif": "img/dif/laminapdf_enigma_p1_s525608750.64263ade.webp"
   },
   "laminapdf:guiones:portada": {
    "clase": "ok",
@@ -3155,7 +3206,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 2.728,
-   "imagen": "img/laminapdf_guiones_p1.webp"
+   "imagen": "img/laminapdf_guiones_p1.f777a81b.webp",
+   "mapa_dif": "img/dif/laminapdf_guiones_p1_s525608750.216a6aeb.webp"
   },
   "laminapdf:ovillo:portada": {
    "clase": "ok",
@@ -3170,7 +3222,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.171,
-   "imagen": "img/laminapdf_ovillo_p1.webp"
+   "imagen": "img/laminapdf_ovillo_p1.20519ceb.webp",
+   "mapa_dif": "img/dif/laminapdf_ovillo_p1_s525608750.48e25ecf.webp"
   },
   "laminapdf:cebolla:portada": {
    "clase": "ok",
@@ -3185,7 +3238,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.914,
-   "imagen": "img/laminapdf_cebolla_p1.webp"
+   "imagen": "img/laminapdf_cebolla_p1.dc79caf6.webp",
+   "mapa_dif": "img/dif/laminapdf_cebolla_p1_s525608750.e7c53e16.webp"
   },
   "laminapdf:helipuerto:portada": {
    "clase": "na",
@@ -3200,7 +3254,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.647,
-   "imagen": "img/laminapdf_helipuerto_p1.webp"
+   "imagen": "img/laminapdf_helipuerto_p1.de9652b8.webp",
+   "mapa_dif": "img/dif/laminapdf_helipuerto_p1_s525608750.53f5b4e1.webp"
   },
   "laminapdf:infinito:aleatoria": {
    "clase": "ok",
@@ -3215,7 +3270,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 20.544,
-   "imagen": "img/laminapdf_infinito_p982335.webp"
+   "imagen": "img/laminapdf_infinito_p982335.0f9502e5.webp",
+   "mapa_dif": "img/dif/laminapdf_infinito_p982335_s525608750.ae525d08.webp"
   },
   "laminapdf:infinito:honda": {
    "clase": "ok",
@@ -3230,7 +3286,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 18.604,
-   "imagen": "img/laminapdf_infinito_p999999.webp"
+   "imagen": "img/laminapdf_infinito_p999999.ebc2401b.webp",
+   "mapa_dif": "img/dif/laminapdf_infinito_p999999_s525608750.677b94f3.webp"
   },
   "laminapdf:babel:zoom": {
    "clase": "ok",
@@ -3245,7 +3302,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 4.339,
-   "imagen": "img/laminapdf_babel_p2.webp"
+   "imagen": "img/laminapdf_babel_p2.50a2e552.webp",
+   "mapa_dif": "img/dif/laminapdf_babel_p2_s525608750.20911780.webp"
   },
   "kret-pdf-engine:fractal:portada": {
    "clase": "ok",
@@ -3260,7 +3318,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.944,
-   "imagen": "img/kret-pdf-engine_fractal_p1.webp"
+   "imagen": "img/kret-pdf-engine_fractal_p1.34d02758.webp",
+   "mapa_dif": "img/dif/kret-pdf-engine_fractal_p1_s525608750.77a30130.webp"
   },
   "kret-pdf-engine:gigapixel:portada": {
    "clase": "ok",
@@ -3275,7 +3334,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.304,
-   "imagen": "img/kret-pdf-engine_gigapixel_p1.webp"
+   "imagen": "img/kret-pdf-engine_gigapixel_p1.33c86f54.webp",
+   "mapa_dif": "img/dif/kret-pdf-engine_gigapixel_p1_s525608750.b67b1cce.webp"
   },
   "kret-pdf-engine:abismo:portada": {
    "clase": "na",
@@ -3290,7 +3350,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/kret-pdf-engine_abismo_p1.webp"
+   "imagen": "img/kret-pdf-engine_abismo_p1.ba50b979.webp"
   },
   "kret-pdf-engine:malla:portada": {
    "clase": "ok",
@@ -3305,7 +3365,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/kret-pdf-engine_malla_p1.webp"
+   "imagen": "img/kret-pdf-engine_malla_p1.43772163.webp"
   },
   "kret-pdf-engine:infinito:portada": {
    "clase": "ok",
@@ -3320,7 +3380,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 2.522,
-   "imagen": "img/kret-pdf-engine_infinito_p1.webp"
+   "imagen": "img/kret-pdf-engine_infinito_p1.a719373f.webp",
+   "mapa_dif": "img/dif/kret-pdf-engine_infinito_p1_s525608750.6de8fbeb.webp"
   },
   "kret-pdf-engine:babel:portada": {
    "clase": "ok",
@@ -3335,7 +3396,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.675,
-   "imagen": "img/kret-pdf-engine_babel_p1.webp"
+   "imagen": "img/kret-pdf-engine_babel_p1.559846bc.webp",
+   "mapa_dif": "img/dif/kret-pdf-engine_babel_p1_s525608750.4608f33e.webp"
   },
   "kret-pdf-engine:oraculo:portada": {
    "clase": "ok",
@@ -3350,7 +3412,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.116,
-   "imagen": "img/kret-pdf-engine_oraculo_p1.webp"
+   "imagen": "img/kret-pdf-engine_oraculo_p1.d91fa7f9.webp",
+   "mapa_dif": "img/dif/kret-pdf-engine_oraculo_p1_s525608750.697cf9e2.webp"
   },
   "kret-pdf-engine:firmamento:portada": {
    "clase": "ok",
@@ -3365,7 +3428,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.168,
-   "imagen": "img/kret-pdf-engine_firmamento_p1.webp"
+   "imagen": "img/kret-pdf-engine_firmamento_p1.400b18ce.webp",
+   "mapa_dif": "img/dif/kret-pdf-engine_firmamento_p1_s525608750.ee069b1c.webp"
   },
   "kret-pdf-engine:enigma:portada": {
    "clase": "limite",
@@ -3395,7 +3459,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.58,
-   "imagen": "img/kret-pdf-engine_guiones_p1.webp"
+   "imagen": "img/kret-pdf-engine_guiones_p1.9fd035c5.webp",
+   "mapa_dif": "img/dif/kret-pdf-engine_guiones_p1_s525608750.701aff83.webp"
   },
   "kret-pdf-engine:ovillo:portada": {
    "clase": "ok",
@@ -3410,7 +3475,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.753,
-   "imagen": "img/kret-pdf-engine_ovillo_p1.webp"
+   "imagen": "img/kret-pdf-engine_ovillo_p1.58553a23.webp",
+   "mapa_dif": "img/dif/kret-pdf-engine_ovillo_p1_s525608750.14516f21.webp"
   },
   "kret-pdf-engine:cebolla:portada": {
    "clase": "limite",
@@ -3455,7 +3521,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 3.329,
-   "imagen": "img/kret-pdf-engine_infinito_p982335.webp"
+   "imagen": "img/kret-pdf-engine_infinito_p982335.abfa196d.webp",
+   "mapa_dif": "img/dif/kret-pdf-engine_infinito_p982335_s525608750.f4bbab39.webp"
   },
   "kret-pdf-engine:infinito:honda": {
    "clase": "ok",
@@ -3470,7 +3537,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 2.853,
-   "imagen": "img/kret-pdf-engine_infinito_p999999.webp"
+   "imagen": "img/kret-pdf-engine_infinito_p999999.e2253abf.webp",
+   "mapa_dif": "img/dif/kret-pdf-engine_infinito_p999999_s525608750.89124462.webp"
   },
   "kret-pdf-engine:babel:zoom": {
    "clase": "ok",
@@ -3485,7 +3553,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.243,
-   "imagen": "img/kret-pdf-engine_babel_p2.webp"
+   "imagen": "img/kret-pdf-engine_babel_p2.78c413cb.webp",
+   "mapa_dif": "img/dif/kret-pdf-engine_babel_p2_s525608750.19b8f627.webp"
   },
   "boquitapdf:fractal:portada": {
    "clase": "ok",
@@ -3500,7 +3569,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.516,
-   "imagen": "img/boquitapdf_fractal_p1.webp"
+   "imagen": "img/boquitapdf_fractal_p1.d59cbb47.webp",
+   "mapa_dif": "img/dif/boquitapdf_fractal_p1_s525608750.6b0d1fcf.webp"
   },
   "boquitapdf:gigapixel:portada": {
    "clase": "ok",
@@ -3515,7 +3585,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.048,
-   "imagen": "img/boquitapdf_gigapixel_p1.webp"
+   "imagen": "img/boquitapdf_gigapixel_p1.d28f4c3c.webp",
+   "mapa_dif": "img/dif/boquitapdf_gigapixel_p1_s525608750.4a5fe662.webp"
   },
   "boquitapdf:abismo:portada": {
    "clase": "ok",
@@ -3530,7 +3601,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/boquitapdf_abismo_p1.webp"
+   "imagen": "img/boquitapdf_abismo_p1.b09a1d28.webp"
   },
   "boquitapdf:malla:portada": {
    "clase": "ok",
@@ -3545,7 +3616,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/boquitapdf_malla_p1.webp"
+   "imagen": "img/boquitapdf_malla_p1.c3c9dc59.webp"
   },
   "boquitapdf:infinito:portada": {
    "clase": "ok",
@@ -3560,7 +3631,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.268,
-   "imagen": "img/boquitapdf_infinito_p1.webp"
+   "imagen": "img/boquitapdf_infinito_p1.c2bfc95d.webp",
+   "mapa_dif": "img/dif/boquitapdf_infinito_p1_s525608750.8bb281b7.webp"
   },
   "boquitapdf:babel:portada": {
    "clase": "ok",
@@ -3575,7 +3647,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.339,
-   "imagen": "img/boquitapdf_babel_p1.webp"
+   "imagen": "img/boquitapdf_babel_p1.d55ea714.webp",
+   "mapa_dif": "img/dif/boquitapdf_babel_p1_s525608750.e8704b57.webp"
   },
   "boquitapdf:oraculo:portada": {
    "clase": "ok",
@@ -3590,7 +3663,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.992,
-   "imagen": "img/boquitapdf_oraculo_p1.webp"
+   "imagen": "img/boquitapdf_oraculo_p1.a56d8733.webp",
+   "mapa_dif": "img/dif/boquitapdf_oraculo_p1_s525608750.74139b37.webp"
   },
   "boquitapdf:firmamento:portada": {
    "clase": "ok",
@@ -3605,7 +3679,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.055,
-   "imagen": "img/boquitapdf_firmamento_p1.webp"
+   "imagen": "img/boquitapdf_firmamento_p1.44cf1e9f.webp",
+   "mapa_dif": "img/dif/boquitapdf_firmamento_p1_s525608750.c4612ef6.webp"
   },
   "boquitapdf:enigma:portada": {
    "clase": "ok",
@@ -3620,7 +3695,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.054,
-   "imagen": "img/boquitapdf_enigma_p1.webp"
+   "imagen": "img/boquitapdf_enigma_p1.ccc3d291.webp",
+   "mapa_dif": "img/dif/boquitapdf_enigma_p1_s525608750.7510a0dc.webp"
   },
   "boquitapdf:guiones:portada": {
    "clase": "ok",
@@ -3635,7 +3711,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 2.601,
-   "imagen": "img/boquitapdf_guiones_p1.webp"
+   "imagen": "img/boquitapdf_guiones_p1.5741bd2e.webp",
+   "mapa_dif": "img/dif/boquitapdf_guiones_p1_s525608750.1c17d494.webp"
   },
   "boquitapdf:ovillo:portada": {
    "clase": "ok",
@@ -3650,7 +3727,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.58,
-   "imagen": "img/boquitapdf_ovillo_p1.webp"
+   "imagen": "img/boquitapdf_ovillo_p1.f9f5bb02.webp",
+   "mapa_dif": "img/dif/boquitapdf_ovillo_p1_s525608750.96b551a9.webp"
   },
   "boquitapdf:cebolla:portada": {
    "clase": "ok",
@@ -3665,7 +3743,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.16,
-   "imagen": "img/boquitapdf_cebolla_p1.webp"
+   "imagen": "img/boquitapdf_cebolla_p1.39a2de89.webp",
+   "mapa_dif": "img/dif/boquitapdf_cebolla_p1_s525608750.deadb6ea.webp"
   },
   "boquitapdf:helipuerto:portada": {
    "clase": "ok",
@@ -3680,7 +3759,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.067,
-   "imagen": "img/boquitapdf_helipuerto_p1.webp"
+   "imagen": "img/boquitapdf_helipuerto_p1.b5764adb.webp",
+   "mapa_dif": "img/dif/boquitapdf_helipuerto_p1_s525608750.aa709182.webp"
   },
   "boquitapdf:infinito:aleatoria": {
    "clase": "ok",
@@ -3695,7 +3775,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.348,
-   "imagen": "img/boquitapdf_infinito_p982335.webp"
+   "imagen": "img/boquitapdf_infinito_p982335.1bb294da.webp",
+   "mapa_dif": "img/dif/boquitapdf_infinito_p982335_s525608750.8d646f55.webp"
   },
   "boquitapdf:infinito:honda": {
    "clase": "ok",
@@ -3710,7 +3791,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.306,
-   "imagen": "img/boquitapdf_infinito_p999999.webp"
+   "imagen": "img/boquitapdf_infinito_p999999.bbff5b2b.webp",
+   "mapa_dif": "img/dif/boquitapdf_infinito_p999999_s525608750.bbd7a43d.webp"
   },
   "boquitapdf:babel:zoom": {
    "clase": "ok",
@@ -3725,7 +3807,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.298,
-   "imagen": "img/boquitapdf_babel_p2.webp"
+   "imagen": "img/boquitapdf_babel_p2.b1d5ce65.webp",
+   "mapa_dif": "img/dif/boquitapdf_babel_p2_s525608750.31aeda02.webp"
   },
   "kriptapdf:fractal:portada": {
    "clase": "ok",
@@ -3740,8 +3823,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.288,
-   "imagen": "img/kriptapdf_fractal_p1.webp",
-   "referencia": "img/referencia_fractal_p1_474124396.webp"
+   "imagen": "img/kriptapdf_fractal_p1.7755ba70.webp",
+   "referencia": "img/referencia_fractal_p1_474124396.f45a829b.webp",
+   "mapa_dif": "img/dif/kriptapdf_fractal_p1_s474124396.ea66e7a8.webp"
   },
   "kriptapdf:gigapixel:portada": {
    "clase": "ok",
@@ -3756,8 +3840,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.035,
-   "imagen": "img/kriptapdf_gigapixel_p1.webp",
-   "referencia": "img/referencia_gigapixel_p1_474124396.webp"
+   "imagen": "img/kriptapdf_gigapixel_p1.4f6c3ed7.webp",
+   "referencia": "img/referencia_gigapixel_p1_474124396.a0261177.webp",
+   "mapa_dif": "img/dif/kriptapdf_gigapixel_p1_s474124396.30dc2238.webp"
   },
   "kriptapdf:abismo:portada": {
    "clase": "ok",
@@ -3772,7 +3857,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/kriptapdf_abismo_p1.webp"
+   "imagen": "img/kriptapdf_abismo_p1.79cce763.webp"
   },
   "kriptapdf:malla:portada": {
    "clase": "ok",
@@ -3787,7 +3872,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/kriptapdf_malla_p1.webp"
+   "imagen": "img/kriptapdf_malla_p1.0fb81d91.webp"
   },
   "kriptapdf:infinito:portada": {
    "clase": "ok",
@@ -3802,8 +3887,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.225,
-   "imagen": "img/kriptapdf_infinito_p1.webp",
-   "referencia": "img/referencia_infinito_p1_474124396.webp"
+   "imagen": "img/kriptapdf_infinito_p1.6198478b.webp",
+   "referencia": "img/referencia_infinito_p1_474124396.3845879b.webp",
+   "mapa_dif": "img/dif/kriptapdf_infinito_p1_s474124396.c0c82296.webp"
   },
   "kriptapdf:babel:portada": {
    "clase": "ok",
@@ -3818,8 +3904,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.246,
-   "imagen": "img/kriptapdf_babel_p1.webp",
-   "referencia": "img/referencia_babel_p1_474124396.webp"
+   "imagen": "img/kriptapdf_babel_p1.0c5e8e99.webp",
+   "referencia": "img/referencia_babel_p1_474124396.6a79e314.webp",
+   "mapa_dif": "img/dif/kriptapdf_babel_p1_s474124396.ad8d9da7.webp"
   },
   "kriptapdf:oraculo:portada": {
    "clase": "ok",
@@ -3834,8 +3921,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.304,
-   "imagen": "img/kriptapdf_oraculo_p1.webp",
-   "referencia": "img/referencia_oraculo_p1_474124396.webp"
+   "imagen": "img/kriptapdf_oraculo_p1.d623120f.webp",
+   "referencia": "img/referencia_oraculo_p1_474124396.64cb429f.webp",
+   "mapa_dif": "img/dif/kriptapdf_oraculo_p1_s474124396.cad466ff.webp"
   },
   "kriptapdf:firmamento:portada": {
    "clase": "ok",
@@ -3850,8 +3938,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.03,
-   "imagen": "img/kriptapdf_firmamento_p1.webp",
-   "referencia": "img/referencia_firmamento_p1_474124396.webp"
+   "imagen": "img/kriptapdf_firmamento_p1.24635c5f.webp",
+   "referencia": "img/referencia_firmamento_p1_474124396.36e271c3.webp",
+   "mapa_dif": "img/dif/kriptapdf_firmamento_p1_s474124396.073c9444.webp"
   },
   "kriptapdf:enigma:portada": {
    "clase": "ok",
@@ -3866,8 +3955,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.031,
-   "imagen": "img/kriptapdf_enigma_p1.webp",
-   "referencia": "img/referencia_enigma_p1_474124396.webp"
+   "imagen": "img/kriptapdf_enigma_p1.38180333.webp",
+   "referencia": "img/referencia_enigma_p1_474124396.8e86d095.webp",
+   "mapa_dif": "img/dif/kriptapdf_enigma_p1_s474124396.ee470cba.webp"
   },
   "kriptapdf:guiones:portada": {
    "clase": "ok",
@@ -3882,8 +3972,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.041,
-   "imagen": "img/kriptapdf_guiones_p1.webp",
-   "referencia": "img/referencia_guiones_p1_474124396.webp"
+   "imagen": "img/kriptapdf_guiones_p1.c7eb4677.webp",
+   "referencia": "img/referencia_guiones_p1_474124396.0e7bb223.webp",
+   "mapa_dif": "img/dif/kriptapdf_guiones_p1_s474124396.01542b51.webp"
   },
   "kriptapdf:ovillo:portada": {
    "clase": "ok",
@@ -3898,8 +3989,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.43,
-   "imagen": "img/kriptapdf_ovillo_p1.webp",
-   "referencia": "img/referencia_ovillo_p1_474124396.webp"
+   "imagen": "img/kriptapdf_ovillo_p1.92c7d493.webp",
+   "referencia": "img/referencia_ovillo_p1_474124396.4c032e9b.webp",
+   "mapa_dif": "img/dif/kriptapdf_ovillo_p1_s474124396.5f0caf3c.webp"
   },
   "kriptapdf:cebolla:portada": {
    "clase": "ok",
@@ -3914,8 +4006,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.063,
-   "imagen": "img/kriptapdf_cebolla_p1.webp",
-   "referencia": "img/referencia_cebolla_p1_474124396.webp"
+   "imagen": "img/kriptapdf_cebolla_p1.41168536.webp",
+   "referencia": "img/referencia_cebolla_p1_474124396.ce87b402.webp",
+   "mapa_dif": "img/dif/kriptapdf_cebolla_p1_s474124396.9802fdc6.webp"
   },
   "kriptapdf:helipuerto:portada": {
    "clase": "ok",
@@ -3930,8 +4023,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.046,
-   "imagen": "img/kriptapdf_helipuerto_p1.webp",
-   "referencia": "img/referencia_helipuerto_p1_474124396.webp"
+   "imagen": "img/kriptapdf_helipuerto_p1.31e3e14d.webp",
+   "referencia": "img/referencia_helipuerto_p1_474124396.cac763fe.webp",
+   "mapa_dif": "img/dif/kriptapdf_helipuerto_p1_s474124396.a561c5e0.webp"
   },
   "kriptapdf:infinito:aleatoria": {
    "clase": "ok",
@@ -3946,8 +4040,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.238,
-   "imagen": "img/kriptapdf_infinito_p982335.webp",
-   "referencia": "img/referencia_infinito_p982335_474124396.webp"
+   "imagen": "img/kriptapdf_infinito_p982335.f3a9f4c8.webp",
+   "referencia": "img/referencia_infinito_p982335_474124396.abcd7c12.webp",
+   "mapa_dif": "img/dif/kriptapdf_infinito_p982335_s474124396.f48601ba.webp"
   },
   "kriptapdf:infinito:honda": {
    "clase": "ok",
@@ -3962,8 +4057,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.224,
-   "imagen": "img/kriptapdf_infinito_p999999.webp",
-   "referencia": "img/referencia_infinito_p999999_474124396.webp"
+   "imagen": "img/kriptapdf_infinito_p999999.140ff64e.webp",
+   "referencia": "img/referencia_infinito_p999999_474124396.c877d1a6.webp",
+   "mapa_dif": "img/dif/kriptapdf_infinito_p999999_s474124396.8069b9a5.webp"
   },
   "kriptapdf:babel:zoom": {
    "clase": "ok",
@@ -3978,8 +4074,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.229,
-   "imagen": "img/kriptapdf_babel_p2.webp",
-   "referencia": "img/referencia_babel_p2_474124396.webp"
+   "imagen": "img/kriptapdf_babel_p2.d2d5b591.webp",
+   "referencia": "img/referencia_babel_p2_474124396.d94620bd.webp",
+   "mapa_dif": "img/dif/kriptapdf_babel_p2_s474124396.3cf65292.webp"
   },
   "quijote:fractal:portada": {
    "clase": "ok",
@@ -3994,7 +4091,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.087,
-   "imagen": "img/quijote_fractal_p1.webp"
+   "imagen": "img/quijote_fractal_p1.36c9ad57.webp",
+   "mapa_dif": "img/dif/quijote_fractal_p1_s525608750.cb6ef47d.webp"
   },
   "quijote:gigapixel:portada": {
    "clase": "ok",
@@ -4009,7 +4107,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 2.087,
-   "imagen": "img/quijote_gigapixel_p1.webp"
+   "imagen": "img/quijote_gigapixel_p1.40518a4e.webp",
+   "mapa_dif": "img/dif/quijote_gigapixel_p1_s525608750.c6a79a7f.webp"
   },
   "quijote:abismo:portada": {
    "clase": "ok",
@@ -4024,7 +4123,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/quijote_abismo_p1.webp"
+   "imagen": "img/quijote_abismo_p1.78696457.webp"
   },
   "quijote:malla:portada": {
    "clase": "ok",
@@ -4039,7 +4138,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/quijote_malla_p1.webp"
+   "imagen": "img/quijote_malla_p1.e67a96cb.webp"
   },
   "quijote:infinito:portada": {
    "clase": "ok",
@@ -4054,7 +4153,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.101,
-   "imagen": "img/quijote_infinito_p1.webp"
+   "imagen": "img/quijote_infinito_p1.c01c95cd.webp",
+   "mapa_dif": "img/dif/quijote_infinito_p1_s525608750.02acc124.webp"
   },
   "quijote:babel:portada": {
    "clase": "ok",
@@ -4069,7 +4169,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.65,
-   "imagen": "img/quijote_babel_p1.webp"
+   "imagen": "img/quijote_babel_p1.faeb6199.webp",
+   "mapa_dif": "img/dif/quijote_babel_p1_s525608750.94778744.webp"
   },
   "quijote:oraculo:portada": {
    "clase": "ok",
@@ -4084,7 +4185,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 4.991,
-   "imagen": "img/quijote_oraculo_p1.webp"
+   "imagen": "img/quijote_oraculo_p1.017231e8.webp",
+   "mapa_dif": "img/dif/quijote_oraculo_p1_s525608750.71b3228e.webp"
   },
   "quijote:firmamento:portada": {
    "clase": "limite",
@@ -4129,7 +4231,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 2.91,
-   "imagen": "img/quijote_guiones_p1.webp"
+   "imagen": "img/quijote_guiones_p1.b20ea291.webp",
+   "mapa_dif": "img/dif/quijote_guiones_p1_s525608750.d9cecff0.webp"
   },
   "quijote:ovillo:portada": {
    "clase": "limite",
@@ -4174,7 +4277,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.386,
-   "imagen": "img/quijote_helipuerto_p1.webp"
+   "imagen": "img/quijote_helipuerto_p1.6ef3575a.webp",
+   "mapa_dif": "img/dif/quijote_helipuerto_p1_s525608750.2b67467f.webp"
   },
   "quijote:infinito:aleatoria": {
    "clase": "ok",
@@ -4189,7 +4293,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 2.065,
-   "imagen": "img/quijote_infinito_p982335.webp"
+   "imagen": "img/quijote_infinito_p982335.bef258e1.webp",
+   "mapa_dif": "img/dif/quijote_infinito_p982335_s525608750.8b408055.webp"
   },
   "quijote:infinito:honda": {
    "clase": "ok",
@@ -4204,7 +4309,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.931,
-   "imagen": "img/quijote_infinito_p999999.webp"
+   "imagen": "img/quijote_infinito_p999999.6a81244d.webp",
+   "mapa_dif": "img/dif/quijote_infinito_p999999_s525608750.05ab3605.webp"
   },
   "quijote:babel:zoom": {
    "clase": "ok",
@@ -4219,7 +4325,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.209,
-   "imagen": "img/quijote_babel_p2.webp"
+   "imagen": "img/quijote_babel_p2.f06efb72.webp",
+   "mapa_dif": "img/dif/quijote_babel_p2_s525608750.d13d2244.webp"
   },
   "sioyek:fractal:portada": {
    "clase": "limite",
@@ -4249,7 +4356,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 2.046,
-   "imagen": "img/sioyek_gigapixel_p1.webp"
+   "imagen": "img/sioyek_gigapixel_p1.a2c2240e.webp",
+   "mapa_dif": "img/dif/sioyek_gigapixel_p1_s525608750.5f31876c.webp"
   },
   "sioyek:abismo:portada": {
    "clase": "ok",
@@ -4264,7 +4372,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/sioyek_abismo_p1.webp"
+   "imagen": "img/sioyek_abismo_p1.1cbe2a03.webp"
   },
   "sioyek:malla:portada": {
    "clase": "ok",
@@ -4279,7 +4387,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/sioyek_malla_p1.webp"
+   "imagen": "img/sioyek_malla_p1.39019037.webp"
   },
   "sioyek:infinito:portada": {
    "clase": "na",
@@ -4324,7 +4432,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 8.207,
-   "imagen": "img/sioyek_oraculo_p1.webp"
+   "imagen": "img/sioyek_oraculo_p1.bd5eb25a.webp",
+   "mapa_dif": "img/dif/sioyek_oraculo_p1_s525608750.b253f4fc.webp"
   },
   "sioyek:firmamento:portada": {
    "clase": "na",
@@ -4339,7 +4448,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 15.666,
-   "imagen": "img/sioyek_firmamento_p1.webp"
+   "imagen": "img/sioyek_firmamento_p1.159cde36.webp",
+   "mapa_dif": "img/dif/sioyek_firmamento_p1_s525608750.ed5635c8.webp"
   },
   "sioyek:enigma:portada": {
    "clase": "na",
@@ -4354,7 +4464,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 68.265,
-   "imagen": "img/sioyek_enigma_p1.webp"
+   "imagen": "img/sioyek_enigma_p1.c1171986.webp",
+   "mapa_dif": "img/dif/sioyek_enigma_p1_s525608750.a2b6936c.webp"
   },
   "sioyek:guiones:portada": {
    "clase": "na",
@@ -4369,7 +4480,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 51.447,
-   "imagen": "img/sioyek_guiones_p1.webp"
+   "imagen": "img/sioyek_guiones_p1.f4e8f0c5.webp",
+   "mapa_dif": "img/dif/sioyek_guiones_p1_s525608750.e3a9f79a.webp"
   },
   "sioyek:ovillo:portada": {
    "clase": "limite",
@@ -4414,7 +4526,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.359,
-   "imagen": "img/sioyek_helipuerto_p1.webp"
+   "imagen": "img/sioyek_helipuerto_p1.496f8f50.webp",
+   "mapa_dif": "img/dif/sioyek_helipuerto_p1_s525608750.f45f707d.webp"
   },
   "sioyek:infinito:aleatoria": {
    "clase": "na",
@@ -4474,7 +4587,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.591,
-   "imagen": "img/churro_fractal_p1.webp"
+   "imagen": "img/churro_fractal_p1.66e5ea9f.webp",
+   "mapa_dif": "img/dif/churro_fractal_p1_s525608750.0f09d65f.webp"
   },
   "churro:gigapixel:portada": {
    "clase": "ok",
@@ -4489,7 +4603,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.139,
-   "imagen": "img/churro_gigapixel_p1.webp"
+   "imagen": "img/churro_gigapixel_p1.f1c21bc0.webp",
+   "mapa_dif": "img/dif/churro_gigapixel_p1_s525608750.97808e91.webp"
   },
   "churro:abismo:portada": {
    "clase": "ok",
@@ -4504,7 +4619,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/churro_abismo_p1.webp"
+   "imagen": "img/churro_abismo_p1.47c189a1.webp"
   },
   "churro:malla:portada": {
    "clase": "ok",
@@ -4519,7 +4634,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/churro_malla_p1.webp"
+   "imagen": "img/churro_malla_p1.031bbb55.webp"
   },
   "churro:infinito:portada": {
    "clase": "ok",
@@ -4534,7 +4649,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.334,
-   "imagen": "img/churro_infinito_p1.webp"
+   "imagen": "img/churro_infinito_p1.b5247e61.webp",
+   "mapa_dif": "img/dif/churro_infinito_p1_s525608750.3c5e94b6.webp"
   },
   "churro:babel:portada": {
    "clase": "ok",
@@ -4549,7 +4665,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.297,
-   "imagen": "img/churro_babel_p1.webp"
+   "imagen": "img/churro_babel_p1.cb3352ce.webp",
+   "mapa_dif": "img/dif/churro_babel_p1_s525608750.a5e4fafa.webp"
   },
   "churro:oraculo:portada": {
    "clase": "ok",
@@ -4564,7 +4681,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.986,
-   "imagen": "img/churro_oraculo_p1.webp"
+   "imagen": "img/churro_oraculo_p1.f77d4e3b.webp",
+   "mapa_dif": "img/dif/churro_oraculo_p1_s525608750.df5c5e5a.webp"
   },
   "churro:firmamento:portada": {
    "clase": "ok",
@@ -4579,7 +4697,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.059,
-   "imagen": "img/churro_firmamento_p1.webp"
+   "imagen": "img/churro_firmamento_p1.3f0d8a38.webp",
+   "mapa_dif": "img/dif/churro_firmamento_p1_s525608750.c601b444.webp"
   },
   "churro:enigma:portada": {
    "clase": "ok",
@@ -4594,7 +4713,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.059,
-   "imagen": "img/churro_enigma_p1.webp"
+   "imagen": "img/churro_enigma_p1.e9efbc74.webp",
+   "mapa_dif": "img/dif/churro_enigma_p1_s525608750.1486ec27.webp"
   },
   "churro:guiones:portada": {
    "clase": "ok",
@@ -4609,7 +4729,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 2.396,
-   "imagen": "img/churro_guiones_p1.webp"
+   "imagen": "img/churro_guiones_p1.fea21735.webp",
+   "mapa_dif": "img/dif/churro_guiones_p1_s525608750.20b7068e.webp"
   },
   "churro:ovillo:portada": {
    "clase": "ok",
@@ -4624,7 +4745,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.673,
-   "imagen": "img/churro_ovillo_p1.webp"
+   "imagen": "img/churro_ovillo_p1.49f556a2.webp",
+   "mapa_dif": "img/dif/churro_ovillo_p1_s525608750.16312635.webp"
   },
   "churro:cebolla:portada": {
    "clase": "ok",
@@ -4639,7 +4761,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.347,
-   "imagen": "img/churro_cebolla_p1.webp"
+   "imagen": "img/churro_cebolla_p1.1b2759b6.webp",
+   "mapa_dif": "img/dif/churro_cebolla_p1_s525608750.37b11ce3.webp"
   },
   "churro:helipuerto:portada": {
    "clase": "ok",
@@ -4654,7 +4777,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.183,
-   "imagen": "img/churro_helipuerto_p1.webp"
+   "imagen": "img/churro_helipuerto_p1.01f28700.webp",
+   "mapa_dif": "img/dif/churro_helipuerto_p1_s525608750.2b11b191.webp"
   },
   "churro:infinito:aleatoria": {
    "clase": "ok",
@@ -4669,7 +4793,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.681,
-   "imagen": "img/churro_infinito_p982335.webp"
+   "imagen": "img/churro_infinito_p982335.bca8669a.webp",
+   "mapa_dif": "img/dif/churro_infinito_p982335_s525608750.c2b0a5d3.webp"
   },
   "churro:infinito:honda": {
    "clase": "ok",
@@ -4684,7 +4809,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.639,
-   "imagen": "img/churro_infinito_p999999.webp"
+   "imagen": "img/churro_infinito_p999999.a9f7aa7f.webp",
+   "mapa_dif": "img/dif/churro_infinito_p999999_s525608750.694ca5a3.webp"
   },
   "churro:babel:zoom": {
    "clase": "ok",
@@ -4699,7 +4825,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.473,
-   "imagen": "img/churro_babel_p2.webp"
+   "imagen": "img/churro_babel_p2.16f59e78.webp",
+   "mapa_dif": "img/dif/churro_babel_p2_s525608750.24e97e71.webp"
   },
   "anacleto:fractal:portada": {
    "clase": "na",
@@ -4714,7 +4841,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 16.045,
-   "imagen": "img/anacleto_fractal_p1.webp"
+   "imagen": "img/anacleto_fractal_p1.04a0f8e7.webp",
+   "mapa_dif": "img/dif/anacleto_fractal_p1_s525608750.2f214d3b.webp"
   },
   "anacleto:gigapixel:portada": {
    "clase": "na",
@@ -4729,7 +4857,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 3.108,
-   "imagen": "img/anacleto_gigapixel_p1.webp"
+   "imagen": "img/anacleto_gigapixel_p1.d71b80b9.webp",
+   "mapa_dif": "img/dif/anacleto_gigapixel_p1_s525608750.0565ac15.webp"
   },
   "anacleto:abismo:portada": {
    "clase": "na",
@@ -4744,7 +4873,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/anacleto_abismo_p1.webp"
+   "imagen": "img/anacleto_abismo_p1.4574a356.webp"
   },
   "anacleto:malla:portada": {
    "clase": "na",
@@ -4759,7 +4888,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/anacleto_malla_p1.webp"
+   "imagen": "img/anacleto_malla_p1.e26e7f55.webp"
   },
   "anacleto:infinito:portada": {
    "clase": "ok",
@@ -4774,7 +4903,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 3.428,
-   "imagen": "img/anacleto_infinito_p1.webp"
+   "imagen": "img/anacleto_infinito_p1.1a062816.webp",
+   "mapa_dif": "img/dif/anacleto_infinito_p1_s525608750.a9ebad8e.webp"
   },
   "anacleto:babel:portada": {
    "clase": "na",
@@ -4789,7 +4919,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 6.329,
-   "imagen": "img/anacleto_babel_p1.webp"
+   "imagen": "img/anacleto_babel_p1.149e1836.webp",
+   "mapa_dif": "img/dif/anacleto_babel_p1_s525608750.7f057e3c.webp"
   },
   "anacleto:oraculo:portada": {
    "clase": "limite",
@@ -4849,7 +4980,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 4.088,
-   "imagen": "img/anacleto_guiones_p1.webp"
+   "imagen": "img/anacleto_guiones_p1.4703d606.webp",
+   "mapa_dif": "img/dif/anacleto_guiones_p1_s525608750.06009b05.webp"
   },
   "anacleto:ovillo:portada": {
    "clase": "na",
@@ -4864,7 +4996,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 23.046,
-   "imagen": "img/anacleto_ovillo_p1.webp"
+   "imagen": "img/anacleto_ovillo_p1.773b8831.webp",
+   "mapa_dif": "img/dif/anacleto_ovillo_p1_s525608750.729bc14a.webp"
   },
   "anacleto:cebolla:portada": {
    "clase": "na",
@@ -4879,7 +5012,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 45.415,
-   "imagen": "img/anacleto_cebolla_p1.webp"
+   "imagen": "img/anacleto_cebolla_p1.3dbce87c.webp",
+   "mapa_dif": "img/dif/anacleto_cebolla_p1_s525608750.1c6d3220.webp"
   },
   "anacleto:helipuerto:portada": {
    "clase": "na",
@@ -4894,7 +5028,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 2.787,
-   "imagen": "img/anacleto_helipuerto_p1.webp"
+   "imagen": "img/anacleto_helipuerto_p1.094e1778.webp",
+   "mapa_dif": "img/dif/anacleto_helipuerto_p1_s525608750.c6d276c1.webp"
   },
   "anacleto:infinito:aleatoria": {
    "clase": "ok",
@@ -4909,7 +5044,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 5.75,
-   "imagen": "img/anacleto_infinito_p982335.webp"
+   "imagen": "img/anacleto_infinito_p982335.900f2e2f.webp",
+   "mapa_dif": "img/dif/anacleto_infinito_p982335_s525608750.980483f1.webp"
   },
   "anacleto:infinito:honda": {
    "clase": "ok",
@@ -4924,7 +5060,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 5.149,
-   "imagen": "img/anacleto_infinito_p999999.webp"
+   "imagen": "img/anacleto_infinito_p999999.30ff8f9c.webp",
+   "mapa_dif": "img/dif/anacleto_infinito_p999999_s525608750.e67e4972.webp"
   },
   "anacleto:babel:zoom": {
    "clase": "na",
@@ -4939,7 +5076,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 4.988,
-   "imagen": "img/anacleto_babel_p2.webp"
+   "imagen": "img/anacleto_babel_p2.f9da9849.webp",
+   "mapa_dif": "img/dif/anacleto_babel_p2_s525608750.867d65b3.webp"
   },
   "pdfinitivo:fractal:portada": {
    "clase": "ok",
@@ -4954,7 +5092,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.724,
-   "imagen": "img/pdfinitivo_fractal_p1.webp"
+   "imagen": "img/pdfinitivo_fractal_p1.4308000c.webp",
+   "mapa_dif": "img/dif/pdfinitivo_fractal_p1_s525608750.5c40a1bf.webp"
   },
   "pdfinitivo:gigapixel:portada": {
    "clase": "ok",
@@ -4969,7 +5108,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.138,
-   "imagen": "img/pdfinitivo_gigapixel_p1.webp"
+   "imagen": "img/pdfinitivo_gigapixel_p1.d2b45349.webp",
+   "mapa_dif": "img/dif/pdfinitivo_gigapixel_p1_s525608750.d373c14e.webp"
   },
   "pdfinitivo:abismo:portada": {
    "clase": "ok",
@@ -4984,7 +5124,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/pdfinitivo_abismo_p1.webp"
+   "imagen": "img/pdfinitivo_abismo_p1.d536c6bb.webp"
   },
   "pdfinitivo:malla:portada": {
    "clase": "ok",
@@ -4999,7 +5139,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/pdfinitivo_malla_p1.webp"
+   "imagen": "img/pdfinitivo_malla_p1.cc70d511.webp"
   },
   "pdfinitivo:infinito:portada": {
    "clase": "ok",
@@ -5014,7 +5154,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.697,
-   "imagen": "img/pdfinitivo_infinito_p1.webp"
+   "imagen": "img/pdfinitivo_infinito_p1.73897edd.webp",
+   "mapa_dif": "img/dif/pdfinitivo_infinito_p1_s525608750.ffee5a0c.webp"
   },
   "pdfinitivo:babel:portada": {
    "clase": "ok",
@@ -5029,7 +5170,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.478,
-   "imagen": "img/pdfinitivo_babel_p1.webp"
+   "imagen": "img/pdfinitivo_babel_p1.61274f8c.webp",
+   "mapa_dif": "img/dif/pdfinitivo_babel_p1_s525608750.8f596061.webp"
   },
   "pdfinitivo:oraculo:portada": {
    "clase": "ok",
@@ -5044,7 +5186,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.035,
-   "imagen": "img/pdfinitivo_oraculo_p1.webp"
+   "imagen": "img/pdfinitivo_oraculo_p1.f8ceee87.webp",
+   "mapa_dif": "img/dif/pdfinitivo_oraculo_p1_s525608750.a6cb5133.webp"
   },
   "pdfinitivo:firmamento:portada": {
    "clase": "ok",
@@ -5059,7 +5202,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.048,
-   "imagen": "img/pdfinitivo_firmamento_p1.webp"
+   "imagen": "img/pdfinitivo_firmamento_p1.c05b9d79.webp",
+   "mapa_dif": "img/dif/pdfinitivo_firmamento_p1_s525608750.997dbee6.webp"
   },
   "pdfinitivo:enigma:portada": {
    "clase": "ok",
@@ -5074,7 +5218,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.042,
-   "imagen": "img/pdfinitivo_enigma_p1.webp"
+   "imagen": "img/pdfinitivo_enigma_p1.3804b5ba.webp",
+   "mapa_dif": "img/dif/pdfinitivo_enigma_p1_s525608750.6d8b5800.webp"
   },
   "pdfinitivo:guiones:portada": {
    "clase": "ok",
@@ -5089,7 +5234,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.047,
-   "imagen": "img/pdfinitivo_guiones_p1.webp"
+   "imagen": "img/pdfinitivo_guiones_p1.b0837e21.webp",
+   "mapa_dif": "img/dif/pdfinitivo_guiones_p1_s525608750.7ee260f8.webp"
   },
   "pdfinitivo:ovillo:portada": {
    "clase": "na",
@@ -5104,7 +5250,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 21.156,
-   "imagen": "img/pdfinitivo_ovillo_p1.webp"
+   "imagen": "img/pdfinitivo_ovillo_p1.4527e7b1.webp",
+   "mapa_dif": "img/dif/pdfinitivo_ovillo_p1_s525608750.b017e45b.webp"
   },
   "pdfinitivo:cebolla:portada": {
    "clase": "ok",
@@ -5119,7 +5266,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.158,
-   "imagen": "img/pdfinitivo_cebolla_p1.webp"
+   "imagen": "img/pdfinitivo_cebolla_p1.f804d9df.webp",
+   "mapa_dif": "img/dif/pdfinitivo_cebolla_p1_s525608750.8c25c556.webp"
   },
   "pdfinitivo:helipuerto:portada": {
    "clase": "ok",
@@ -5134,7 +5282,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.153,
-   "imagen": "img/pdfinitivo_helipuerto_p1.webp"
+   "imagen": "img/pdfinitivo_helipuerto_p1.7ef671a7.webp",
+   "mapa_dif": "img/dif/pdfinitivo_helipuerto_p1_s525608750.0f3d840d.webp"
   },
   "pdfinitivo:infinito:aleatoria": {
    "clase": "ok",
@@ -5149,7 +5298,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.048,
-   "imagen": "img/pdfinitivo_infinito_p982335.webp"
+   "imagen": "img/pdfinitivo_infinito_p982335.ff146b6b.webp",
+   "mapa_dif": "img/dif/pdfinitivo_infinito_p982335_s525608750.3f992f28.webp"
   },
   "pdfinitivo:infinito:honda": {
    "clase": "ok",
@@ -5164,7 +5314,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.215,
-   "imagen": "img/pdfinitivo_infinito_p999999.webp"
+   "imagen": "img/pdfinitivo_infinito_p999999.5e7d6215.webp",
+   "mapa_dif": "img/dif/pdfinitivo_infinito_p999999_s525608750.60c42863.webp"
   },
   "pdfinitivo:babel:zoom": {
    "clase": "ok",
@@ -5179,7 +5330,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.127,
-   "imagen": "img/pdfinitivo_babel_p2.webp"
+   "imagen": "img/pdfinitivo_babel_p2.1d2a8967.webp",
+   "mapa_dif": "img/dif/pdfinitivo_babel_p2_s525608750.b09093bb.webp"
   },
   "darkline:fractal:portada": {
    "clase": "ok",
@@ -5194,8 +5346,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.652,
-   "imagen": "img/darkline_fractal_p1.webp",
-   "referencia": "img/referencia_fractal_p1_839392130.webp"
+   "imagen": "img/darkline_fractal_p1.57d70dcf.webp",
+   "referencia": "img/referencia_fractal_p1_839392130.85ea3b89.webp",
+   "mapa_dif": "img/dif/darkline_fractal_p1_s839392130.1628428b.webp"
   },
   "darkline:gigapixel:portada": {
    "clase": "ok",
@@ -5210,8 +5363,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.082,
-   "imagen": "img/darkline_gigapixel_p1.webp",
-   "referencia": "img/referencia_gigapixel_p1_839392130.webp"
+   "imagen": "img/darkline_gigapixel_p1.08590e60.webp",
+   "referencia": "img/referencia_gigapixel_p1_839392130.be91db44.webp",
+   "mapa_dif": "img/dif/darkline_gigapixel_p1_s839392130.fdd4cd3d.webp"
   },
   "darkline:abismo:portada": {
    "clase": "na",
@@ -5226,7 +5380,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/darkline_abismo_p1.webp"
+   "imagen": "img/darkline_abismo_p1.6858fd0c.webp"
   },
   "darkline:malla:portada": {
    "clase": "ok",
@@ -5241,7 +5395,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/darkline_malla_p1.webp"
+   "imagen": "img/darkline_malla_p1.342200c3.webp"
   },
   "darkline:infinito:portada": {
    "clase": "ok",
@@ -5256,8 +5410,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.612,
-   "imagen": "img/darkline_infinito_p1.webp",
-   "referencia": "img/referencia_infinito_p1_839392130.webp"
+   "imagen": "img/darkline_infinito_p1.b7fe44a3.webp",
+   "referencia": "img/referencia_infinito_p1_839392130.798898d0.webp",
+   "mapa_dif": "img/dif/darkline_infinito_p1_s839392130.b7fe8bd4.webp"
   },
   "darkline:babel:portada": {
    "clase": "ok",
@@ -5272,8 +5427,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.328,
-   "imagen": "img/darkline_babel_p1.webp",
-   "referencia": "img/referencia_babel_p1_839392130.webp"
+   "imagen": "img/darkline_babel_p1.b244369b.webp",
+   "referencia": "img/referencia_babel_p1_839392130.6f4f944d.webp",
+   "mapa_dif": "img/dif/darkline_babel_p1_s839392130.a4d61777.webp"
   },
   "darkline:oraculo:portada": {
    "clase": "ok",
@@ -5288,8 +5444,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.497,
-   "imagen": "img/darkline_oraculo_p1.webp",
-   "referencia": "img/referencia_oraculo_p1_839392130.webp"
+   "imagen": "img/darkline_oraculo_p1.38f0a2fa.webp",
+   "referencia": "img/referencia_oraculo_p1_839392130.f769ef7f.webp",
+   "mapa_dif": "img/dif/darkline_oraculo_p1_s839392130.7fe2d0c3.webp"
   },
   "darkline:firmamento:portada": {
    "clase": "ok",
@@ -5304,8 +5461,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.102,
-   "imagen": "img/darkline_firmamento_p1.webp",
-   "referencia": "img/referencia_firmamento_p1_839392130.webp"
+   "imagen": "img/darkline_firmamento_p1.ba9ae2d2.webp",
+   "referencia": "img/referencia_firmamento_p1_839392130.b240f25f.webp",
+   "mapa_dif": "img/dif/darkline_firmamento_p1_s839392130.76b22e22.webp"
   },
   "darkline:enigma:portada": {
    "clase": "ok",
@@ -5320,8 +5478,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.108,
-   "imagen": "img/darkline_enigma_p1.webp",
-   "referencia": "img/referencia_enigma_p1_839392130.webp"
+   "imagen": "img/darkline_enigma_p1.dc80703d.webp",
+   "referencia": "img/referencia_enigma_p1_839392130.a4ed85c9.webp",
+   "mapa_dif": "img/dif/darkline_enigma_p1_s839392130.c9168a98.webp"
   },
   "darkline:guiones:portada": {
    "clase": "ok",
@@ -5336,8 +5495,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.317,
-   "imagen": "img/darkline_guiones_p1.webp",
-   "referencia": "img/referencia_guiones_p1_839392130.webp"
+   "imagen": "img/darkline_guiones_p1.54e0b244.webp",
+   "referencia": "img/referencia_guiones_p1_839392130.a1d7898c.webp",
+   "mapa_dif": "img/dif/darkline_guiones_p1_s839392130.9e4a71eb.webp"
   },
   "darkline:ovillo:portada": {
    "clase": "ok",
@@ -5352,8 +5512,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.352,
-   "imagen": "img/darkline_ovillo_p1.webp",
-   "referencia": "img/referencia_ovillo_p1_839392130.webp"
+   "imagen": "img/darkline_ovillo_p1.5be21990.webp",
+   "referencia": "img/referencia_ovillo_p1_839392130.3a33ad3a.webp",
+   "mapa_dif": "img/dif/darkline_ovillo_p1_s839392130.02935c32.webp"
   },
   "darkline:cebolla:portada": {
    "clase": "ok",
@@ -5368,8 +5529,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.552,
-   "imagen": "img/darkline_cebolla_p1.webp",
-   "referencia": "img/referencia_cebolla_p1_839392130.webp"
+   "imagen": "img/darkline_cebolla_p1.bbb6543e.webp",
+   "referencia": "img/referencia_cebolla_p1_839392130.3b8c27b0.webp",
+   "mapa_dif": "img/dif/darkline_cebolla_p1_s839392130.80992b18.webp"
   },
   "darkline:helipuerto:portada": {
    "clase": "na",
@@ -5384,8 +5546,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 15.561,
-   "imagen": "img/darkline_helipuerto_p1.webp",
-   "referencia": "img/referencia_helipuerto_p1_839392130.webp"
+   "imagen": "img/darkline_helipuerto_p1.4b404a36.webp",
+   "referencia": "img/referencia_helipuerto_p1_839392130.eccc12d0.webp",
+   "mapa_dif": "img/dif/darkline_helipuerto_p1_s839392130.bedb91f9.webp"
   },
   "darkline:infinito:aleatoria": {
    "clase": "ok",
@@ -5400,8 +5563,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.621,
-   "imagen": "img/darkline_infinito_p982335.webp",
-   "referencia": "img/referencia_infinito_p982335_839392130.webp"
+   "imagen": "img/darkline_infinito_p982335.7872c1f9.webp",
+   "referencia": "img/referencia_infinito_p982335_839392130.927e67ed.webp",
+   "mapa_dif": "img/dif/darkline_infinito_p982335_s839392130.507eab44.webp"
   },
   "darkline:infinito:honda": {
    "clase": "ok",
@@ -5416,8 +5580,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.396,
-   "imagen": "img/darkline_infinito_p999999.webp",
-   "referencia": "img/referencia_infinito_p999999_839392130.webp"
+   "imagen": "img/darkline_infinito_p999999.a8b79404.webp",
+   "referencia": "img/referencia_infinito_p999999_839392130.a0b8f442.webp",
+   "mapa_dif": "img/dif/darkline_infinito_p999999_s839392130.0ffd92c0.webp"
   },
   "darkline:babel:zoom": {
    "clase": "ok",
@@ -5432,8 +5597,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.296,
-   "imagen": "img/darkline_babel_p2.webp",
-   "referencia": "img/referencia_babel_p2_839392130.webp"
+   "imagen": "img/darkline_babel_p2.f29e34f6.webp",
+   "referencia": "img/referencia_babel_p2_839392130.e91c8d23.webp",
+   "mapa_dif": "img/dif/darkline_babel_p2_s839392130.cf5fc90d.webp"
   },
   "onlyoffice:fractal:portada": {
    "clase": "limite",
@@ -5478,7 +5644,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/onlyoffice_abismo_p1.webp"
+   "imagen": "img/onlyoffice_abismo_p1.a0385fe0.webp"
   },
   "onlyoffice:malla:portada": {
    "clase": "na",
@@ -5538,7 +5704,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 142.395,
-   "imagen": "img/onlyoffice_oraculo_p1.webp"
+   "imagen": "img/onlyoffice_oraculo_p1.9bbff75f.webp",
+   "mapa_dif": "img/dif/onlyoffice_oraculo_p1_s525608750.7efb0652.webp"
   },
   "onlyoffice:firmamento:portada": {
    "clase": "na",
@@ -5553,7 +5720,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 196.254,
-   "imagen": "img/onlyoffice_firmamento_p1.webp"
+   "imagen": "img/onlyoffice_firmamento_p1.97be32f9.webp",
+   "mapa_dif": "img/dif/onlyoffice_firmamento_p1_s525608750.fdb7d70f.webp"
   },
   "onlyoffice:enigma:portada": {
    "clase": "limite",
@@ -5583,7 +5751,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 51.161,
-   "imagen": "img/onlyoffice_guiones_p1.webp"
+   "imagen": "img/onlyoffice_guiones_p1.34a5c0d2.webp",
+   "mapa_dif": "img/dif/onlyoffice_guiones_p1_s525608750.1bb3b530.webp"
   },
   "onlyoffice:ovillo:portada": {
    "clase": "na",
@@ -5598,7 +5767,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 52.348,
-   "imagen": "img/onlyoffice_ovillo_p1.webp"
+   "imagen": "img/onlyoffice_ovillo_p1.773898fa.webp",
+   "mapa_dif": "img/dif/onlyoffice_ovillo_p1_s525608750.f57b35f3.webp"
   },
   "onlyoffice:cebolla:portada": {
    "clase": "ok",
@@ -5613,7 +5783,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.482,
-   "imagen": "img/onlyoffice_cebolla_p1.webp"
+   "imagen": "img/onlyoffice_cebolla_p1.b966b462.webp",
+   "mapa_dif": "img/dif/onlyoffice_cebolla_p1_s525608750.e4052d6c.webp"
   },
   "onlyoffice:helipuerto:portada": {
    "clase": "limite",
@@ -5928,7 +6099,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.672,
-   "imagen": "img/centollo_fractal_p1.webp"
+   "imagen": "img/centollo_fractal_p1.d68a06ee.webp",
+   "mapa_dif": "img/dif/centollo_fractal_p1_s525608750.8004a1c6.webp"
   },
   "centollo:gigapixel:portada": {
    "clase": "ok",
@@ -5943,7 +6115,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.133,
-   "imagen": "img/centollo_gigapixel_p1.webp"
+   "imagen": "img/centollo_gigapixel_p1.31ca298a.webp",
+   "mapa_dif": "img/dif/centollo_gigapixel_p1_s525608750.f5ec48dc.webp"
   },
   "centollo:abismo:portada": {
    "clase": "ok",
@@ -5958,7 +6131,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/centollo_abismo_p1.webp"
+   "imagen": "img/centollo_abismo_p1.e95cf605.webp"
   },
   "centollo:malla:portada": {
    "clase": "ok",
@@ -5973,7 +6146,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/centollo_malla_p1.webp"
+   "imagen": "img/centollo_malla_p1.1cd1ab2b.webp"
   },
   "centollo:infinito:portada": {
    "clase": "ok",
@@ -5988,7 +6161,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.39,
-   "imagen": "img/centollo_infinito_p1.webp"
+   "imagen": "img/centollo_infinito_p1.51368505.webp",
+   "mapa_dif": "img/dif/centollo_infinito_p1_s525608750.f273d089.webp"
   },
   "centollo:babel:portada": {
    "clase": "ok",
@@ -6003,7 +6177,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.355,
-   "imagen": "img/centollo_babel_p1.webp"
+   "imagen": "img/centollo_babel_p1.de1c7e46.webp",
+   "mapa_dif": "img/dif/centollo_babel_p1_s525608750.a7e5365f.webp"
   },
   "centollo:oraculo:portada": {
    "clase": "ok",
@@ -6018,7 +6193,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.961,
-   "imagen": "img/centollo_oraculo_p1.webp"
+   "imagen": "img/centollo_oraculo_p1.a41625b2.webp",
+   "mapa_dif": "img/dif/centollo_oraculo_p1_s525608750.560adfe7.webp"
   },
   "centollo:firmamento:portada": {
    "clase": "ok",
@@ -6033,7 +6209,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.048,
-   "imagen": "img/centollo_firmamento_p1.webp"
+   "imagen": "img/centollo_firmamento_p1.d075f2d5.webp",
+   "mapa_dif": "img/dif/centollo_firmamento_p1_s525608750.9f355122.webp"
   },
   "centollo:enigma:portada": {
    "clase": "ok",
@@ -6048,7 +6225,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.044,
-   "imagen": "img/centollo_enigma_p1.webp"
+   "imagen": "img/centollo_enigma_p1.e93cbf2a.webp",
+   "mapa_dif": "img/dif/centollo_enigma_p1_s525608750.7e5b08e8.webp"
   },
   "centollo:guiones:portada": {
    "clase": "ok",
@@ -6063,7 +6241,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.643,
-   "imagen": "img/centollo_guiones_p1.webp"
+   "imagen": "img/centollo_guiones_p1.4dc51e2f.webp",
+   "mapa_dif": "img/dif/centollo_guiones_p1_s525608750.71935921.webp"
   },
   "centollo:ovillo:portada": {
    "clase": "na",
@@ -6123,7 +6302,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.306,
-   "imagen": "img/centollo_infinito_p982335.webp"
+   "imagen": "img/centollo_infinito_p982335.152d0442.webp",
+   "mapa_dif": "img/dif/centollo_infinito_p982335_s525608750.29b0d641.webp"
   },
   "centollo:infinito:honda": {
    "clase": "ok",
@@ -6138,7 +6318,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.268,
-   "imagen": "img/centollo_infinito_p999999.webp"
+   "imagen": "img/centollo_infinito_p999999.ca28d339.webp",
+   "mapa_dif": "img/dif/centollo_infinito_p999999_s525608750.3d92db32.webp"
   },
   "centollo:babel:zoom": {
    "clase": "ok",
@@ -6153,7 +6334,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.638,
-   "imagen": "img/centollo_babel_p2.webp"
+   "imagen": "img/centollo_babel_p2.fc1e4861.webp",
+   "mapa_dif": "img/dif/centollo_babel_p2_s525608750.bc04573a.webp"
   },
   "tinta:fractal:portada": {
    "clase": "limite",
@@ -6183,7 +6365,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 2.088,
-   "imagen": "img/tinta_gigapixel_p1.webp"
+   "imagen": "img/tinta_gigapixel_p1.bba41cc5.webp",
+   "mapa_dif": "img/dif/tinta_gigapixel_p1_s525608750.813408b5.webp"
   },
   "tinta:abismo:portada": {
    "clase": "ok",
@@ -6198,7 +6381,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/tinta_abismo_p1.webp"
+   "imagen": "img/tinta_abismo_p1.deb233ae.webp"
   },
   "tinta:malla:portada": {
    "clase": "ok",
@@ -6213,7 +6396,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/tinta_malla_p1.webp"
+   "imagen": "img/tinta_malla_p1.713679e1.webp"
   },
   "tinta:infinito:portada": {
    "clase": "na",
@@ -6258,7 +6441,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 5.144,
-   "imagen": "img/tinta_oraculo_p1.webp"
+   "imagen": "img/tinta_oraculo_p1.dbd7e88d.webp",
+   "mapa_dif": "img/dif/tinta_oraculo_p1_s525608750.0f5dd757.webp"
   },
   "tinta:firmamento:portada": {
    "clase": "limite",
@@ -6303,7 +6487,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 51.446,
-   "imagen": "img/tinta_guiones_p1.webp"
+   "imagen": "img/tinta_guiones_p1.29f43d8f.webp",
+   "mapa_dif": "img/dif/tinta_guiones_p1_s525608750.9cda4a0b.webp"
   },
   "tinta:ovillo:portada": {
    "clase": "limite",
@@ -6348,7 +6533,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.406,
-   "imagen": "img/tinta_helipuerto_p1.webp"
+   "imagen": "img/tinta_helipuerto_p1.9c65c1e3.webp",
+   "mapa_dif": "img/dif/tinta_helipuerto_p1_s525608750.bef203fa.webp"
   },
   "tinta:infinito:aleatoria": {
    "clase": "na",
@@ -6408,7 +6594,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 2.715,
-   "imagen": "img/teseo_fractal_p1.webp"
+   "imagen": "img/teseo_fractal_p1.056bb9c9.webp",
+   "mapa_dif": "img/dif/teseo_fractal_p1_s525608750.8d44db38.webp"
   },
   "teseo:gigapixel:portada": {
    "clase": "ok",
@@ -6423,7 +6610,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.042,
-   "imagen": "img/teseo_gigapixel_p1.webp"
+   "imagen": "img/teseo_gigapixel_p1.b4db24c1.webp",
+   "mapa_dif": "img/dif/teseo_gigapixel_p1_s525608750.5e3a660c.webp"
   },
   "teseo:abismo:portada": {
    "clase": "ok",
@@ -6438,7 +6626,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/teseo_abismo_p1.webp"
+   "imagen": "img/teseo_abismo_p1.bdc65fa4.webp"
   },
   "teseo:malla:portada": {
    "clase": "ok",
@@ -6453,7 +6641,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/teseo_malla_p1.webp"
+   "imagen": "img/teseo_malla_p1.6d38d00c.webp"
   },
   "teseo:infinito:portada": {
    "clase": "ok",
@@ -6468,7 +6656,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.674,
-   "imagen": "img/teseo_infinito_p1.webp"
+   "imagen": "img/teseo_infinito_p1.238b22e9.webp",
+   "mapa_dif": "img/dif/teseo_infinito_p1_s525608750.1aa18b1c.webp"
   },
   "teseo:babel:portada": {
    "clase": "ok",
@@ -6483,7 +6672,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.26,
-   "imagen": "img/teseo_babel_p1.webp"
+   "imagen": "img/teseo_babel_p1.db99a3ac.webp",
+   "mapa_dif": "img/dif/teseo_babel_p1_s525608750.63e9e1d2.webp"
   },
   "teseo:oraculo:portada": {
    "clase": "ok",
@@ -6498,7 +6688,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.97,
-   "imagen": "img/teseo_oraculo_p1.webp"
+   "imagen": "img/teseo_oraculo_p1.c1fb1385.webp",
+   "mapa_dif": "img/dif/teseo_oraculo_p1_s525608750.98f0ffa9.webp"
   },
   "teseo:firmamento:portada": {
    "clase": "ok",
@@ -6513,7 +6704,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.051,
-   "imagen": "img/teseo_firmamento_p1.webp"
+   "imagen": "img/teseo_firmamento_p1.9d2ce6a1.webp",
+   "mapa_dif": "img/dif/teseo_firmamento_p1_s525608750.6795ef90.webp"
   },
   "teseo:enigma:portada": {
    "clase": "ok",
@@ -6528,7 +6720,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.048,
-   "imagen": "img/teseo_enigma_p1.webp"
+   "imagen": "img/teseo_enigma_p1.87a4ff6c.webp",
+   "mapa_dif": "img/dif/teseo_enigma_p1_s525608750.cb9c599b.webp"
   },
   "teseo:guiones:portada": {
    "clase": "ok",
@@ -6543,7 +6736,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 2.39,
-   "imagen": "img/teseo_guiones_p1.webp"
+   "imagen": "img/teseo_guiones_p1.f977cb0b.webp",
+   "mapa_dif": "img/dif/teseo_guiones_p1_s525608750.54c7e566.webp"
   },
   "teseo:ovillo:portada": {
    "clase": "ok",
@@ -6558,7 +6752,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.02,
-   "imagen": "img/teseo_ovillo_p1.webp"
+   "imagen": "img/teseo_ovillo_p1.5955e49c.webp",
+   "mapa_dif": "img/dif/teseo_ovillo_p1_s525608750.3e7590d5.webp"
   },
   "teseo:cebolla:portada": {
    "clase": "limite",
@@ -6588,7 +6783,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.167,
-   "imagen": "img/teseo_helipuerto_p1.webp"
+   "imagen": "img/teseo_helipuerto_p1.82e30a77.webp",
+   "mapa_dif": "img/dif/teseo_helipuerto_p1_s525608750.9d3f71c9.webp"
   },
   "teseo:infinito:aleatoria": {
    "clase": "ok",
@@ -6603,7 +6799,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.659,
-   "imagen": "img/teseo_infinito_p982335.webp"
+   "imagen": "img/teseo_infinito_p982335.ed31361d.webp",
+   "mapa_dif": "img/dif/teseo_infinito_p982335_s525608750.8783841b.webp"
   },
   "teseo:infinito:honda": {
    "clase": "ok",
@@ -6618,7 +6815,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.58,
-   "imagen": "img/teseo_infinito_p999999.webp"
+   "imagen": "img/teseo_infinito_p999999.a82ac6ae.webp",
+   "mapa_dif": "img/dif/teseo_infinito_p999999_s525608750.7b891752.webp"
   },
   "teseo:babel:zoom": {
    "clase": "ok",
@@ -6633,7 +6831,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.258,
-   "imagen": "img/teseo_babel_p2.webp"
+   "imagen": "img/teseo_babel_p2.f2b07fec.webp",
+   "mapa_dif": "img/dif/teseo_babel_p2_s525608750.4a3ab44b.webp"
   },
   "gopdf:fractal:portada": {
    "clase": "ok",
@@ -6648,7 +6847,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.247,
-   "imagen": "img/gopdf_fractal_p1.webp"
+   "imagen": "img/gopdf_fractal_p1.5ddb34f0.webp",
+   "mapa_dif": "img/dif/gopdf_fractal_p1_s525608750.c4a41807.webp"
   },
   "gopdf:gigapixel:portada": {
    "clase": "ok",
@@ -6663,7 +6863,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.13,
-   "imagen": "img/gopdf_gigapixel_p1.webp"
+   "imagen": "img/gopdf_gigapixel_p1.737aea89.webp",
+   "mapa_dif": "img/dif/gopdf_gigapixel_p1_s525608750.ff908394.webp"
   },
   "gopdf:abismo:portada": {
    "clase": "ok",
@@ -6678,7 +6879,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/gopdf_abismo_p1.webp"
+   "imagen": "img/gopdf_abismo_p1.404ba5a1.webp"
   },
   "gopdf:malla:portada": {
    "clase": "ok",
@@ -6693,7 +6894,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/gopdf_malla_p1.webp"
+   "imagen": "img/gopdf_malla_p1.ef526ece.webp"
   },
   "gopdf:infinito:portada": {
    "clase": "ok",
@@ -6708,7 +6909,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.277,
-   "imagen": "img/gopdf_infinito_p1.webp"
+   "imagen": "img/gopdf_infinito_p1.32616226.webp",
+   "mapa_dif": "img/dif/gopdf_infinito_p1_s525608750.dd07d57a.webp"
   },
   "gopdf:babel:portada": {
    "clase": "ok",
@@ -6723,7 +6925,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.442,
-   "imagen": "img/gopdf_babel_p1.webp"
+   "imagen": "img/gopdf_babel_p1.b28c2878.webp",
+   "mapa_dif": "img/dif/gopdf_babel_p1_s525608750.486ba8ed.webp"
   },
   "gopdf:oraculo:portada": {
    "clase": "ok",
@@ -6738,7 +6941,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.958,
-   "imagen": "img/gopdf_oraculo_p1.webp"
+   "imagen": "img/gopdf_oraculo_p1.94d997c0.webp",
+   "mapa_dif": "img/dif/gopdf_oraculo_p1_s525608750.3a3400be.webp"
   },
   "gopdf:firmamento:portada": {
    "clase": "ok",
@@ -6753,7 +6957,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.046,
-   "imagen": "img/gopdf_firmamento_p1.webp"
+   "imagen": "img/gopdf_firmamento_p1.5411d169.webp",
+   "mapa_dif": "img/dif/gopdf_firmamento_p1_s525608750.61a78b6b.webp"
   },
   "gopdf:enigma:portada": {
    "clase": "ok",
@@ -6768,7 +6973,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.041,
-   "imagen": "img/gopdf_enigma_p1.webp"
+   "imagen": "img/gopdf_enigma_p1.7fcf45e2.webp",
+   "mapa_dif": "img/dif/gopdf_enigma_p1_s525608750.c20744ae.webp"
   },
   "gopdf:guiones:portada": {
    "clase": "ok",
@@ -6783,7 +6989,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 2.388,
-   "imagen": "img/gopdf_guiones_p1.webp"
+   "imagen": "img/gopdf_guiones_p1.a75e2b2a.webp",
+   "mapa_dif": "img/dif/gopdf_guiones_p1_s525608750.c3cfa343.webp"
   },
   "gopdf:ovillo:portada": {
    "clase": "ok",
@@ -6798,7 +7005,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.223,
-   "imagen": "img/gopdf_ovillo_p1.webp"
+   "imagen": "img/gopdf_ovillo_p1.2ba3aee0.webp",
+   "mapa_dif": "img/dif/gopdf_ovillo_p1_s525608750.4d04c9c1.webp"
   },
   "gopdf:cebolla:portada": {
    "clase": "ok",
@@ -6813,7 +7021,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.1,
-   "imagen": "img/gopdf_cebolla_p1.webp"
+   "imagen": "img/gopdf_cebolla_p1.399d5888.webp",
+   "mapa_dif": "img/dif/gopdf_cebolla_p1_s525608750.9e1c87f9.webp"
   },
   "gopdf:helipuerto:portada": {
    "clase": "ok",
@@ -6828,7 +7037,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.155,
-   "imagen": "img/gopdf_helipuerto_p1.webp"
+   "imagen": "img/gopdf_helipuerto_p1.5931e92e.webp",
+   "mapa_dif": "img/dif/gopdf_helipuerto_p1_s525608750.0df1d88c.webp"
   },
   "gopdf:infinito:aleatoria": {
    "clase": "ok",
@@ -6843,7 +7053,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.504,
-   "imagen": "img/gopdf_infinito_p982335.webp"
+   "imagen": "img/gopdf_infinito_p982335.88ee952e.webp",
+   "mapa_dif": "img/dif/gopdf_infinito_p982335_s525608750.fab0566b.webp"
   },
   "gopdf:infinito:honda": {
    "clase": "ok",
@@ -6858,7 +7069,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.441,
-   "imagen": "img/gopdf_infinito_p999999.webp"
+   "imagen": "img/gopdf_infinito_p999999.10250728.webp",
+   "mapa_dif": "img/dif/gopdf_infinito_p999999_s525608750.a1a5a4e0.webp"
   },
   "gopdf:babel:zoom": {
    "clase": "ok",
@@ -6873,7 +7085,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.532,
-   "imagen": "img/gopdf_babel_p2.webp"
+   "imagen": "img/gopdf_babel_p2.668ec899.webp",
+   "mapa_dif": "img/dif/gopdf_babel_p2_s525608750.ce164127.webp"
   },
   "reader-core:fractal:portada": {
    "clase": "ok",
@@ -6888,8 +7101,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.056,
-   "imagen": "img/reader-core_fractal_p1.webp",
-   "referencia": "img/referencia_fractal_p1_118365184.webp"
+   "imagen": "img/reader-core_fractal_p1.f4912761.webp",
+   "referencia": "img/referencia_fractal_p1_118365184.b825e0b7.webp",
+   "mapa_dif": "img/dif/reader-core_fractal_p1_s118365184.053fdc97.webp"
   },
   "reader-core:gigapixel:portada": {
    "clase": "ok",
@@ -6904,8 +7118,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.956,
-   "imagen": "img/reader-core_gigapixel_p1.webp",
-   "referencia": "img/referencia_gigapixel_p1_118365184.webp"
+   "imagen": "img/reader-core_gigapixel_p1.db0188b4.webp",
+   "referencia": "img/referencia_gigapixel_p1_118365184.00985762.webp",
+   "mapa_dif": "img/dif/reader-core_gigapixel_p1_s118365184.63666df0.webp"
   },
   "reader-core:abismo:portada": {
    "clase": "ok",
@@ -6920,7 +7135,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/reader-core_abismo_p1.webp"
+   "imagen": "img/reader-core_abismo_p1.deca8896.webp"
   },
   "reader-core:malla:portada": {
    "clase": "ok",
@@ -6935,7 +7150,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/reader-core_malla_p1.webp"
+   "imagen": "img/reader-core_malla_p1.9b5b00b6.webp"
   },
   "reader-core:infinito:portada": {
    "clase": "ok",
@@ -6950,8 +7165,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.616,
-   "imagen": "img/reader-core_infinito_p1.webp",
-   "referencia": "img/referencia_infinito_p1_118365184.webp"
+   "imagen": "img/reader-core_infinito_p1.bded99c0.webp",
+   "referencia": "img/referencia_infinito_p1_118365184.f763f43d.webp",
+   "mapa_dif": "img/dif/reader-core_infinito_p1_s118365184.e8256138.webp"
   },
   "reader-core:babel:portada": {
    "clase": "ok",
@@ -6966,8 +7182,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.935,
-   "imagen": "img/reader-core_babel_p1.webp",
-   "referencia": "img/referencia_babel_p1_118365184.webp"
+   "imagen": "img/reader-core_babel_p1.59fd3697.webp",
+   "referencia": "img/referencia_babel_p1_118365184.ee32f3fa.webp",
+   "mapa_dif": "img/dif/reader-core_babel_p1_s118365184.4c81d2d6.webp"
   },
   "reader-core:oraculo:portada": {
    "clase": "ok",
@@ -6982,8 +7199,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.222,
-   "imagen": "img/reader-core_oraculo_p1.webp",
-   "referencia": "img/referencia_oraculo_p1_118365184.webp"
+   "imagen": "img/reader-core_oraculo_p1.c7d020a9.webp",
+   "referencia": "img/referencia_oraculo_p1_118365184.c1ec1758.webp",
+   "mapa_dif": "img/dif/reader-core_oraculo_p1_s118365184.b8b6a8fe.webp"
   },
   "reader-core:firmamento:portada": {
    "clase": "ok",
@@ -6998,8 +7216,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.08,
-   "imagen": "img/reader-core_firmamento_p1.webp",
-   "referencia": "img/referencia_firmamento_p1_118365184.webp"
+   "imagen": "img/reader-core_firmamento_p1.5af47307.webp",
+   "referencia": "img/referencia_firmamento_p1_118365184.49fbac56.webp",
+   "mapa_dif": "img/dif/reader-core_firmamento_p1_s118365184.451ed8ff.webp"
   },
   "reader-core:enigma:portada": {
    "clase": "ok",
@@ -7014,8 +7233,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.092,
-   "imagen": "img/reader-core_enigma_p1.webp",
-   "referencia": "img/referencia_enigma_p1_118365184.webp"
+   "imagen": "img/reader-core_enigma_p1.f90c9fad.webp",
+   "referencia": "img/referencia_enigma_p1_118365184.dace2ae5.webp",
+   "mapa_dif": "img/dif/reader-core_enigma_p1_s118365184.33d8dca3.webp"
   },
   "reader-core:guiones:portada": {
    "clase": "ok",
@@ -7030,8 +7250,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 2.769,
-   "imagen": "img/reader-core_guiones_p1.webp",
-   "referencia": "img/referencia_guiones_p1_118365184.webp"
+   "imagen": "img/reader-core_guiones_p1.474f6da9.webp",
+   "referencia": "img/referencia_guiones_p1_118365184.a40334d3.webp",
+   "mapa_dif": "img/dif/reader-core_guiones_p1_s118365184.02f9f8b6.webp"
   },
   "reader-core:ovillo:portada": {
    "clase": "ok",
@@ -7046,8 +7267,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.414,
-   "imagen": "img/reader-core_ovillo_p1.webp",
-   "referencia": "img/referencia_ovillo_p1_118365184.webp"
+   "imagen": "img/reader-core_ovillo_p1.3cb280f6.webp",
+   "referencia": "img/referencia_ovillo_p1_118365184.88800e63.webp",
+   "mapa_dif": "img/dif/reader-core_ovillo_p1_s118365184.70efc630.webp"
   },
   "reader-core:cebolla:portada": {
    "clase": "ok",
@@ -7062,8 +7284,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.111,
-   "imagen": "img/reader-core_cebolla_p1.webp",
-   "referencia": "img/referencia_cebolla_p1_118365184.webp"
+   "imagen": "img/reader-core_cebolla_p1.02385873.webp",
+   "referencia": "img/referencia_cebolla_p1_118365184.628584d4.webp",
+   "mapa_dif": "img/dif/reader-core_cebolla_p1_s118365184.7dc74e7f.webp"
   },
   "reader-core:helipuerto:portada": {
    "clase": "ok",
@@ -7078,8 +7301,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.206,
-   "imagen": "img/reader-core_helipuerto_p1.webp",
-   "referencia": "img/referencia_helipuerto_p1_118365184.webp"
+   "imagen": "img/reader-core_helipuerto_p1.05ac7109.webp",
+   "referencia": "img/referencia_helipuerto_p1_118365184.bddfa4e1.webp",
+   "mapa_dif": "img/dif/reader-core_helipuerto_p1_s118365184.4fa99b3e.webp"
   },
   "reader-core:infinito:aleatoria": {
    "clase": "ok",
@@ -7094,8 +7318,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.698,
-   "imagen": "img/reader-core_infinito_p982335.webp",
-   "referencia": "img/referencia_infinito_p982335_118365184.webp"
+   "imagen": "img/reader-core_infinito_p982335.8b7ffb32.webp",
+   "referencia": "img/referencia_infinito_p982335_118365184.cc005bd2.webp",
+   "mapa_dif": "img/dif/reader-core_infinito_p982335_s118365184.c63ec2e7.webp"
   },
   "reader-core:infinito:honda": {
    "clase": "ok",
@@ -7110,8 +7335,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.037,
-   "imagen": "img/reader-core_infinito_p999999.webp",
-   "referencia": "img/referencia_infinito_p999999_118365184.webp"
+   "imagen": "img/reader-core_infinito_p999999.eb3878d4.webp",
+   "referencia": "img/referencia_infinito_p999999_118365184.fd4a0ac6.webp",
+   "mapa_dif": "img/dif/reader-core_infinito_p999999_s118365184.bed58fbc.webp"
   },
   "reader-core:babel:zoom": {
    "clase": "ok",
@@ -7126,8 +7352,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.614,
-   "imagen": "img/reader-core_babel_p2.webp",
-   "referencia": "img/referencia_babel_p2_118365184.webp"
+   "imagen": "img/reader-core_babel_p2.ddc38c38.webp",
+   "referencia": "img/referencia_babel_p2_118365184.564f08c9.webp",
+   "mapa_dif": "img/dif/reader-core_babel_p2_s118365184.a1e7036d.webp"
   },
   "cotapdf:fractal:portada": {
    "clase": "ok",
@@ -7142,7 +7369,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 8.969,
-   "imagen": "img/cotapdf_fractal_p1.webp"
+   "imagen": "img/cotapdf_fractal_p1.aa544a94.webp",
+   "mapa_dif": "img/dif/cotapdf_fractal_p1_s525608750.09ea8098.webp"
   },
   "cotapdf:gigapixel:portada": {
    "clase": "ok",
@@ -7157,7 +7385,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.585,
-   "imagen": "img/cotapdf_gigapixel_p1.webp"
+   "imagen": "img/cotapdf_gigapixel_p1.c76e75cf.webp",
+   "mapa_dif": "img/dif/cotapdf_gigapixel_p1_s525608750.68cff8a2.webp"
   },
   "cotapdf:abismo:portada": {
    "clase": "ok",
@@ -7172,7 +7401,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/cotapdf_abismo_p1.webp"
+   "imagen": "img/cotapdf_abismo_p1.6e416ec2.webp"
   },
   "cotapdf:malla:portada": {
    "clase": "na",
@@ -7187,7 +7416,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/cotapdf_malla_p1.webp"
+   "imagen": "img/cotapdf_malla_p1.1db903a5.webp"
   },
   "cotapdf:infinito:portada": {
    "clase": "ok",
@@ -7202,7 +7431,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.678,
-   "imagen": "img/cotapdf_infinito_p1.webp"
+   "imagen": "img/cotapdf_infinito_p1.c1c31610.webp",
+   "mapa_dif": "img/dif/cotapdf_infinito_p1_s525608750.16671d3b.webp"
   },
   "cotapdf:babel:portada": {
    "clase": "ok",
@@ -7217,7 +7447,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 7.245,
-   "imagen": "img/cotapdf_babel_p1.webp"
+   "imagen": "img/cotapdf_babel_p1.cca44414.webp",
+   "mapa_dif": "img/dif/cotapdf_babel_p1_s525608750.f9e477e5.webp"
   },
   "cotapdf:oraculo:portada": {
    "clase": "ok",
@@ -7232,7 +7463,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.978,
-   "imagen": "img/cotapdf_oraculo_p1.webp"
+   "imagen": "img/cotapdf_oraculo_p1.ad7aae24.webp",
+   "mapa_dif": "img/dif/cotapdf_oraculo_p1_s525608750.3b4d7600.webp"
   },
   "cotapdf:firmamento:portada": {
    "clase": "ok",
@@ -7247,7 +7479,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.068,
-   "imagen": "img/cotapdf_firmamento_p1.webp"
+   "imagen": "img/cotapdf_firmamento_p1.1c3498a3.webp",
+   "mapa_dif": "img/dif/cotapdf_firmamento_p1_s525608750.fe87b2f4.webp"
   },
   "cotapdf:enigma:portada": {
    "clase": "na",
@@ -7262,7 +7495,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 91.29,
-   "imagen": "img/cotapdf_enigma_p1.webp"
+   "imagen": "img/cotapdf_enigma_p1.b2158c86.webp",
+   "mapa_dif": "img/dif/cotapdf_enigma_p1_s525608750.d87f1ead.webp"
   },
   "cotapdf:guiones:portada": {
    "clase": "ok",
@@ -7277,7 +7511,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 2.589,
-   "imagen": "img/cotapdf_guiones_p1.webp"
+   "imagen": "img/cotapdf_guiones_p1.3b6e2a68.webp",
+   "mapa_dif": "img/dif/cotapdf_guiones_p1_s525608750.69d3bcc0.webp"
   },
   "cotapdf:ovillo:portada": {
    "clase": "na",
@@ -7292,7 +7527,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 21.196,
-   "imagen": "img/cotapdf_ovillo_p1.webp"
+   "imagen": "img/cotapdf_ovillo_p1.1337b22f.webp",
+   "mapa_dif": "img/dif/cotapdf_ovillo_p1_s525608750.f35bd3a6.webp"
   },
   "cotapdf:cebolla:portada": {
    "clase": "ok",
@@ -7307,7 +7543,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.352,
-   "imagen": "img/cotapdf_cebolla_p1.webp"
+   "imagen": "img/cotapdf_cebolla_p1.b5544593.webp",
+   "mapa_dif": "img/dif/cotapdf_cebolla_p1_s525608750.f2a60c02.webp"
   },
   "cotapdf:helipuerto:portada": {
    "clase": "na",
@@ -7322,7 +7559,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 18.913,
-   "imagen": "img/cotapdf_helipuerto_p1.webp"
+   "imagen": "img/cotapdf_helipuerto_p1.983d54a7.webp",
+   "mapa_dif": "img/dif/cotapdf_helipuerto_p1_s525608750.50365ae7.webp"
   },
   "cotapdf:infinito:aleatoria": {
    "clase": "ok",
@@ -7337,7 +7575,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 3.333,
-   "imagen": "img/cotapdf_infinito_p982335.webp"
+   "imagen": "img/cotapdf_infinito_p982335.e11dff44.webp",
+   "mapa_dif": "img/dif/cotapdf_infinito_p982335_s525608750.5ae4e97a.webp"
   },
   "cotapdf:infinito:honda": {
    "clase": "ok",
@@ -7352,7 +7591,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 2.967,
-   "imagen": "img/cotapdf_infinito_p999999.webp"
+   "imagen": "img/cotapdf_infinito_p999999.cc6596e1.webp",
+   "mapa_dif": "img/dif/cotapdf_infinito_p999999_s525608750.38b14612.webp"
   },
   "cotapdf:babel:zoom": {
    "clase": "ok",
@@ -7367,7 +7607,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 3.722,
-   "imagen": "img/cotapdf_babel_p2.webp"
+   "imagen": "img/cotapdf_babel_p2.7fc44708.webp",
+   "mapa_dif": "img/dif/cotapdf_babel_p2_s525608750.ac953ee9.webp"
   },
   "parrocha:fractal:portada": {
    "clase": "ok",
@@ -7382,7 +7623,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.655,
-   "imagen": "img/parrocha_fractal_p1.webp"
+   "imagen": "img/parrocha_fractal_p1.667c2854.webp",
+   "mapa_dif": "img/dif/parrocha_fractal_p1_s525608750.faa2cb2d.webp"
   },
   "parrocha:gigapixel:portada": {
    "clase": "ok",
@@ -7397,7 +7639,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.049,
-   "imagen": "img/parrocha_gigapixel_p1.webp"
+   "imagen": "img/parrocha_gigapixel_p1.100b1847.webp",
+   "mapa_dif": "img/dif/parrocha_gigapixel_p1_s525608750.7217d75b.webp"
   },
   "parrocha:abismo:portada": {
    "clase": "ok",
@@ -7412,7 +7655,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/parrocha_abismo_p1.webp"
+   "imagen": "img/parrocha_abismo_p1.ed34ab92.webp"
   },
   "parrocha:malla:portada": {
    "clase": "ok",
@@ -7427,7 +7670,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/parrocha_malla_p1.webp"
+   "imagen": "img/parrocha_malla_p1.961e8234.webp"
   },
   "parrocha:infinito:portada": {
    "clase": "ok",
@@ -7442,7 +7685,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.913,
-   "imagen": "img/parrocha_infinito_p1.webp"
+   "imagen": "img/parrocha_infinito_p1.51a4d103.webp",
+   "mapa_dif": "img/dif/parrocha_infinito_p1_s525608750.c6c25e84.webp"
   },
   "parrocha:babel:portada": {
    "clase": "ok",
@@ -7457,7 +7701,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.298,
-   "imagen": "img/parrocha_babel_p1.webp"
+   "imagen": "img/parrocha_babel_p1.4ec4b8a6.webp",
+   "mapa_dif": "img/dif/parrocha_babel_p1_s525608750.ca1511bc.webp"
   },
   "parrocha:oraculo:portada": {
    "clase": "ok",
@@ -7472,7 +7717,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.98,
-   "imagen": "img/parrocha_oraculo_p1.webp"
+   "imagen": "img/parrocha_oraculo_p1.6486548f.webp",
+   "mapa_dif": "img/dif/parrocha_oraculo_p1_s525608750.e042296b.webp"
   },
   "parrocha:firmamento:portada": {
    "clase": "ok",
@@ -7487,7 +7733,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.055,
-   "imagen": "img/parrocha_firmamento_p1.webp"
+   "imagen": "img/parrocha_firmamento_p1.1450a252.webp",
+   "mapa_dif": "img/dif/parrocha_firmamento_p1_s525608750.ae753924.webp"
   },
   "parrocha:enigma:portada": {
    "clase": "ok",
@@ -7502,7 +7749,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.058,
-   "imagen": "img/parrocha_enigma_p1.webp"
+   "imagen": "img/parrocha_enigma_p1.b32dfacb.webp",
+   "mapa_dif": "img/dif/parrocha_enigma_p1_s525608750.b84e603b.webp"
   },
   "parrocha:guiones:portada": {
    "clase": "ok",
@@ -7517,7 +7765,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.061,
-   "imagen": "img/parrocha_guiones_p1.webp"
+   "imagen": "img/parrocha_guiones_p1.b1039e6b.webp",
+   "mapa_dif": "img/dif/parrocha_guiones_p1_s525608750.e15a5d30.webp"
   },
   "parrocha:ovillo:portada": {
    "clase": "ok",
@@ -7532,7 +7781,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.124,
-   "imagen": "img/parrocha_ovillo_p1.webp"
+   "imagen": "img/parrocha_ovillo_p1.8005b604.webp",
+   "mapa_dif": "img/dif/parrocha_ovillo_p1_s525608750.d2d5c468.webp"
   },
   "parrocha:cebolla:portada": {
    "clase": "ok",
@@ -7547,7 +7797,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.533,
-   "imagen": "img/parrocha_cebolla_p1.webp"
+   "imagen": "img/parrocha_cebolla_p1.2fd3a9f0.webp",
+   "mapa_dif": "img/dif/parrocha_cebolla_p1_s525608750.90f5726c.webp"
   },
   "parrocha:helipuerto:portada": {
    "clase": "ok",
@@ -7562,7 +7813,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.171,
-   "imagen": "img/parrocha_helipuerto_p1.webp"
+   "imagen": "img/parrocha_helipuerto_p1.77c41899.webp",
+   "mapa_dif": "img/dif/parrocha_helipuerto_p1_s525608750.41aec89b.webp"
   },
   "parrocha:infinito:aleatoria": {
    "clase": "ok",
@@ -7577,7 +7829,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.406,
-   "imagen": "img/parrocha_infinito_p982335.webp"
+   "imagen": "img/parrocha_infinito_p982335.3d96b20f.webp",
+   "mapa_dif": "img/dif/parrocha_infinito_p982335_s525608750.26730e65.webp"
   },
   "parrocha:infinito:honda": {
    "clase": "ok",
@@ -7592,7 +7845,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.242,
-   "imagen": "img/parrocha_infinito_p999999.webp"
+   "imagen": "img/parrocha_infinito_p999999.3ea46c67.webp",
+   "mapa_dif": "img/dif/parrocha_infinito_p999999_s525608750.3aebb110.webp"
   },
   "parrocha:babel:zoom": {
    "clase": "ok",
@@ -7607,7 +7861,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.397,
-   "imagen": "img/parrocha_babel_p2.webp"
+   "imagen": "img/parrocha_babel_p2.c4cfc2c1.webp",
+   "mapa_dif": "img/dif/parrocha_babel_p2_s525608750.a262e632.webp"
   },
   "goodhartpdf:fractal:portada": {
    "clase": "na",
@@ -7757,7 +8012,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 47.527,
-   "imagen": "img/goodhartpdf_guiones_p1.webp"
+   "imagen": "img/goodhartpdf_guiones_p1.303d8593.webp",
+   "mapa_dif": "img/dif/goodhartpdf_guiones_p1_s525608750.99a9f860.webp"
   },
   "goodhartpdf:ovillo:portada": {
    "clase": "na",
@@ -7862,7 +8118,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.402,
-   "imagen": "img/zigzagpdf_fractal_p1.webp"
+   "imagen": "img/zigzagpdf_fractal_p1.fcf9c24c.webp",
+   "mapa_dif": "img/dif/zigzagpdf_fractal_p1_s525608750.449cc00a.webp"
   },
   "zigzagpdf:gigapixel:portada": {
    "clase": "ok",
@@ -7877,7 +8134,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.658,
-   "imagen": "img/zigzagpdf_gigapixel_p1.webp"
+   "imagen": "img/zigzagpdf_gigapixel_p1.2f9f6855.webp",
+   "mapa_dif": "img/dif/zigzagpdf_gigapixel_p1_s525608750.a444b39e.webp"
   },
   "zigzagpdf:abismo:portada": {
    "clase": "ok",
@@ -7892,7 +8150,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/zigzagpdf_abismo_p1.webp"
+   "imagen": "img/zigzagpdf_abismo_p1.7d414980.webp"
   },
   "zigzagpdf:malla:portada": {
    "clase": "ok",
@@ -7907,7 +8165,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/zigzagpdf_malla_p1.webp"
+   "imagen": "img/zigzagpdf_malla_p1.a249c15e.webp"
   },
   "zigzagpdf:infinito:portada": {
    "clase": "ok",
@@ -7922,7 +8180,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.014,
-   "imagen": "img/zigzagpdf_infinito_p1.webp"
+   "imagen": "img/zigzagpdf_infinito_p1.eba9bcdd.webp",
+   "mapa_dif": "img/dif/zigzagpdf_infinito_p1_s525608750.35260b90.webp"
   },
   "zigzagpdf:babel:portada": {
    "clase": "ok",
@@ -7937,7 +8196,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.553,
-   "imagen": "img/zigzagpdf_babel_p1.webp"
+   "imagen": "img/zigzagpdf_babel_p1.8f041a41.webp",
+   "mapa_dif": "img/dif/zigzagpdf_babel_p1_s525608750.51ab6f71.webp"
   },
   "zigzagpdf:oraculo:portada": {
    "clase": "ok",
@@ -7952,7 +8212,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.969,
-   "imagen": "img/zigzagpdf_oraculo_p1.webp"
+   "imagen": "img/zigzagpdf_oraculo_p1.8bdf7328.webp",
+   "mapa_dif": "img/dif/zigzagpdf_oraculo_p1_s525608750.e31ed63d.webp"
   },
   "zigzagpdf:firmamento:portada": {
    "clase": "ok",
@@ -7967,7 +8228,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.059,
-   "imagen": "img/zigzagpdf_firmamento_p1.webp"
+   "imagen": "img/zigzagpdf_firmamento_p1.50b6fa8a.webp",
+   "mapa_dif": "img/dif/zigzagpdf_firmamento_p1_s525608750.ce36cfaf.webp"
   },
   "zigzagpdf:enigma:portada": {
    "clase": "ok",
@@ -7982,7 +8244,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.062,
-   "imagen": "img/zigzagpdf_enigma_p1.webp"
+   "imagen": "img/zigzagpdf_enigma_p1.31c7a459.webp",
+   "mapa_dif": "img/dif/zigzagpdf_enigma_p1_s525608750.acded533.webp"
   },
   "zigzagpdf:guiones:portada": {
    "clase": "ok",
@@ -7997,7 +8260,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.433,
-   "imagen": "img/zigzagpdf_guiones_p1.webp"
+   "imagen": "img/zigzagpdf_guiones_p1.5d6a4cfd.webp",
+   "mapa_dif": "img/dif/zigzagpdf_guiones_p1_s525608750.6956200f.webp"
   },
   "zigzagpdf:ovillo:portada": {
    "clase": "na",
@@ -8012,7 +8276,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 21.164,
-   "imagen": "img/zigzagpdf_ovillo_p1.webp"
+   "imagen": "img/zigzagpdf_ovillo_p1.bedb380d.webp",
+   "mapa_dif": "img/dif/zigzagpdf_ovillo_p1_s525608750.d1e62901.webp"
   },
   "zigzagpdf:cebolla:portada": {
    "clase": "ok",
@@ -8027,7 +8292,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.177,
-   "imagen": "img/zigzagpdf_cebolla_p1.webp"
+   "imagen": "img/zigzagpdf_cebolla_p1.39ae06d3.webp",
+   "mapa_dif": "img/dif/zigzagpdf_cebolla_p1_s525608750.24789161.webp"
   },
   "zigzagpdf:helipuerto:portada": {
    "clase": "ok",
@@ -8042,7 +8308,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.358,
-   "imagen": "img/zigzagpdf_helipuerto_p1.webp"
+   "imagen": "img/zigzagpdf_helipuerto_p1.95d6e355.webp",
+   "mapa_dif": "img/dif/zigzagpdf_helipuerto_p1_s525608750.9c4231dc.webp"
   },
   "zigzagpdf:infinito:aleatoria": {
    "clase": "ok",
@@ -8057,7 +8324,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.471,
-   "imagen": "img/zigzagpdf_infinito_p982335.webp"
+   "imagen": "img/zigzagpdf_infinito_p982335.52d933a5.webp",
+   "mapa_dif": "img/dif/zigzagpdf_infinito_p982335_s525608750.45792761.webp"
   },
   "zigzagpdf:infinito:honda": {
    "clase": "ok",
@@ -8072,7 +8340,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.32,
-   "imagen": "img/zigzagpdf_infinito_p999999.webp"
+   "imagen": "img/zigzagpdf_infinito_p999999.9bba2cdb.webp",
+   "mapa_dif": "img/dif/zigzagpdf_infinito_p999999_s525608750.6564b713.webp"
   },
   "zigzagpdf:babel:zoom": {
    "clase": "ok",
@@ -8087,7 +8356,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.102,
-   "imagen": "img/zigzagpdf_babel_p2.webp"
+   "imagen": "img/zigzagpdf_babel_p2.4878e352.webp",
+   "mapa_dif": "img/dif/zigzagpdf_babel_p2_s525608750.2da5dce2.webp"
   },
   "legio:fractal:portada": {
    "clase": "limite",
@@ -8117,7 +8387,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 2.087,
-   "imagen": "img/legio_gigapixel_p1.webp"
+   "imagen": "img/legio_gigapixel_p1.24e3692c.webp",
+   "mapa_dif": "img/dif/legio_gigapixel_p1_s525608750.0df60e20.webp"
   },
   "legio:abismo:portada": {
    "clase": "ok",
@@ -8132,7 +8403,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/legio_abismo_p1.webp"
+   "imagen": "img/legio_abismo_p1.61ffd3d8.webp"
   },
   "legio:malla:portada": {
    "clase": "ok",
@@ -8147,7 +8418,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/legio_malla_p1.webp"
+   "imagen": "img/legio_malla_p1.a082f657.webp"
   },
   "legio:infinito:portada": {
    "clase": "ok",
@@ -8162,7 +8433,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 4.364,
-   "imagen": "img/legio_infinito_p1.webp"
+   "imagen": "img/legio_infinito_p1.eb6ac273.webp",
+   "mapa_dif": "img/dif/legio_infinito_p1_s525608750.b4353a0d.webp"
   },
   "legio:babel:portada": {
    "clase": "limite",
@@ -8192,7 +8464,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 4.991,
-   "imagen": "img/legio_oraculo_p1.webp"
+   "imagen": "img/legio_oraculo_p1.f0e80a29.webp",
+   "mapa_dif": "img/dif/legio_oraculo_p1_s525608750.6902b51a.webp"
   },
   "legio:firmamento:portada": {
    "clase": "limite",
@@ -8237,7 +8510,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 51.456,
-   "imagen": "img/legio_guiones_p1.webp"
+   "imagen": "img/legio_guiones_p1.d958cf4a.webp",
+   "mapa_dif": "img/dif/legio_guiones_p1_s525608750.d4b67d59.webp"
   },
   "legio:ovillo:portada": {
    "clase": "limite",
@@ -8282,7 +8556,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.386,
-   "imagen": "img/legio_helipuerto_p1.webp"
+   "imagen": "img/legio_helipuerto_p1.b5385e6c.webp",
+   "mapa_dif": "img/dif/legio_helipuerto_p1_s525608750.370f48c3.webp"
   },
   "legio:infinito:aleatoria": {
    "clase": "limite",
@@ -8342,7 +8617,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.291,
-   "imagen": "img/solstice_fractal_p1.webp"
+   "imagen": "img/solstice_fractal_p1.9c45a219.webp",
+   "mapa_dif": "img/dif/solstice_fractal_p1_s525608750.9ccaf817.webp"
   },
   "solstice:gigapixel:portada": {
    "clase": "ok",
@@ -8357,7 +8633,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.049,
-   "imagen": "img/solstice_gigapixel_p1.webp"
+   "imagen": "img/solstice_gigapixel_p1.b0b24481.webp",
+   "mapa_dif": "img/dif/solstice_gigapixel_p1_s525608750.bfdb7ed8.webp"
   },
   "solstice:abismo:portada": {
    "clase": "ok",
@@ -8372,7 +8649,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/solstice_abismo_p1.webp"
+   "imagen": "img/solstice_abismo_p1.b6208c8f.webp"
   },
   "solstice:malla:portada": {
    "clase": "ok",
@@ -8387,7 +8664,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/solstice_malla_p1.webp"
+   "imagen": "img/solstice_malla_p1.edc77ee0.webp"
   },
   "solstice:infinito:portada": {
    "clase": "ok",
@@ -8402,7 +8679,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.166,
-   "imagen": "img/solstice_infinito_p1.webp"
+   "imagen": "img/solstice_infinito_p1.8923f222.webp",
+   "mapa_dif": "img/dif/solstice_infinito_p1_s525608750.5251fbb3.webp"
   },
   "solstice:babel:portada": {
    "clase": "ok",
@@ -8417,7 +8695,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.195,
-   "imagen": "img/solstice_babel_p1.webp"
+   "imagen": "img/solstice_babel_p1.0ca36346.webp",
+   "mapa_dif": "img/dif/solstice_babel_p1_s525608750.22943b14.webp"
   },
   "solstice:oraculo:portada": {
    "clase": "ok",
@@ -8432,7 +8711,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.033,
-   "imagen": "img/solstice_oraculo_p1.webp"
+   "imagen": "img/solstice_oraculo_p1.a1b60a40.webp",
+   "mapa_dif": "img/dif/solstice_oraculo_p1_s525608750.f01ab2a3.webp"
   },
   "solstice:firmamento:portada": {
    "clase": "ok",
@@ -8447,7 +8727,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.066,
-   "imagen": "img/solstice_firmamento_p1.webp"
+   "imagen": "img/solstice_firmamento_p1.f9c5d6a0.webp",
+   "mapa_dif": "img/dif/solstice_firmamento_p1_s525608750.b3d36cdf.webp"
   },
   "solstice:enigma:portada": {
    "clase": "ok",
@@ -8462,7 +8743,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.066,
-   "imagen": "img/solstice_enigma_p1.webp"
+   "imagen": "img/solstice_enigma_p1.5c57c7ac.webp",
+   "mapa_dif": "img/dif/solstice_enigma_p1_s525608750.d8329e00.webp"
   },
   "solstice:guiones:portada": {
    "clase": "ok",
@@ -8477,7 +8759,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.061,
-   "imagen": "img/solstice_guiones_p1.webp"
+   "imagen": "img/solstice_guiones_p1.217e4881.webp",
+   "mapa_dif": "img/dif/solstice_guiones_p1_s525608750.7cce0dc6.webp"
   },
   "solstice:ovillo:portada": {
    "clase": "ok",
@@ -8492,7 +8775,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.303,
-   "imagen": "img/solstice_ovillo_p1.webp"
+   "imagen": "img/solstice_ovillo_p1.52f1d3a5.webp",
+   "mapa_dif": "img/dif/solstice_ovillo_p1_s525608750.0bf31789.webp"
   },
   "solstice:cebolla:portada": {
    "clase": "ok",
@@ -8507,7 +8791,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.265,
-   "imagen": "img/solstice_cebolla_p1.webp"
+   "imagen": "img/solstice_cebolla_p1.d8e79029.webp",
+   "mapa_dif": "img/dif/solstice_cebolla_p1_s525608750.6a0aa88c.webp"
   },
   "solstice:helipuerto:portada": {
    "clase": "ok",
@@ -8522,7 +8807,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.194,
-   "imagen": "img/solstice_helipuerto_p1.webp"
+   "imagen": "img/solstice_helipuerto_p1.1d08e57a.webp",
+   "mapa_dif": "img/dif/solstice_helipuerto_p1_s525608750.600293ea.webp"
   },
   "solstice:infinito:aleatoria": {
    "clase": "ok",
@@ -8537,7 +8823,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.465,
-   "imagen": "img/solstice_infinito_p982335.webp"
+   "imagen": "img/solstice_infinito_p982335.043d1c3b.webp",
+   "mapa_dif": "img/dif/solstice_infinito_p982335_s525608750.c96c21fc.webp"
   },
   "solstice:infinito:honda": {
    "clase": "ok",
@@ -8552,7 +8839,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.629,
-   "imagen": "img/solstice_infinito_p999999.webp"
+   "imagen": "img/solstice_infinito_p999999.aa4c4173.webp",
+   "mapa_dif": "img/dif/solstice_infinito_p999999_s525608750.1de9de21.webp"
   },
   "solstice:babel:zoom": {
    "clase": "ok",
@@ -8567,7 +8855,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.206,
-   "imagen": "img/solstice_babel_p2.webp"
+   "imagen": "img/solstice_babel_p2.dec4ed6e.webp",
+   "mapa_dif": "img/dif/solstice_babel_p2_s525608750.d34cb725.webp"
   },
   "corchete:fractal:portada": {
    "clase": "na",
@@ -8582,7 +8871,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/corchete_fractal_p1.webp"
+   "imagen": "img/corchete_fractal_p1.3bb55d7e.webp"
   },
   "corchete:gigapixel:portada": {
    "clase": "limite",
@@ -8627,7 +8916,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/corchete_malla_p1.webp"
+   "imagen": "img/corchete_malla_p1.4d4cde7e.webp"
   },
   "corchete:infinito:portada": {
    "clase": "na",
@@ -8642,7 +8931,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/corchete_infinito_p1.webp"
+   "imagen": "img/corchete_infinito_p1.abe502d3.webp"
   },
   "corchete:babel:portada": {
    "clase": "na",
@@ -8657,7 +8946,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 124.92,
-   "imagen": "img/corchete_babel_p1.webp"
+   "imagen": "img/corchete_babel_p1.2482807d.webp",
+   "mapa_dif": "img/dif/corchete_babel_p1_s525608750.8b4b0d89.webp"
   },
   "corchete:oraculo:portada": {
    "clase": "na",
@@ -8672,7 +8962,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/corchete_oraculo_p1.webp"
+   "imagen": "img/corchete_oraculo_p1.3bb55d7e.webp"
   },
   "corchete:firmamento:portada": {
    "clase": "limite",
@@ -8702,7 +8992,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/corchete_enigma_p1.webp"
+   "imagen": "img/corchete_enigma_p1.3bb55d7e.webp"
   },
   "corchete:guiones:portada": {
    "clase": "limite",
@@ -8732,7 +9022,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 129.687,
-   "imagen": "img/corchete_ovillo_p1.webp"
+   "imagen": "img/corchete_ovillo_p1.306caec1.webp",
+   "mapa_dif": "img/dif/corchete_ovillo_p1_s525608750.a331d964.webp"
   },
   "corchete:cebolla:portada": {
    "clase": "limite",
@@ -8777,7 +9068,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/corchete_infinito_p982335.webp"
+   "imagen": "img/corchete_infinito_p982335.abe502d3.webp"
   },
   "corchete:infinito:honda": {
    "clase": "na",
@@ -8792,7 +9083,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/corchete_infinito_p999999.webp"
+   "imagen": "img/corchete_infinito_p999999.abe502d3.webp"
   },
   "corchete:babel:zoom": {
    "clase": "na",
@@ -8807,7 +9098,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 126.072,
-   "imagen": "img/corchete_babel_p2.webp"
+   "imagen": "img/corchete_babel_p2.311e39ec.webp",
+   "mapa_dif": "img/dif/corchete_babel_p2_s525608750.a703c470.webp"
   },
   "thorpedf:fractal:portada": {
    "clase": "na",
@@ -8822,7 +9114,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 36.481,
-   "imagen": "img/thorpedf_fractal_p1.webp"
+   "imagen": "img/thorpedf_fractal_p1.54642549.webp",
+   "mapa_dif": "img/dif/thorpedf_fractal_p1_s525608750.7b3e039b.webp"
   },
   "thorpedf:gigapixel:portada": {
    "clase": "na",
@@ -8852,7 +9145,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/thorpedf_abismo_p1.webp"
+   "imagen": "img/thorpedf_abismo_p1.ac922b77.webp"
   },
   "thorpedf:malla:portada": {
    "clase": "na",
@@ -8867,7 +9160,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/thorpedf_malla_p1.webp"
+   "imagen": "img/thorpedf_malla_p1.983d54a7.webp"
   },
   "thorpedf:infinito:portada": {
    "clase": "na",
@@ -8882,7 +9175,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 10.342,
-   "imagen": "img/thorpedf_infinito_p1.webp"
+   "imagen": "img/thorpedf_infinito_p1.4da0def0.webp",
+   "mapa_dif": "img/dif/thorpedf_infinito_p1_s525608750.df5bebee.webp"
   },
   "thorpedf:babel:portada": {
    "clase": "na",
@@ -8897,7 +9191,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 117.637,
-   "imagen": "img/thorpedf_babel_p1.webp"
+   "imagen": "img/thorpedf_babel_p1.1eac4257.webp",
+   "mapa_dif": "img/dif/thorpedf_babel_p1_s525608750.d96a80df.webp"
   },
   "thorpedf:oraculo:portada": {
    "clase": "na",
@@ -8912,7 +9207,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 8.099,
-   "imagen": "img/thorpedf_oraculo_p1.webp"
+   "imagen": "img/thorpedf_oraculo_p1.64b45737.webp",
+   "mapa_dif": "img/dif/thorpedf_oraculo_p1_s525608750.1e138ae0.webp"
   },
   "thorpedf:firmamento:portada": {
    "clase": "na",
@@ -8927,7 +9223,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 206.512,
-   "imagen": "img/thorpedf_firmamento_p1.webp"
+   "imagen": "img/thorpedf_firmamento_p1.983d54a7.webp",
+   "mapa_dif": "img/dif/thorpedf_firmamento_p1_s525608750.8b5e3056.webp"
   },
   "thorpedf:enigma:portada": {
    "clase": "na",
@@ -8942,7 +9239,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 6.709,
-   "imagen": "img/thorpedf_enigma_p1.webp"
+   "imagen": "img/thorpedf_enigma_p1.4abeec04.webp",
+   "mapa_dif": "img/dif/thorpedf_enigma_p1_s525608750.810c0165.webp"
   },
   "thorpedf:guiones:portada": {
    "clase": "na",
@@ -8957,7 +9255,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 127.218,
-   "imagen": "img/thorpedf_guiones_p1.webp"
+   "imagen": "img/thorpedf_guiones_p1.983d54a7.webp",
+   "mapa_dif": "img/dif/thorpedf_guiones_p1_s525608750.de1de2ad.webp"
   },
   "thorpedf:ovillo:portada": {
    "clase": "na",
@@ -8972,7 +9271,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 106.424,
-   "imagen": "img/thorpedf_ovillo_p1.webp"
+   "imagen": "img/thorpedf_ovillo_p1.a885cf6f.webp",
+   "mapa_dif": "img/dif/thorpedf_ovillo_p1_s525608750.831f6857.webp"
   },
   "thorpedf:cebolla:portada": {
    "clase": "na",
@@ -8987,7 +9287,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 92.346,
-   "imagen": "img/thorpedf_cebolla_p1.webp"
+   "imagen": "img/thorpedf_cebolla_p1.983d54a7.webp",
+   "mapa_dif": "img/dif/thorpedf_cebolla_p1_s525608750.90f9c5a2.webp"
   },
   "thorpedf:helipuerto:portada": {
    "clase": "na",
@@ -9002,7 +9303,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 18.913,
-   "imagen": "img/thorpedf_helipuerto_p1.webp"
+   "imagen": "img/thorpedf_helipuerto_p1.983d54a7.webp",
+   "mapa_dif": "img/dif/thorpedf_helipuerto_p1_s525608750.50365ae7.webp"
   },
   "thorpedf:infinito:aleatoria": {
    "clase": "na",
@@ -9017,7 +9319,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 13.568,
-   "imagen": "img/thorpedf_infinito_p982335.webp"
+   "imagen": "img/thorpedf_infinito_p982335.5a3a77a5.webp",
+   "mapa_dif": "img/dif/thorpedf_infinito_p982335_s525608750.196f04e2.webp"
   },
   "thorpedf:infinito:honda": {
    "clase": "na",
@@ -9032,7 +9335,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 12.771,
-   "imagen": "img/thorpedf_infinito_p999999.webp"
+   "imagen": "img/thorpedf_infinito_p999999.11c3a832.webp",
+   "mapa_dif": "img/dif/thorpedf_infinito_p999999_s525608750.26b7cba6.webp"
   },
   "thorpedf:babel:zoom": {
    "clase": "na",
@@ -9047,7 +9351,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 118.704,
-   "imagen": "img/thorpedf_babel_p2.webp"
+   "imagen": "img/thorpedf_babel_p2.207bf5d3.webp",
+   "mapa_dif": "img/dif/thorpedf_babel_p2_s525608750.d0d6cffe.webp"
   },
   "bloodpdf:fractal:portada": {
    "clase": "ok",
@@ -9062,7 +9367,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 2.079,
-   "imagen": "img/bloodpdf_fractal_p1.webp"
+   "imagen": "img/bloodpdf_fractal_p1.822f3740.webp",
+   "mapa_dif": "img/dif/bloodpdf_fractal_p1_s525608750.206cd899.webp"
   },
   "bloodpdf:gigapixel:portada": {
    "clase": "na",
@@ -9077,7 +9383,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 6.134,
-   "imagen": "img/bloodpdf_gigapixel_p1.webp"
+   "imagen": "img/bloodpdf_gigapixel_p1.513755af.webp",
+   "mapa_dif": "img/dif/bloodpdf_gigapixel_p1_s525608750.3b11f35c.webp"
   },
   "bloodpdf:abismo:portada": {
    "clase": "na",
@@ -9092,7 +9399,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/bloodpdf_abismo_p1.webp"
+   "imagen": "img/bloodpdf_abismo_p1.42a829dd.webp"
   },
   "bloodpdf:malla:portada": {
    "clase": "ok",
@@ -9107,7 +9414,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/bloodpdf_malla_p1.webp"
+   "imagen": "img/bloodpdf_malla_p1.d5e575d2.webp"
   },
   "bloodpdf:infinito:portada": {
    "clase": "ok",
@@ -9122,7 +9429,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 2.176,
-   "imagen": "img/bloodpdf_infinito_p1.webp"
+   "imagen": "img/bloodpdf_infinito_p1.8b19c45b.webp",
+   "mapa_dif": "img/dif/bloodpdf_infinito_p1_s525608750.f10d4375.webp"
   },
   "bloodpdf:babel:portada": {
    "clase": "na",
@@ -9137,7 +9445,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 52.592,
-   "imagen": "img/bloodpdf_babel_p1.webp"
+   "imagen": "img/bloodpdf_babel_p1.486d31f8.webp",
+   "mapa_dif": "img/dif/bloodpdf_babel_p1_s525608750.6b892586.webp"
   },
   "bloodpdf:oraculo:portada": {
    "clase": "ok",
@@ -9152,7 +9461,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.797,
-   "imagen": "img/bloodpdf_oraculo_p1.webp"
+   "imagen": "img/bloodpdf_oraculo_p1.95b50a28.webp",
+   "mapa_dif": "img/dif/bloodpdf_oraculo_p1_s525608750.cfde18b4.webp"
   },
   "bloodpdf:firmamento:portada": {
    "clase": "limite",
@@ -9182,7 +9492,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.558,
-   "imagen": "img/bloodpdf_enigma_p1.webp"
+   "imagen": "img/bloodpdf_enigma_p1.3a881f8d.webp",
+   "mapa_dif": "img/dif/bloodpdf_enigma_p1_s525608750.0ff1900c.webp"
   },
   "bloodpdf:guiones:portada": {
    "clase": "na",
@@ -9197,7 +9508,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 2.34,
-   "imagen": "img/bloodpdf_guiones_p1.webp"
+   "imagen": "img/bloodpdf_guiones_p1.64749c4e.webp",
+   "mapa_dif": "img/dif/bloodpdf_guiones_p1_s525608750.a5d5549f.webp"
   },
   "bloodpdf:ovillo:portada": {
    "clase": "ok",
@@ -9212,7 +9524,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.419,
-   "imagen": "img/bloodpdf_ovillo_p1.webp"
+   "imagen": "img/bloodpdf_ovillo_p1.32eea2fc.webp",
+   "mapa_dif": "img/dif/bloodpdf_ovillo_p1_s525608750.5efb0bbe.webp"
   },
   "bloodpdf:cebolla:portada": {
    "clase": "ok",
@@ -9227,7 +9540,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.293,
-   "imagen": "img/bloodpdf_cebolla_p1.webp"
+   "imagen": "img/bloodpdf_cebolla_p1.d4e84f9b.webp",
+   "mapa_dif": "img/dif/bloodpdf_cebolla_p1_s525608750.4b0d226f.webp"
   },
   "bloodpdf:helipuerto:portada": {
    "clase": "ok",
@@ -9242,7 +9556,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.484,
-   "imagen": "img/bloodpdf_helipuerto_p1.webp"
+   "imagen": "img/bloodpdf_helipuerto_p1.7a135219.webp",
+   "mapa_dif": "img/dif/bloodpdf_helipuerto_p1_s525608750.a4d51b52.webp"
   },
   "bloodpdf:infinito:aleatoria": {
    "clase": "ok",
@@ -9257,7 +9572,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 3.751,
-   "imagen": "img/bloodpdf_infinito_p982335.webp"
+   "imagen": "img/bloodpdf_infinito_p982335.c8c4eb1f.webp",
+   "mapa_dif": "img/dif/bloodpdf_infinito_p982335_s525608750.f9cf8e78.webp"
   },
   "bloodpdf:infinito:honda": {
    "clase": "ok",
@@ -9272,7 +9588,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 3.403,
-   "imagen": "img/bloodpdf_infinito_p999999.webp"
+   "imagen": "img/bloodpdf_infinito_p999999.6204e224.webp",
+   "mapa_dif": "img/dif/bloodpdf_infinito_p999999_s525608750.4e0780e5.webp"
   },
   "bloodpdf:babel:zoom": {
    "clase": "na",
@@ -9287,7 +9604,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 57.968,
-   "imagen": "img/bloodpdf_babel_p2.webp"
+   "imagen": "img/bloodpdf_babel_p2.5ca8012d.webp",
+   "mapa_dif": "img/dif/bloodpdf_babel_p2_s525608750.40087120.webp"
   },
   "cobolpdf:fractal:portada": {
    "clase": "ok",
@@ -9302,8 +9620,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.693,
-   "imagen": "img/cobolpdf_fractal_p1.webp",
-   "referencia": "img/referencia_fractal_p1_409668894.webp"
+   "imagen": "img/cobolpdf_fractal_p1.80d634d8.webp",
+   "referencia": "img/referencia_fractal_p1_409668894.c49ee6da.webp",
+   "mapa_dif": "img/dif/cobolpdf_fractal_p1_s409668894.54b4af68.webp"
   },
   "cobolpdf:gigapixel:portada": {
    "clase": "ok",
@@ -9318,8 +9637,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 2.777,
-   "imagen": "img/cobolpdf_gigapixel_p1.webp",
-   "referencia": "img/referencia_gigapixel_p1_409668894.webp"
+   "imagen": "img/cobolpdf_gigapixel_p1.97722672.webp",
+   "referencia": "img/referencia_gigapixel_p1_409668894.18cae087.webp",
+   "mapa_dif": "img/dif/cobolpdf_gigapixel_p1_s409668894.deb9cd41.webp"
   },
   "cobolpdf:abismo:portada": {
    "clase": "ok",
@@ -9334,7 +9654,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/cobolpdf_abismo_p1.webp"
+   "imagen": "img/cobolpdf_abismo_p1.68f188cc.webp"
   },
   "cobolpdf:malla:portada": {
    "clase": "ok",
@@ -9349,7 +9669,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/cobolpdf_malla_p1.webp"
+   "imagen": "img/cobolpdf_malla_p1.20457fed.webp"
   },
   "cobolpdf:infinito:portada": {
    "clase": "ok",
@@ -9364,8 +9684,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.713,
-   "imagen": "img/cobolpdf_infinito_p1.webp",
-   "referencia": "img/referencia_infinito_p1_409668894.webp"
+   "imagen": "img/cobolpdf_infinito_p1.94db66a3.webp",
+   "referencia": "img/referencia_infinito_p1_409668894.df99b1e3.webp",
+   "mapa_dif": "img/dif/cobolpdf_infinito_p1_s409668894.cd43b61a.webp"
   },
   "cobolpdf:babel:portada": {
    "clase": "ok",
@@ -9380,8 +9701,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.549,
-   "imagen": "img/cobolpdf_babel_p1.webp",
-   "referencia": "img/referencia_babel_p1_409668894.webp"
+   "imagen": "img/cobolpdf_babel_p1.50304b65.webp",
+   "referencia": "img/referencia_babel_p1_409668894.ebb88d8c.webp",
+   "mapa_dif": "img/dif/cobolpdf_babel_p1_s409668894.4486223d.webp"
   },
   "cobolpdf:oraculo:portada": {
    "clase": "ok",
@@ -9396,8 +9718,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 2.402,
-   "imagen": "img/cobolpdf_oraculo_p1.webp",
-   "referencia": "img/referencia_oraculo_p1_409668894.webp"
+   "imagen": "img/cobolpdf_oraculo_p1.bb185545.webp",
+   "referencia": "img/referencia_oraculo_p1_409668894.ed880f22.webp",
+   "mapa_dif": "img/dif/cobolpdf_oraculo_p1_s409668894.1e060b1f.webp"
   },
   "cobolpdf:firmamento:portada": {
    "clase": "ok",
@@ -9412,8 +9735,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.072,
-   "imagen": "img/cobolpdf_firmamento_p1.webp",
-   "referencia": "img/referencia_firmamento_p1_409668894.webp"
+   "imagen": "img/cobolpdf_firmamento_p1.863d5a54.webp",
+   "referencia": "img/referencia_firmamento_p1_409668894.0d912cc8.webp",
+   "mapa_dif": "img/dif/cobolpdf_firmamento_p1_s409668894.4cb81089.webp"
   },
   "cobolpdf:enigma:portada": {
    "clase": "ok",
@@ -9428,8 +9752,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.046,
-   "imagen": "img/cobolpdf_enigma_p1.webp",
-   "referencia": "img/referencia_enigma_p1_409668894.webp"
+   "imagen": "img/cobolpdf_enigma_p1.9695e90d.webp",
+   "referencia": "img/referencia_enigma_p1_409668894.f13392c7.webp",
+   "mapa_dif": "img/dif/cobolpdf_enigma_p1_s409668894.01de652e.webp"
   },
   "cobolpdf:guiones:portada": {
    "clase": "ok",
@@ -9444,8 +9769,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.765,
-   "imagen": "img/cobolpdf_guiones_p1.webp",
-   "referencia": "img/referencia_guiones_p1_409668894.webp"
+   "imagen": "img/cobolpdf_guiones_p1.5db888f3.webp",
+   "referencia": "img/referencia_guiones_p1_409668894.0afdac60.webp",
+   "mapa_dif": "img/dif/cobolpdf_guiones_p1_s409668894.3fd612ae.webp"
   },
   "cobolpdf:ovillo:portada": {
    "clase": "ok",
@@ -9460,8 +9786,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.653,
-   "imagen": "img/cobolpdf_ovillo_p1.webp",
-   "referencia": "img/referencia_ovillo_p1_409668894.webp"
+   "imagen": "img/cobolpdf_ovillo_p1.cedcd626.webp",
+   "referencia": "img/referencia_ovillo_p1_409668894.c8faefe3.webp",
+   "mapa_dif": "img/dif/cobolpdf_ovillo_p1_s409668894.1a40a725.webp"
   },
   "cobolpdf:cebolla:portada": {
    "clase": "ok",
@@ -9476,8 +9803,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 2.345,
-   "imagen": "img/cobolpdf_cebolla_p1.webp",
-   "referencia": "img/referencia_cebolla_p1_409668894.webp"
+   "imagen": "img/cobolpdf_cebolla_p1.ee843159.webp",
+   "referencia": "img/referencia_cebolla_p1_409668894.a98e699e.webp",
+   "mapa_dif": "img/dif/cobolpdf_cebolla_p1_s409668894.7a183925.webp"
   },
   "cobolpdf:helipuerto:portada": {
    "clase": "ok",
@@ -9492,8 +9820,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.306,
-   "imagen": "img/cobolpdf_helipuerto_p1.webp",
-   "referencia": "img/referencia_helipuerto_p1_409668894.webp"
+   "imagen": "img/cobolpdf_helipuerto_p1.cd389583.webp",
+   "referencia": "img/referencia_helipuerto_p1_409668894.db224e4f.webp",
+   "mapa_dif": "img/dif/cobolpdf_helipuerto_p1_s409668894.2abb24d0.webp"
   },
   "cobolpdf:infinito:aleatoria": {
    "clase": "ok",
@@ -9508,8 +9837,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.691,
-   "imagen": "img/cobolpdf_infinito_p982335.webp",
-   "referencia": "img/referencia_infinito_p982335_409668894.webp"
+   "imagen": "img/cobolpdf_infinito_p982335.eb1b80d3.webp",
+   "referencia": "img/referencia_infinito_p982335_409668894.336a7492.webp",
+   "mapa_dif": "img/dif/cobolpdf_infinito_p982335_s409668894.68e007fa.webp"
   },
   "cobolpdf:infinito:honda": {
    "clase": "ok",
@@ -9524,8 +9854,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.001,
-   "imagen": "img/cobolpdf_infinito_p999999.webp",
-   "referencia": "img/referencia_infinito_p999999_409668894.webp"
+   "imagen": "img/cobolpdf_infinito_p999999.622d8ae3.webp",
+   "referencia": "img/referencia_infinito_p999999_409668894.727476d2.webp",
+   "mapa_dif": "img/dif/cobolpdf_infinito_p999999_s409668894.85500b9e.webp"
   },
   "cobolpdf:babel:zoom": {
    "clase": "ok",
@@ -9540,8 +9871,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.644,
-   "imagen": "img/cobolpdf_babel_p2.webp",
-   "referencia": "img/referencia_babel_p2_409668894.webp"
+   "imagen": "img/cobolpdf_babel_p2.508b6159.webp",
+   "referencia": "img/referencia_babel_p2_409668894.2ee20e72.webp",
+   "mapa_dif": "img/dif/cobolpdf_babel_p2_s409668894.5e2ada25.webp"
   },
   "colibri:fractal:portada": {
    "clase": "ok",
@@ -9556,7 +9888,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.556,
-   "imagen": "img/colibri_fractal_p1.webp"
+   "imagen": "img/colibri_fractal_p1.6e416854.webp",
+   "mapa_dif": "img/dif/colibri_fractal_p1_s525608750.0aff85bd.webp"
   },
   "colibri:gigapixel:portada": {
    "clase": "ok",
@@ -9571,7 +9904,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 2.05,
-   "imagen": "img/colibri_gigapixel_p1.webp"
+   "imagen": "img/colibri_gigapixel_p1.696d497e.webp",
+   "mapa_dif": "img/dif/colibri_gigapixel_p1_s525608750.8dc77312.webp"
   },
   "colibri:abismo:portada": {
    "clase": "ok",
@@ -9586,7 +9920,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/colibri_abismo_p1.webp"
+   "imagen": "img/colibri_abismo_p1.ca8547e3.webp"
   },
   "colibri:malla:portada": {
    "clase": "ok",
@@ -9601,7 +9935,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/colibri_malla_p1.webp"
+   "imagen": "img/colibri_malla_p1.d2c97631.webp"
   },
   "colibri:infinito:portada": {
    "clase": "ok",
@@ -9616,7 +9950,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.348,
-   "imagen": "img/colibri_infinito_p1.webp"
+   "imagen": "img/colibri_infinito_p1.402bf5e1.webp",
+   "mapa_dif": "img/dif/colibri_infinito_p1_s525608750.aeffe344.webp"
   },
   "colibri:babel:portada": {
    "clase": "ok",
@@ -9631,7 +9966,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.124,
-   "imagen": "img/colibri_babel_p1.webp"
+   "imagen": "img/colibri_babel_p1.b4ca08ea.webp",
+   "mapa_dif": "img/dif/colibri_babel_p1_s525608750.e91f04ab.webp"
   },
   "colibri:oraculo:portada": {
    "clase": "ok",
@@ -9646,7 +9982,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.981,
-   "imagen": "img/colibri_oraculo_p1.webp"
+   "imagen": "img/colibri_oraculo_p1.7339dcc1.webp",
+   "mapa_dif": "img/dif/colibri_oraculo_p1_s525608750.b75a7c67.webp"
   },
   "colibri:firmamento:portada": {
    "clase": "ok",
@@ -9661,7 +9998,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.058,
-   "imagen": "img/colibri_firmamento_p1.webp"
+   "imagen": "img/colibri_firmamento_p1.fe55fc61.webp",
+   "mapa_dif": "img/dif/colibri_firmamento_p1_s525608750.35cbe813.webp"
   },
   "colibri:enigma:portada": {
    "clase": "ok",
@@ -9676,7 +10014,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.057,
-   "imagen": "img/colibri_enigma_p1.webp"
+   "imagen": "img/colibri_enigma_p1.2c1afe60.webp",
+   "mapa_dif": "img/dif/colibri_enigma_p1_s525608750.88d86209.webp"
   },
   "colibri:guiones:portada": {
    "clase": "ok",
@@ -9691,7 +10030,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 2.655,
-   "imagen": "img/colibri_guiones_p1.webp"
+   "imagen": "img/colibri_guiones_p1.6931fac4.webp",
+   "mapa_dif": "img/dif/colibri_guiones_p1_s525608750.af2b9cbf.webp"
   },
   "colibri:ovillo:portada": {
    "clase": "ok",
@@ -9706,7 +10046,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 2.134,
-   "imagen": "img/colibri_ovillo_p1.webp"
+   "imagen": "img/colibri_ovillo_p1.52dcc7dc.webp",
+   "mapa_dif": "img/dif/colibri_ovillo_p1_s525608750.67bae2c0.webp"
   },
   "colibri:cebolla:portada": {
    "clase": "ok",
@@ -9721,7 +10062,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.394,
-   "imagen": "img/colibri_cebolla_p1.webp"
+   "imagen": "img/colibri_cebolla_p1.48ed2446.webp",
+   "mapa_dif": "img/dif/colibri_cebolla_p1_s525608750.8935f389.webp"
   },
   "colibri:helipuerto:portada": {
    "clase": "ok",
@@ -9736,7 +10078,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.32,
-   "imagen": "img/colibri_helipuerto_p1.webp"
+   "imagen": "img/colibri_helipuerto_p1.f8012cb4.webp",
+   "mapa_dif": "img/dif/colibri_helipuerto_p1_s525608750.35fe0713.webp"
   },
   "colibri:infinito:aleatoria": {
    "clase": "ok",
@@ -9751,7 +10094,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 21.711,
-   "imagen": "img/colibri_infinito_p982335.webp"
+   "imagen": "img/colibri_infinito_p982335.c0c84486.webp",
+   "mapa_dif": "img/dif/colibri_infinito_p982335_s525608750.8fe6f91d.webp"
   },
   "colibri:infinito:honda": {
    "clase": "ok",
@@ -9766,7 +10110,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 19.853,
-   "imagen": "img/colibri_infinito_p999999.webp"
+   "imagen": "img/colibri_infinito_p999999.cf88cb54.webp",
+   "mapa_dif": "img/dif/colibri_infinito_p999999_s525608750.4ebff645.webp"
   },
   "colibri:babel:zoom": {
    "clase": "ok",
@@ -9781,7 +10126,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 4.789,
-   "imagen": "img/colibri_babel_p2.webp"
+   "imagen": "img/colibri_babel_p2.dfa35138.webp",
+   "mapa_dif": "img/dif/colibri_babel_p2_s525608750.4d0f0e59.webp"
   },
   "fiuuboom:fractal:portada": {
    "clase": "ok",
@@ -9796,7 +10142,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.575,
-   "imagen": "img/fiuuboom_fractal_p1.webp"
+   "imagen": "img/fiuuboom_fractal_p1.4869a1aa.webp",
+   "mapa_dif": "img/dif/fiuuboom_fractal_p1_s525608750.b4a70c40.webp"
   },
   "fiuuboom:gigapixel:portada": {
    "clase": "ok",
@@ -9811,7 +10158,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.046,
-   "imagen": "img/fiuuboom_gigapixel_p1.webp"
+   "imagen": "img/fiuuboom_gigapixel_p1.2104e4b0.webp",
+   "mapa_dif": "img/dif/fiuuboom_gigapixel_p1_s525608750.e1c6911d.webp"
   },
   "fiuuboom:abismo:portada": {
    "clase": "ok",
@@ -9826,7 +10174,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/fiuuboom_abismo_p1.webp"
+   "imagen": "img/fiuuboom_abismo_p1.b136d605.webp"
   },
   "fiuuboom:malla:portada": {
    "clase": "ok",
@@ -9841,7 +10189,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/fiuuboom_malla_p1.webp"
+   "imagen": "img/fiuuboom_malla_p1.2b9d2aea.webp"
   },
   "fiuuboom:infinito:portada": {
    "clase": "ok",
@@ -9856,7 +10204,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.3,
-   "imagen": "img/fiuuboom_infinito_p1.webp"
+   "imagen": "img/fiuuboom_infinito_p1.ba8231ee.webp",
+   "mapa_dif": "img/dif/fiuuboom_infinito_p1_s525608750.aa061205.webp"
   },
   "fiuuboom:babel:portada": {
    "clase": "ok",
@@ -9871,7 +10220,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.381,
-   "imagen": "img/fiuuboom_babel_p1.webp"
+   "imagen": "img/fiuuboom_babel_p1.dcfe6889.webp",
+   "mapa_dif": "img/dif/fiuuboom_babel_p1_s525608750.fd00bc1b.webp"
   },
   "fiuuboom:oraculo:portada": {
    "clase": "ok",
@@ -9886,7 +10236,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.972,
-   "imagen": "img/fiuuboom_oraculo_p1.webp"
+   "imagen": "img/fiuuboom_oraculo_p1.2df2bd0c.webp",
+   "mapa_dif": "img/dif/fiuuboom_oraculo_p1_s525608750.facf12b5.webp"
   },
   "fiuuboom:firmamento:portada": {
    "clase": "na",
@@ -9931,7 +10282,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 2.39,
-   "imagen": "img/fiuuboom_guiones_p1.webp"
+   "imagen": "img/fiuuboom_guiones_p1.56d6cb8c.webp",
+   "mapa_dif": "img/dif/fiuuboom_guiones_p1_s525608750.4cdc2fda.webp"
   },
   "fiuuboom:ovillo:portada": {
    "clase": "ok",
@@ -9946,7 +10298,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.937,
-   "imagen": "img/fiuuboom_ovillo_p1.webp"
+   "imagen": "img/fiuuboom_ovillo_p1.2b0cecc4.webp",
+   "mapa_dif": "img/dif/fiuuboom_ovillo_p1_s525608750.29ec0815.webp"
   },
   "fiuuboom:cebolla:portada": {
    "clase": "na",
@@ -9976,7 +10329,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.177,
-   "imagen": "img/fiuuboom_helipuerto_p1.webp"
+   "imagen": "img/fiuuboom_helipuerto_p1.2afb44d6.webp",
+   "mapa_dif": "img/dif/fiuuboom_helipuerto_p1_s525608750.80e4af64.webp"
   },
   "fiuuboom:infinito:aleatoria": {
    "clase": "ok",
@@ -9991,7 +10345,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.62,
-   "imagen": "img/fiuuboom_infinito_p982335.webp"
+   "imagen": "img/fiuuboom_infinito_p982335.d0cb2ae6.webp",
+   "mapa_dif": "img/dif/fiuuboom_infinito_p982335_s525608750.17336185.webp"
   },
   "fiuuboom:infinito:honda": {
    "clase": "ok",
@@ -10006,7 +10361,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.521,
-   "imagen": "img/fiuuboom_infinito_p999999.webp"
+   "imagen": "img/fiuuboom_infinito_p999999.5f3c5ed3.webp",
+   "mapa_dif": "img/dif/fiuuboom_infinito_p999999_s525608750.3f3008c8.webp"
   },
   "fiuuboom:babel:zoom": {
    "clase": "ok",
@@ -10021,7 +10377,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.417,
-   "imagen": "img/fiuuboom_babel_p2.webp"
+   "imagen": "img/fiuuboom_babel_p2.4a42a517.webp",
+   "mapa_dif": "img/dif/fiuuboom_babel_p2_s525608750.a02230ff.webp"
   },
   "h1st0ry:fractal:portada": {
    "clase": "ok",
@@ -10036,8 +10393,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.273,
-   "imagen": "img/h1st0ry_fractal_p1.webp",
-   "referencia": "img/referencia_fractal_p1_610969681.webp"
+   "imagen": "img/h1st0ry_fractal_p1.09c4d3d7.webp",
+   "referencia": "img/referencia_fractal_p1_610969681.e3cc4dd2.webp",
+   "mapa_dif": "img/dif/h1st0ry_fractal_p1_s610969681.afb24c1e.webp"
   },
   "h1st0ry:gigapixel:portada": {
    "clase": "ok",
@@ -10052,8 +10410,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.037,
-   "imagen": "img/h1st0ry_gigapixel_p1.webp",
-   "referencia": "img/referencia_gigapixel_p1_610969681.webp"
+   "imagen": "img/h1st0ry_gigapixel_p1.b851a8ab.webp",
+   "referencia": "img/referencia_gigapixel_p1_610969681.7d660964.webp",
+   "mapa_dif": "img/dif/h1st0ry_gigapixel_p1_s610969681.3089029f.webp"
   },
   "h1st0ry:abismo:portada": {
    "clase": "ok",
@@ -10068,7 +10427,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/h1st0ry_abismo_p1.webp"
+   "imagen": "img/h1st0ry_abismo_p1.e3bfeb46.webp"
   },
   "h1st0ry:malla:portada": {
    "clase": "ok",
@@ -10083,7 +10442,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/h1st0ry_malla_p1.webp"
+   "imagen": "img/h1st0ry_malla_p1.1a990c0e.webp"
   },
   "h1st0ry:infinito:portada": {
    "clase": "ok",
@@ -10098,8 +10457,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.345,
-   "imagen": "img/h1st0ry_infinito_p1.webp",
-   "referencia": "img/referencia_infinito_p1_610969681.webp"
+   "imagen": "img/h1st0ry_infinito_p1.b07a2fb0.webp",
+   "referencia": "img/referencia_infinito_p1_610969681.efa74dc1.webp",
+   "mapa_dif": "img/dif/h1st0ry_infinito_p1_s610969681.5c93e5bc.webp"
   },
   "h1st0ry:babel:portada": {
    "clase": "ok",
@@ -10114,8 +10474,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.279,
-   "imagen": "img/h1st0ry_babel_p1.webp",
-   "referencia": "img/referencia_babel_p1_610969681.webp"
+   "imagen": "img/h1st0ry_babel_p1.f5b69a75.webp",
+   "referencia": "img/referencia_babel_p1_610969681.8eb98e80.webp",
+   "mapa_dif": "img/dif/h1st0ry_babel_p1_s610969681.94452535.webp"
   },
   "h1st0ry:oraculo:portada": {
    "clase": "ok",
@@ -10130,8 +10491,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 1.171,
-   "imagen": "img/h1st0ry_oraculo_p1.webp",
-   "referencia": "img/referencia_oraculo_p1_610969681.webp"
+   "imagen": "img/h1st0ry_oraculo_p1.e3f675c3.webp",
+   "referencia": "img/referencia_oraculo_p1_610969681.abc7920b.webp",
+   "mapa_dif": "img/dif/h1st0ry_oraculo_p1_s610969681.cbb13286.webp"
   },
   "h1st0ry:firmamento:portada": {
    "clase": "ok",
@@ -10146,8 +10508,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.051,
-   "imagen": "img/h1st0ry_firmamento_p1.webp",
-   "referencia": "img/referencia_firmamento_p1_610969681.webp"
+   "imagen": "img/h1st0ry_firmamento_p1.cb217453.webp",
+   "referencia": "img/referencia_firmamento_p1_610969681.cff60388.webp",
+   "mapa_dif": "img/dif/h1st0ry_firmamento_p1_s610969681.90dbd99e.webp"
   },
   "h1st0ry:enigma:portada": {
    "clase": "ok",
@@ -10162,8 +10525,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.049,
-   "imagen": "img/h1st0ry_enigma_p1.webp",
-   "referencia": "img/referencia_enigma_p1_610969681.webp"
+   "imagen": "img/h1st0ry_enigma_p1.efd7a975.webp",
+   "referencia": "img/referencia_enigma_p1_610969681.9fefc63a.webp",
+   "mapa_dif": "img/dif/h1st0ry_enigma_p1_s610969681.b4c88ce2.webp"
   },
   "h1st0ry:guiones:portada": {
    "clase": "ok",
@@ -10178,8 +10542,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.043,
-   "imagen": "img/h1st0ry_guiones_p1.webp",
-   "referencia": "img/referencia_guiones_p1_610969681.webp"
+   "imagen": "img/h1st0ry_guiones_p1.55a9461e.webp",
+   "referencia": "img/referencia_guiones_p1_610969681.c7bc99e3.webp",
+   "mapa_dif": "img/dif/h1st0ry_guiones_p1_s610969681.42b3634b.webp"
   },
   "h1st0ry:ovillo:portada": {
    "clase": "ok",
@@ -10194,8 +10559,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.401,
-   "imagen": "img/h1st0ry_ovillo_p1.webp",
-   "referencia": "img/referencia_ovillo_p1_610969681.webp"
+   "imagen": "img/h1st0ry_ovillo_p1.8c56a2a5.webp",
+   "referencia": "img/referencia_ovillo_p1_610969681.0c042427.webp",
+   "mapa_dif": "img/dif/h1st0ry_ovillo_p1_s610969681.1f00801f.webp"
   },
   "h1st0ry:cebolla:portada": {
    "clase": "ok",
@@ -10210,8 +10576,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.061,
-   "imagen": "img/h1st0ry_cebolla_p1.webp",
-   "referencia": "img/referencia_cebolla_p1_610969681.webp"
+   "imagen": "img/h1st0ry_cebolla_p1.a2a333ee.webp",
+   "referencia": "img/referencia_cebolla_p1_610969681.0a84d204.webp",
+   "mapa_dif": "img/dif/h1st0ry_cebolla_p1_s610969681.30ebd5e7.webp"
   },
   "h1st0ry:helipuerto:portada": {
    "clase": "ok",
@@ -10226,8 +10593,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.042,
-   "imagen": "img/h1st0ry_helipuerto_p1.webp",
-   "referencia": "img/referencia_helipuerto_p1_610969681.webp"
+   "imagen": "img/h1st0ry_helipuerto_p1.bac0bd16.webp",
+   "referencia": "img/referencia_helipuerto_p1_610969681.9bb9300d.webp",
+   "mapa_dif": "img/dif/h1st0ry_helipuerto_p1_s610969681.a6115b3e.webp"
   },
   "h1st0ry:infinito:aleatoria": {
    "clase": "ok",
@@ -10242,8 +10610,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.223,
-   "imagen": "img/h1st0ry_infinito_p982335.webp",
-   "referencia": "img/referencia_infinito_p982335_610969681.webp"
+   "imagen": "img/h1st0ry_infinito_p982335.ff26b284.webp",
+   "referencia": "img/referencia_infinito_p982335_610969681.43db2149.webp",
+   "mapa_dif": "img/dif/h1st0ry_infinito_p982335_s610969681.ab76f8fd.webp"
   },
   "h1st0ry:infinito:honda": {
    "clase": "ok",
@@ -10258,8 +10627,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.357,
-   "imagen": "img/h1st0ry_infinito_p999999.webp",
-   "referencia": "img/referencia_infinito_p999999_610969681.webp"
+   "imagen": "img/h1st0ry_infinito_p999999.b0ca1ca0.webp",
+   "referencia": "img/referencia_infinito_p999999_610969681.7ef158d0.webp",
+   "mapa_dif": "img/dif/h1st0ry_infinito_p999999_s610969681.d7f86a38.webp"
   },
   "h1st0ry:babel:zoom": {
    "clase": "ok",
@@ -10274,8 +10644,9 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.368,
-   "imagen": "img/h1st0ry_babel_p2.webp",
-   "referencia": "img/referencia_babel_p2_610969681.webp"
+   "imagen": "img/h1st0ry_babel_p2.fcd9275f.webp",
+   "referencia": "img/referencia_babel_p2_610969681.c79da0b0.webp",
+   "mapa_dif": "img/dif/h1st0ry_babel_p2_s610969681.ecdeb87d.webp"
   },
   "sangria:fractal:portada": {
    "clase": "ok",
@@ -10290,7 +10661,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.216,
-   "imagen": "img/sangria_fractal_p1.webp"
+   "imagen": "img/sangria_fractal_p1.47bed27e.webp",
+   "mapa_dif": "img/dif/sangria_fractal_p1_s525608750.3a6e4918.webp"
   },
   "sangria:gigapixel:portada": {
    "clase": "ok",
@@ -10305,7 +10677,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.04,
-   "imagen": "img/sangria_gigapixel_p1.webp"
+   "imagen": "img/sangria_gigapixel_p1.0fa4c5d8.webp",
+   "mapa_dif": "img/dif/sangria_gigapixel_p1_s525608750.dd82ed5c.webp"
   },
   "sangria:abismo:portada": {
    "clase": "ok",
@@ -10320,7 +10693,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/sangria_abismo_p1.webp"
+   "imagen": "img/sangria_abismo_p1.2dd1e0f3.webp"
   },
   "sangria:malla:portada": {
    "clase": "ok",
@@ -10335,7 +10708,7 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": null,
-   "imagen": "img/sangria_malla_p1.webp"
+   "imagen": "img/sangria_malla_p1.525d94c2.webp"
   },
   "sangria:infinito:portada": {
    "clase": "ok",
@@ -10350,7 +10723,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.248,
-   "imagen": "img/sangria_infinito_p1.webp"
+   "imagen": "img/sangria_infinito_p1.5b8e8121.webp",
+   "mapa_dif": "img/dif/sangria_infinito_p1_s525608750.b84c8fcc.webp"
   },
   "sangria:babel:portada": {
    "clase": "ok",
@@ -10365,7 +10739,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.308,
-   "imagen": "img/sangria_babel_p1.webp"
+   "imagen": "img/sangria_babel_p1.ef77f19c.webp",
+   "mapa_dif": "img/dif/sangria_babel_p1_s525608750.689c4955.webp"
   },
   "sangria:oraculo:portada": {
    "clase": "ok",
@@ -10380,7 +10755,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.978,
-   "imagen": "img/sangria_oraculo_p1.webp"
+   "imagen": "img/sangria_oraculo_p1.cad49230.webp",
+   "mapa_dif": "img/dif/sangria_oraculo_p1_s525608750.c5787bc5.webp"
   },
   "sangria:firmamento:portada": {
    "clase": "ok",
@@ -10395,7 +10771,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.053,
-   "imagen": "img/sangria_firmamento_p1.webp"
+   "imagen": "img/sangria_firmamento_p1.7d44dd53.webp",
+   "mapa_dif": "img/dif/sangria_firmamento_p1_s525608750.5e759c96.webp"
   },
   "sangria:enigma:portada": {
    "clase": "ok",
@@ -10410,7 +10787,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.049,
-   "imagen": "img/sangria_enigma_p1.webp"
+   "imagen": "img/sangria_enigma_p1.9b71de7b.webp",
+   "mapa_dif": "img/dif/sangria_enigma_p1_s525608750.c27ecfa5.webp"
   },
   "sangria:guiones:portada": {
    "clase": "ok",
@@ -10425,7 +10803,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.093,
-   "imagen": "img/sangria_guiones_p1.webp"
+   "imagen": "img/sangria_guiones_p1.4721600e.webp",
+   "mapa_dif": "img/dif/sangria_guiones_p1_s525608750.8d450cb7.webp"
   },
   "sangria:ovillo:portada": {
    "clase": "ok",
@@ -10440,7 +10819,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.372,
-   "imagen": "img/sangria_ovillo_p1.webp"
+   "imagen": "img/sangria_ovillo_p1.2748b44c.webp",
+   "mapa_dif": "img/dif/sangria_ovillo_p1_s525608750.9b6ccbb9.webp"
   },
   "sangria:cebolla:portada": {
    "clase": "ok",
@@ -10455,7 +10835,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.07,
-   "imagen": "img/sangria_cebolla_p1.webp"
+   "imagen": "img/sangria_cebolla_p1.d137cff5.webp",
+   "mapa_dif": "img/dif/sangria_cebolla_p1_s525608750.562d114c.webp"
   },
   "sangria:helipuerto:portada": {
    "clase": "ok",
@@ -10470,7 +10851,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.058,
-   "imagen": "img/sangria_helipuerto_p1.webp"
+   "imagen": "img/sangria_helipuerto_p1.ab0d4778.webp",
+   "mapa_dif": "img/dif/sangria_helipuerto_p1_s525608750.567cc400.webp"
   },
   "sangria:infinito:aleatoria": {
    "clase": "ok",
@@ -10485,7 +10867,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.27,
-   "imagen": "img/sangria_infinito_p982335.webp"
+   "imagen": "img/sangria_infinito_p982335.f14721d2.webp",
+   "mapa_dif": "img/dif/sangria_infinito_p982335_s525608750.2b7e1d31.webp"
   },
   "sangria:infinito:honda": {
    "clase": "ok",
@@ -10500,7 +10883,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.245,
-   "imagen": "img/sangria_infinito_p999999.webp"
+   "imagen": "img/sangria_infinito_p999999.1841ff17.webp",
+   "mapa_dif": "img/dif/sangria_infinito_p999999_s525608750.260194ff.webp"
   },
   "sangria:babel:zoom": {
    "clase": "ok",
@@ -10515,7 +10899,8 @@ window.ARENA = {
    "limite": 90,
    "fecha": "2026-12-25",
    "dif": 0.373,
-   "imagen": "img/sangria_babel_p2.webp"
+   "imagen": "img/sangria_babel_p2.1c4c2b90.webp",
+   "mapa_dif": "img/dif/sangria_babel_p2_s525608750.bf506146.webp"
   }
  }
 };
