@@ -784,7 +784,7 @@ def ref_infinito(semilla, pagina, paginas=1_000_000, profundidad=5, n=None, ss=4
     """Una página del infinito (generar.gen_infinito): sobre blanco, el fractal de profundidad 5 (_fractal_grupo)
     con su escala y su giro, y encima el rótulo «Pagina k de N» en negro, con los contornos de Noto Sans (incrustada
     desde el 21-12-2026). Con el /Rotate heredado y el lado mayor a n píxeles (el otro, redondeado, como
-    adaptadores/comun.h). Imagen 0..1."""
+    adaptadores/comun.h). La imagen, 0..1, y cuánto hay pintado en cada píxel: la página no pinta su fondo."""
     n = N if n is None else n
     prm = g.fractal_params(semilla)
     pg = infinito_pagina(semilla, pagina, paginas)
@@ -798,7 +798,7 @@ def ref_infinito(semilla, pagina, paginas=1_000_000, profundidad=5, n=None, ss=4
     mips = _mips(col * alfa[..., None], alfa)
     a_, b_, c_, d_, e_, f_ = pg['mat']
     det = a_ * d_ - b_ * c_
-    img = np.ones((H * ss, W * ss, 3), np.float32)
+    img, pintado = np.ones((H * ss, W * ss, 3), np.float32), np.zeros((H * ss, W * ss), np.float32)
     xs = ((np.arange(W * ss) + 0.5) / ss).astype(np.float64)
     for r0 in range(0, H * ss, trozo):
         r1 = min(H * ss, r0 + trozo)
@@ -808,7 +808,7 @@ def ref_infinito(semilla, pagina, paginas=1_000_000, profundidad=5, n=None, ss=4
         u = (d_ * (x - e_) - c_ * (y - f_)) / det
         v = (-b_ * (x - e_) + a_ * (y - f_)) / det
         pm, a = _muestrear(mips, tam, u, v)
-        img[r0:r1] = pm + (1 - a[..., None])
+        img[r0:r1], pintado[r0:r1] = pm + (1 - a[..., None]), a
     # El rótulo, en negro: los contornos de los glifos de Noto Sans, con su avance, a `cuerpo` puntos.
     f = g.noto()
     x0, y0 = pg['origen']
@@ -826,8 +826,8 @@ def ref_infinito(semilla, pagina, paginas=1_000_000, profundidad=5, n=None, ss=4
         f0, f1 = max(0, int(todo[:, 1].min()) - 1), min(H * ss, int(np.ceil(todo[:, 1].max())) + 1)
         if c1 > c0 and f1 > f0:
             dentro = _dentro_rejilla(polis, np.arange(c0, c1) + 0.5, np.arange(f0, f1) + 0.5)
-            img[f0:f1, c0:c1][dentro] = 0
-    return img.reshape(H, ss, W, ss, 3).mean(axis=(1, 3))
+            img[f0:f1, c0:c1][dentro], pintado[f0:f1, c0:c1][dentro] = 0, 1
+    return img.reshape(H, ss, W, ss, 3).mean(axis=(1, 3)), pintado.reshape(H, ss, W, ss).mean(axis=(1, 3))
 
 
 PERGAMINO_ROTULO = (0.55, 65)   # el rótulo «Pagina k de N» (Helvetica sin incrustar) cae en x < 0,55·W y a menos
@@ -1051,12 +1051,12 @@ def base_infinito(semilla, pagina, n=None, paginas=1_000_000):
     return (u[0] - o[0], u[1] - o[1], v[0] - o[0], v[1] - o[1], *o)
 
 
-def con_sueltas(img, semilla, monstruo, pagina):
+def con_sueltas(img, semilla, monstruo, pagina, alfa=None):
     """La respuesta `img` (de 0 a 1) con las figuras sueltas que lleva el monstruo desde el 24-12-2026 (figuras.py)."""
     if monstruo not in figuras.MONSTRUOS or not figuras.con_figuras(semilla):
         return img
     base = base_infinito(semilla, pagina) if monstruo == 'infinito' else None
-    return figuras.poner(np.asarray(img) * 255, semilla, monstruo, 1 if base else pagina, base) / 255
+    return figuras.poner(np.asarray(img) * 255, semilla, monstruo, 1 if base else pagina, base, alfa=alfa) / 255
 
 
 def main():
@@ -1088,7 +1088,8 @@ def main():
         res = f(semilla)
         if res is None:  # el gigapixel solo tiene respuesta con semilla; el fractal de rondas anteriores, sin testigo, no
             continue
-        res = con_sueltas(res, semilla, mon, int(nombre.rsplit('_p', 1)[1]))
+        res, alfa = res if mon == 'infinito' else (res, None)
+        res = con_sueltas(res, semilla, mon, int(nombre.rsplit('_p', 1)[1]), alfa)
         os.makedirs(out, exist_ok=True)
         im = (np.clip(res, 0, 1) * 255 + 0.5).astype(np.uint8)
         with open(os.path.join(out, f'referencia_{nombre}.ppm'), 'wb') as fich:

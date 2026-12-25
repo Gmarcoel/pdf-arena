@@ -460,21 +460,21 @@ window.ARENA = {
      "pagina": 1,
      "titulo": "Página 1",
      "texto": "Abrir el documento y dibujar la página 1.",
-     "referencia": "img/referencia_infinito_p1.9167c185.webp"
+     "referencia": "img/referencia_infinito_p1.82a14235.webp"
     },
     {
      "id": "aleatoria",
      "pagina": 982335,
      "titulo": "Página 982.335",
      "texto": "Abrir el documento y saltar directamente a una página lejana, sacada al azar una vez, sin pasar por la primera.",
-     "referencia": "img/referencia_infinito_p982335.5b74caf0.webp"
+     "referencia": "img/referencia_infinito_p982335.596d0ea3.webp"
     },
     {
      "id": "honda",
      "pagina": 999999,
      "titulo": "Página 999.999",
      "texto": "Abrir el documento y saltar directamente a la página que está en lo más hondo del árbol de páginas.",
-     "referencia": "img/referencia_infinito_p999999.7ab857e8.webp"
+     "referencia": "img/referencia_infinito_p999999.8944d411.webp"
     }
    ]
   },
@@ -680,9 +680,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 14.128,
+   "dif": 14.092,
    "imagen": "img/pdfium_infinito_p1.d987c967.webp",
-   "mapa_dif": "img/dif/pdfium_infinito_p1_s525608750.c8f1e5ce.webp"
+   "mapa_dif": "img/dif/pdfium_infinito_p1_s525608750.fc41d62b.webp"
   },
   "pdfium:babel:portada": {
    "clase": "limite",
@@ -926,9 +926,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 4.364,
+   "dif": 4.329,
    "imagen": "img/mupdf_infinito_p1.ef6a1e79.webp",
-   "mapa_dif": "img/dif/mupdf_infinito_p1_s525608750.0c9c9f87.webp"
+   "mapa_dif": "img/dif/mupdf_infinito_p1_s525608750.abf2beba.webp"
   },
   "mupdf:babel:portada": {
    "clase": "limite",
@@ -1897,9 +1897,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 14.536,
+   "dif": 14.572,
    "imagen": "img/pdfkit_infinito_p1.f8ec8015.webp",
-   "mapa_dif": "img/dif/pdfkit_infinito_p1_s525608750.0de83d76.webp"
+   "mapa_dif": "img/dif/pdfkit_infinito_p1_s525608750.79287658.webp"
   },
   "pdfkit:babel:portada": {
    "clase": "limite",
@@ -2143,9 +2143,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 4.439,
+   "dif": 4.404,
    "imagen": "img/poppler_infinito_p1.64c44ce4.webp",
-   "mapa_dif": "img/dif/poppler_infinito_p1_s525608750.3a2baac7.webp"
+   "mapa_dif": "img/dif/poppler_infinito_p1_s525608750.b63c5515.webp"
   },
   "poppler:babel:portada": {
    "clase": "limite",
@@ -2389,9 +2389,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 9.773,
+   "dif": 9.738,
    "imagen": "img/ghostscript_infinito_p1.17dcba91.webp",
-   "mapa_dif": "img/dif/ghostscript_infinito_p1_s525608750.99fdf2dd.webp"
+   "mapa_dif": "img/dif/ghostscript_infinito_p1_s525608750.57fc1ef5.webp"
   },
   "ghostscript:babel:portada": {
    "clase": "limite",
@@ -2879,9 +2879,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 4.364,
+   "dif": 4.329,
    "imagen": "img/puntillista_infinito_p1.ef6a1e79.webp",
-   "mapa_dif": "img/dif/puntillista_infinito_p1_s525608750.0c9c9f87.webp"
+   "mapa_dif": "img/dif/puntillista_infinito_p1_s525608750.abf2beba.webp"
   },
   "puntillista:babel:portada": {
    "clase": "limite",
@@ -3125,9 +3125,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 13.839,
+   "dif": 13.875,
    "imagen": "img/laminapdf_infinito_p1.62bf0cdd.webp",
-   "mapa_dif": "img/dif/laminapdf_infinito_p1_s525608750.ed9c5d37.webp"
+   "mapa_dif": "img/dif/laminapdf_infinito_p1_s525608750.18a90bd3.webp"
   },
   "laminapdf:babel:portada": {
    "clase": "ok",
@@ -3269,9 +3269,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 20.544,
+   "dif": 20.58,
    "imagen": "img/laminapdf_infinito_p982335.0f9502e5.webp",
-   "mapa_dif": "img/dif/laminapdf_infinito_p982335_s525608750.ae525d08.webp"
+   "mapa_dif": "img/dif/laminapdf_infinito_p982335_s525608750.dd280fba.webp"
   },
   "laminapdf:infinito:honda": {
    "clase": "ok",
@@ -3285,9 +3285,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 18.604,
+   "dif": 18.638,
    "imagen": "img/laminapdf_infinito_p999999.ebc2401b.webp",
-   "mapa_dif": "img/dif/laminapdf_infinito_p999999_s525608750.677b94f3.webp"
+   "mapa_dif": "img/dif/laminapdf_infinito_p999999_s525608750.fc72d35a.webp"
   },
   "laminapdf:babel:zoom": {
    "clase": "ok",
@@ -3379,9 +3379,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 2.522,
+   "dif": 2.487,
    "imagen": "img/kret-pdf-engine_infinito_p1.a719373f.webp",
-   "mapa_dif": "img/dif/kret-pdf-engine_infinito_p1_s525608750.6de8fbeb.webp"
+   "mapa_dif": "img/dif/kret-pdf-engine_infinito_p1_s525608750.15c56410.webp"
   },
   "kret-pdf-engine:babel:portada": {
    "clase": "ok",
@@ -3520,9 +3520,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 3.329,
+   "dif": 3.294,
    "imagen": "img/kret-pdf-engine_infinito_p982335.abfa196d.webp",
-   "mapa_dif": "img/dif/kret-pdf-engine_infinito_p982335_s525608750.f4bbab39.webp"
+   "mapa_dif": "img/dif/kret-pdf-engine_infinito_p982335_s525608750.1cbba96d.webp"
   },
   "kret-pdf-engine:infinito:honda": {
    "clase": "ok",
@@ -3536,9 +3536,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 2.853,
+   "dif": 2.817,
    "imagen": "img/kret-pdf-engine_infinito_p999999.e2253abf.webp",
-   "mapa_dif": "img/dif/kret-pdf-engine_infinito_p999999_s525608750.89124462.webp"
+   "mapa_dif": "img/dif/kret-pdf-engine_infinito_p999999_s525608750.9a588ec9.webp"
   },
   "kret-pdf-engine:babel:zoom": {
    "clase": "ok",
@@ -3630,9 +3630,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 0.268,
+   "dif": 0.304,
    "imagen": "img/boquitapdf_infinito_p1.c2bfc95d.webp",
-   "mapa_dif": "img/dif/boquitapdf_infinito_p1_s525608750.8bb281b7.webp"
+   "mapa_dif": "img/dif/boquitapdf_infinito_p1_s525608750.df9ac040.webp"
   },
   "boquitapdf:babel:portada": {
    "clase": "ok",
@@ -3774,9 +3774,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 0.348,
+   "dif": 0.385,
    "imagen": "img/boquitapdf_infinito_p982335.1bb294da.webp",
-   "mapa_dif": "img/dif/boquitapdf_infinito_p982335_s525608750.8d646f55.webp"
+   "mapa_dif": "img/dif/boquitapdf_infinito_p982335_s525608750.ac670120.webp"
   },
   "boquitapdf:infinito:honda": {
    "clase": "ok",
@@ -3790,9 +3790,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 0.306,
+   "dif": 0.342,
    "imagen": "img/boquitapdf_infinito_p999999.bbff5b2b.webp",
-   "mapa_dif": "img/dif/boquitapdf_infinito_p999999_s525608750.bbd7a43d.webp"
+   "mapa_dif": "img/dif/boquitapdf_infinito_p999999_s525608750.54c4f025.webp"
   },
   "boquitapdf:babel:zoom": {
    "clase": "ok",
@@ -3886,10 +3886,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 0.225,
+   "dif": 0.221,
    "imagen": "img/kriptapdf_infinito_p1.6198478b.webp",
-   "referencia": "img/referencia_infinito_p1_474124396.3845879b.webp",
-   "mapa_dif": "img/dif/kriptapdf_infinito_p1_s474124396.c0c82296.webp"
+   "referencia": "img/referencia_infinito_p1_474124396.0239a8ff.webp",
+   "mapa_dif": "img/dif/kriptapdf_infinito_p1_s474124396.134b7d28.webp"
   },
   "kriptapdf:babel:portada": {
    "clase": "ok",
@@ -4039,10 +4039,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 0.238,
+   "dif": 0.235,
    "imagen": "img/kriptapdf_infinito_p982335.f3a9f4c8.webp",
-   "referencia": "img/referencia_infinito_p982335_474124396.abcd7c12.webp",
-   "mapa_dif": "img/dif/kriptapdf_infinito_p982335_s474124396.f48601ba.webp"
+   "referencia": "img/referencia_infinito_p982335_474124396.f11397a9.webp",
+   "mapa_dif": "img/dif/kriptapdf_infinito_p982335_s474124396.bb7d3f31.webp"
   },
   "kriptapdf:infinito:honda": {
    "clase": "ok",
@@ -4056,10 +4056,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 0.224,
+   "dif": 0.221,
    "imagen": "img/kriptapdf_infinito_p999999.140ff64e.webp",
-   "referencia": "img/referencia_infinito_p999999_474124396.c877d1a6.webp",
-   "mapa_dif": "img/dif/kriptapdf_infinito_p999999_s474124396.8069b9a5.webp"
+   "referencia": "img/referencia_infinito_p999999_474124396.7c8a4e0b.webp",
+   "mapa_dif": "img/dif/kriptapdf_infinito_p999999_s474124396.02a21f05.webp"
   },
   "kriptapdf:babel:zoom": {
    "clase": "ok",
@@ -4152,9 +4152,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 1.101,
+   "dif": 1.065,
    "imagen": "img/quijote_infinito_p1.c01c95cd.webp",
-   "mapa_dif": "img/dif/quijote_infinito_p1_s525608750.02acc124.webp"
+   "mapa_dif": "img/dif/quijote_infinito_p1_s525608750.acef12ed.webp"
   },
   "quijote:babel:portada": {
    "clase": "ok",
@@ -4292,9 +4292,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 2.065,
+   "dif": 2.03,
    "imagen": "img/quijote_infinito_p982335.bef258e1.webp",
-   "mapa_dif": "img/dif/quijote_infinito_p982335_s525608750.8b408055.webp"
+   "mapa_dif": "img/dif/quijote_infinito_p982335_s525608750.0e4b1e29.webp"
   },
   "quijote:infinito:honda": {
    "clase": "ok",
@@ -4308,9 +4308,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 1.931,
+   "dif": 1.895,
    "imagen": "img/quijote_infinito_p999999.6a81244d.webp",
-   "mapa_dif": "img/dif/quijote_infinito_p999999_s525608750.05ab3605.webp"
+   "mapa_dif": "img/dif/quijote_infinito_p999999_s525608750.6540ef2e.webp"
   },
   "quijote:babel:zoom": {
    "clase": "ok",
@@ -4648,9 +4648,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 0.334,
+   "dif": 0.37,
    "imagen": "img/churro_infinito_p1.b5247e61.webp",
-   "mapa_dif": "img/dif/churro_infinito_p1_s525608750.3c5e94b6.webp"
+   "mapa_dif": "img/dif/churro_infinito_p1_s525608750.19301954.webp"
   },
   "churro:babel:portada": {
    "clase": "ok",
@@ -4792,9 +4792,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 0.681,
+   "dif": 0.717,
    "imagen": "img/churro_infinito_p982335.bca8669a.webp",
-   "mapa_dif": "img/dif/churro_infinito_p982335_s525608750.c2b0a5d3.webp"
+   "mapa_dif": "img/dif/churro_infinito_p982335_s525608750.c2530418.webp"
   },
   "churro:infinito:honda": {
    "clase": "ok",
@@ -4808,9 +4808,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 0.639,
+   "dif": 0.675,
    "imagen": "img/churro_infinito_p999999.a9f7aa7f.webp",
-   "mapa_dif": "img/dif/churro_infinito_p999999_s525608750.694ca5a3.webp"
+   "mapa_dif": "img/dif/churro_infinito_p999999_s525608750.c2f3d38c.webp"
   },
   "churro:babel:zoom": {
    "clase": "ok",
@@ -4902,9 +4902,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 3.428,
+   "dif": 3.392,
    "imagen": "img/anacleto_infinito_p1.1a062816.webp",
-   "mapa_dif": "img/dif/anacleto_infinito_p1_s525608750.a9ebad8e.webp"
+   "mapa_dif": "img/dif/anacleto_infinito_p1_s525608750.b9c772f8.webp"
   },
   "anacleto:babel:portada": {
    "clase": "na",
@@ -5043,9 +5043,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 5.75,
+   "dif": 5.714,
    "imagen": "img/anacleto_infinito_p982335.900f2e2f.webp",
-   "mapa_dif": "img/dif/anacleto_infinito_p982335_s525608750.980483f1.webp"
+   "mapa_dif": "img/dif/anacleto_infinito_p982335_s525608750.9c92484d.webp"
   },
   "anacleto:infinito:honda": {
    "clase": "ok",
@@ -5059,9 +5059,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 5.149,
+   "dif": 5.113,
    "imagen": "img/anacleto_infinito_p999999.30ff8f9c.webp",
-   "mapa_dif": "img/dif/anacleto_infinito_p999999_s525608750.e67e4972.webp"
+   "mapa_dif": "img/dif/anacleto_infinito_p999999_s525608750.0a45d23b.webp"
   },
   "anacleto:babel:zoom": {
    "clase": "na",
@@ -5153,9 +5153,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 0.697,
+   "dif": 0.734,
    "imagen": "img/pdfinitivo_infinito_p1.73897edd.webp",
-   "mapa_dif": "img/dif/pdfinitivo_infinito_p1_s525608750.ffee5a0c.webp"
+   "mapa_dif": "img/dif/pdfinitivo_infinito_p1_s525608750.470f83cd.webp"
   },
   "pdfinitivo:babel:portada": {
    "clase": "ok",
@@ -5297,9 +5297,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 1.048,
+   "dif": 1.084,
    "imagen": "img/pdfinitivo_infinito_p982335.ff146b6b.webp",
-   "mapa_dif": "img/dif/pdfinitivo_infinito_p982335_s525608750.3f992f28.webp"
+   "mapa_dif": "img/dif/pdfinitivo_infinito_p982335_s525608750.a52b66c3.webp"
   },
   "pdfinitivo:infinito:honda": {
    "clase": "ok",
@@ -5313,9 +5313,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 1.215,
+   "dif": 1.251,
    "imagen": "img/pdfinitivo_infinito_p999999.5e7d6215.webp",
-   "mapa_dif": "img/dif/pdfinitivo_infinito_p999999_s525608750.60c42863.webp"
+   "mapa_dif": "img/dif/pdfinitivo_infinito_p999999_s525608750.5c4c3702.webp"
   },
   "pdfinitivo:babel:zoom": {
    "clase": "ok",
@@ -5409,10 +5409,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 0.612,
+   "dif": 0.589,
    "imagen": "img/darkline_infinito_p1.b7fe44a3.webp",
-   "referencia": "img/referencia_infinito_p1_839392130.798898d0.webp",
-   "mapa_dif": "img/dif/darkline_infinito_p1_s839392130.b7fe8bd4.webp"
+   "referencia": "img/referencia_infinito_p1_839392130.2db5f368.webp",
+   "mapa_dif": "img/dif/darkline_infinito_p1_s839392130.247a2d8e.webp"
   },
   "darkline:babel:portada": {
    "clase": "ok",
@@ -5562,10 +5562,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 0.621,
+   "dif": 0.599,
    "imagen": "img/darkline_infinito_p982335.7872c1f9.webp",
-   "referencia": "img/referencia_infinito_p982335_839392130.927e67ed.webp",
-   "mapa_dif": "img/dif/darkline_infinito_p982335_s839392130.507eab44.webp"
+   "referencia": "img/referencia_infinito_p982335_839392130.d558d835.webp",
+   "mapa_dif": "img/dif/darkline_infinito_p982335_s839392130.28ebc443.webp"
   },
   "darkline:infinito:honda": {
    "clase": "ok",
@@ -5579,10 +5579,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 0.396,
+   "dif": 0.368,
    "imagen": "img/darkline_infinito_p999999.a8b79404.webp",
-   "referencia": "img/referencia_infinito_p999999_839392130.a0b8f442.webp",
-   "mapa_dif": "img/dif/darkline_infinito_p999999_s839392130.0ffd92c0.webp"
+   "referencia": "img/referencia_infinito_p999999_839392130.eeaeb9a6.webp",
+   "mapa_dif": "img/dif/darkline_infinito_p999999_s839392130.ad970815.webp"
   },
   "darkline:babel:zoom": {
    "clase": "ok",
@@ -6160,9 +6160,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 0.39,
+   "dif": 0.353,
    "imagen": "img/centollo_infinito_p1.51368505.webp",
-   "mapa_dif": "img/dif/centollo_infinito_p1_s525608750.f273d089.webp"
+   "mapa_dif": "img/dif/centollo_infinito_p1_s525608750.8fef8e92.webp"
   },
   "centollo:babel:portada": {
    "clase": "ok",
@@ -6301,9 +6301,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 0.306,
+   "dif": 0.269,
    "imagen": "img/centollo_infinito_p982335.152d0442.webp",
-   "mapa_dif": "img/dif/centollo_infinito_p982335_s525608750.29b0d641.webp"
+   "mapa_dif": "img/dif/centollo_infinito_p982335_s525608750.51654e90.webp"
   },
   "centollo:infinito:honda": {
    "clase": "ok",
@@ -6317,9 +6317,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 0.268,
+   "dif": 0.232,
    "imagen": "img/centollo_infinito_p999999.ca28d339.webp",
-   "mapa_dif": "img/dif/centollo_infinito_p999999_s525608750.3d92db32.webp"
+   "mapa_dif": "img/dif/centollo_infinito_p999999_s525608750.f17f0d58.webp"
   },
   "centollo:babel:zoom": {
    "clase": "ok",
@@ -6655,9 +6655,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 0.674,
+   "dif": 0.71,
    "imagen": "img/teseo_infinito_p1.238b22e9.webp",
-   "mapa_dif": "img/dif/teseo_infinito_p1_s525608750.1aa18b1c.webp"
+   "mapa_dif": "img/dif/teseo_infinito_p1_s525608750.268aeec1.webp"
   },
   "teseo:babel:portada": {
    "clase": "ok",
@@ -6798,9 +6798,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 0.659,
+   "dif": 0.695,
    "imagen": "img/teseo_infinito_p982335.ed31361d.webp",
-   "mapa_dif": "img/dif/teseo_infinito_p982335_s525608750.8783841b.webp"
+   "mapa_dif": "img/dif/teseo_infinito_p982335_s525608750.13659d94.webp"
   },
   "teseo:infinito:honda": {
    "clase": "ok",
@@ -6814,9 +6814,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 0.58,
+   "dif": 0.616,
    "imagen": "img/teseo_infinito_p999999.a82ac6ae.webp",
-   "mapa_dif": "img/dif/teseo_infinito_p999999_s525608750.7b891752.webp"
+   "mapa_dif": "img/dif/teseo_infinito_p999999_s525608750.dd25e7f9.webp"
   },
   "teseo:babel:zoom": {
    "clase": "ok",
@@ -6908,9 +6908,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 0.277,
+   "dif": 0.24,
    "imagen": "img/gopdf_infinito_p1.32616226.webp",
-   "mapa_dif": "img/dif/gopdf_infinito_p1_s525608750.dd07d57a.webp"
+   "mapa_dif": "img/dif/gopdf_infinito_p1_s525608750.adfb2a88.webp"
   },
   "gopdf:babel:portada": {
    "clase": "ok",
@@ -7052,9 +7052,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 0.504,
+   "dif": 0.468,
    "imagen": "img/gopdf_infinito_p982335.88ee952e.webp",
-   "mapa_dif": "img/dif/gopdf_infinito_p982335_s525608750.fab0566b.webp"
+   "mapa_dif": "img/dif/gopdf_infinito_p982335_s525608750.2bc4f2c8.webp"
   },
   "gopdf:infinito:honda": {
    "clase": "ok",
@@ -7068,9 +7068,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 0.441,
+   "dif": 0.405,
    "imagen": "img/gopdf_infinito_p999999.10250728.webp",
-   "mapa_dif": "img/dif/gopdf_infinito_p999999_s525608750.a1a5a4e0.webp"
+   "mapa_dif": "img/dif/gopdf_infinito_p999999_s525608750.9426f4e8.webp"
   },
   "gopdf:babel:zoom": {
    "clase": "ok",
@@ -7164,10 +7164,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 0.616,
+   "dif": 0.633,
    "imagen": "img/reader-core_infinito_p1.bded99c0.webp",
-   "referencia": "img/referencia_infinito_p1_118365184.f763f43d.webp",
-   "mapa_dif": "img/dif/reader-core_infinito_p1_s118365184.e8256138.webp"
+   "referencia": "img/referencia_infinito_p1_118365184.eb17e082.webp",
+   "mapa_dif": "img/dif/reader-core_infinito_p1_s118365184.ae040afb.webp"
   },
   "reader-core:babel:portada": {
    "clase": "ok",
@@ -7317,10 +7317,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 0.698,
+   "dif": 0.71,
    "imagen": "img/reader-core_infinito_p982335.8b7ffb32.webp",
-   "referencia": "img/referencia_infinito_p982335_118365184.cc005bd2.webp",
-   "mapa_dif": "img/dif/reader-core_infinito_p982335_s118365184.c63ec2e7.webp"
+   "referencia": "img/referencia_infinito_p982335_118365184.d14b82ed.webp",
+   "mapa_dif": "img/dif/reader-core_infinito_p982335_s118365184.3286a8b5.webp"
   },
   "reader-core:infinito:honda": {
    "clase": "ok",
@@ -7430,9 +7430,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 1.678,
+   "dif": 1.713,
    "imagen": "img/cotapdf_infinito_p1.c1c31610.webp",
-   "mapa_dif": "img/dif/cotapdf_infinito_p1_s525608750.16671d3b.webp"
+   "mapa_dif": "img/dif/cotapdf_infinito_p1_s525608750.dd363b29.webp"
   },
   "cotapdf:babel:portada": {
    "clase": "ok",
@@ -7574,9 +7574,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 3.333,
+   "dif": 3.369,
    "imagen": "img/cotapdf_infinito_p982335.e11dff44.webp",
-   "mapa_dif": "img/dif/cotapdf_infinito_p982335_s525608750.5ae4e97a.webp"
+   "mapa_dif": "img/dif/cotapdf_infinito_p982335_s525608750.594dc063.webp"
   },
   "cotapdf:infinito:honda": {
    "clase": "ok",
@@ -7590,9 +7590,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 2.967,
+   "dif": 3.003,
    "imagen": "img/cotapdf_infinito_p999999.cc6596e1.webp",
-   "mapa_dif": "img/dif/cotapdf_infinito_p999999_s525608750.38b14612.webp"
+   "mapa_dif": "img/dif/cotapdf_infinito_p999999_s525608750.c0a27b41.webp"
   },
   "cotapdf:babel:zoom": {
    "clase": "ok",
@@ -7684,9 +7684,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 0.913,
+   "dif": 0.949,
    "imagen": "img/parrocha_infinito_p1.51a4d103.webp",
-   "mapa_dif": "img/dif/parrocha_infinito_p1_s525608750.c6c25e84.webp"
+   "mapa_dif": "img/dif/parrocha_infinito_p1_s525608750.31bd75dd.webp"
   },
   "parrocha:babel:portada": {
    "clase": "ok",
@@ -7828,9 +7828,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 1.406,
+   "dif": 1.442,
    "imagen": "img/parrocha_infinito_p982335.3d96b20f.webp",
-   "mapa_dif": "img/dif/parrocha_infinito_p982335_s525608750.26730e65.webp"
+   "mapa_dif": "img/dif/parrocha_infinito_p982335_s525608750.079a66e3.webp"
   },
   "parrocha:infinito:honda": {
    "clase": "ok",
@@ -7844,9 +7844,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 1.242,
+   "dif": 1.276,
    "imagen": "img/parrocha_infinito_p999999.3ea46c67.webp",
-   "mapa_dif": "img/dif/parrocha_infinito_p999999_s525608750.3aebb110.webp"
+   "mapa_dif": "img/dif/parrocha_infinito_p999999_s525608750.2a0619af.webp"
   },
   "parrocha:babel:zoom": {
    "clase": "ok",
@@ -8179,9 +8179,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 1.014,
+   "dif": 1.05,
    "imagen": "img/zigzagpdf_infinito_p1.eba9bcdd.webp",
-   "mapa_dif": "img/dif/zigzagpdf_infinito_p1_s525608750.35260b90.webp"
+   "mapa_dif": "img/dif/zigzagpdf_infinito_p1_s525608750.f1b4ba33.webp"
   },
   "zigzagpdf:babel:portada": {
    "clase": "ok",
@@ -8323,9 +8323,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 1.471,
+   "dif": 1.507,
    "imagen": "img/zigzagpdf_infinito_p982335.52d933a5.webp",
-   "mapa_dif": "img/dif/zigzagpdf_infinito_p982335_s525608750.45792761.webp"
+   "mapa_dif": "img/dif/zigzagpdf_infinito_p982335_s525608750.ef46f27d.webp"
   },
   "zigzagpdf:infinito:honda": {
    "clase": "ok",
@@ -8339,9 +8339,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 1.32,
+   "dif": 1.354,
    "imagen": "img/zigzagpdf_infinito_p999999.9bba2cdb.webp",
-   "mapa_dif": "img/dif/zigzagpdf_infinito_p999999_s525608750.6564b713.webp"
+   "mapa_dif": "img/dif/zigzagpdf_infinito_p999999_s525608750.4edaa8e0.webp"
   },
   "zigzagpdf:babel:zoom": {
    "clase": "ok",
@@ -8432,9 +8432,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 4.364,
+   "dif": 4.329,
    "imagen": "img/legio_infinito_p1.eb6ac273.webp",
-   "mapa_dif": "img/dif/legio_infinito_p1_s525608750.b4353a0d.webp"
+   "mapa_dif": "img/dif/legio_infinito_p1_s525608750.48b1af25.webp"
   },
   "legio:babel:portada": {
    "clase": "limite",
@@ -8680,10 +8680,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 0.323,
+   "dif": 0.372,
    "imagen": "img/solstice_infinito_p1.03641181.webp",
-   "referencia": "img/referencia_infinito_p1_781844821.e7dde339.webp",
-   "mapa_dif": "img/dif/solstice_infinito_p1_s781844821.f445fd28.webp"
+   "referencia": "img/referencia_infinito_p1_781844821.6b7a9457.webp",
+   "mapa_dif": "img/dif/solstice_infinito_p1_s781844821.1b2aebfe.webp"
   },
   "solstice:babel:portada": {
    "clase": "ok",
@@ -8833,10 +8833,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 0.616,
+   "dif": 0.657,
    "imagen": "img/solstice_infinito_p982335.d9a73e9b.webp",
-   "referencia": "img/referencia_infinito_p982335_781844821.4e605dbc.webp",
-   "mapa_dif": "img/dif/solstice_infinito_p982335_s781844821.0d3f87b3.webp"
+   "referencia": "img/referencia_infinito_p982335_781844821.e836a03a.webp",
+   "mapa_dif": "img/dif/solstice_infinito_p982335_s781844821.5d7a1f9b.webp"
   },
   "solstice:infinito:honda": {
    "clase": "ok",
@@ -8850,10 +8850,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 0.575,
+   "dif": 0.616,
    "imagen": "img/solstice_infinito_p999999.3111b930.webp",
-   "referencia": "img/referencia_infinito_p999999_781844821.5d74024b.webp",
-   "mapa_dif": "img/dif/solstice_infinito_p999999_s781844821.a3a6b9eb.webp"
+   "referencia": "img/referencia_infinito_p999999_781844821.61e9206c.webp",
+   "mapa_dif": "img/dif/solstice_infinito_p999999_s781844821.deb30898.webp"
   },
   "solstice:babel:zoom": {
    "clase": "ok",
@@ -9188,9 +9188,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 10.342,
+   "dif": 10.329,
    "imagen": "img/thorpedf_infinito_p1.4da0def0.webp",
-   "mapa_dif": "img/dif/thorpedf_infinito_p1_s525608750.df5bebee.webp"
+   "mapa_dif": "img/dif/thorpedf_infinito_p1_s525608750.c8caed68.webp"
   },
   "thorpedf:babel:portada": {
    "clase": "na",
@@ -9332,9 +9332,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 13.568,
+   "dif": 13.555,
    "imagen": "img/thorpedf_infinito_p982335.5a3a77a5.webp",
-   "mapa_dif": "img/dif/thorpedf_infinito_p982335_s525608750.196f04e2.webp"
+   "mapa_dif": "img/dif/thorpedf_infinito_p982335_s525608750.80f59b65.webp"
   },
   "thorpedf:infinito:honda": {
    "clase": "na",
@@ -9348,9 +9348,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 12.771,
+   "dif": 12.758,
    "imagen": "img/thorpedf_infinito_p999999.11c3a832.webp",
-   "mapa_dif": "img/dif/thorpedf_infinito_p999999_s525608750.26b7cba6.webp"
+   "mapa_dif": "img/dif/thorpedf_infinito_p999999_s525608750.9a890525.webp"
   },
   "thorpedf:babel:zoom": {
    "clase": "na",
@@ -9442,9 +9442,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 2.176,
+   "dif": 2.212,
    "imagen": "img/bloodpdf_infinito_p1.8b19c45b.webp",
-   "mapa_dif": "img/dif/bloodpdf_infinito_p1_s525608750.f10d4375.webp"
+   "mapa_dif": "img/dif/bloodpdf_infinito_p1_s525608750.2ae23b62.webp"
   },
   "bloodpdf:babel:portada": {
    "clase": "na",
@@ -9585,9 +9585,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 3.751,
+   "dif": 3.787,
    "imagen": "img/bloodpdf_infinito_p982335.c8c4eb1f.webp",
-   "mapa_dif": "img/dif/bloodpdf_infinito_p982335_s525608750.f9cf8e78.webp"
+   "mapa_dif": "img/dif/bloodpdf_infinito_p982335_s525608750.9f46859d.webp"
   },
   "bloodpdf:infinito:honda": {
    "clase": "ok",
@@ -9601,9 +9601,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 3.403,
+   "dif": 3.44,
    "imagen": "img/bloodpdf_infinito_p999999.6204e224.webp",
-   "mapa_dif": "img/dif/bloodpdf_infinito_p999999_s525608750.4e0780e5.webp"
+   "mapa_dif": "img/dif/bloodpdf_infinito_p999999_s525608750.fb275511.webp"
   },
   "bloodpdf:babel:zoom": {
    "clase": "na",
@@ -9697,10 +9697,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 0.986,
+   "dif": 0.961,
    "imagen": "img/cobolpdf_infinito_p1.c41a4bc3.webp",
-   "referencia": "img/referencia_infinito_p1_762639497.71e3b36d.webp",
-   "mapa_dif": "img/dif/cobolpdf_infinito_p1_s762639497.1720bdd0.webp"
+   "referencia": "img/referencia_infinito_p1_762639497.01bc9b0e.webp",
+   "mapa_dif": "img/dif/cobolpdf_infinito_p1_s762639497.a27fde7d.webp"
   },
   "cobolpdf:babel:portada": {
    "clase": "ok",
@@ -9850,10 +9850,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 0.974,
+   "dif": 0.946,
    "imagen": "img/cobolpdf_infinito_p982335.a2772230.webp",
-   "referencia": "img/referencia_infinito_p982335_762639497.3b8945c1.webp",
-   "mapa_dif": "img/dif/cobolpdf_infinito_p982335_s762639497.541073be.webp"
+   "referencia": "img/referencia_infinito_p982335_762639497.d1cc28de.webp",
+   "mapa_dif": "img/dif/cobolpdf_infinito_p982335_s762639497.d4f35e12.webp"
   },
   "cobolpdf:infinito:honda": {
    "clase": "ok",
@@ -9867,10 +9867,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 0.935,
+   "dif": 0.899,
    "imagen": "img/cobolpdf_infinito_p999999.bee8d3b6.webp",
-   "referencia": "img/referencia_infinito_p999999_762639497.6afb3a96.webp",
-   "mapa_dif": "img/dif/cobolpdf_infinito_p999999_s762639497.d97e51c6.webp"
+   "referencia": "img/referencia_infinito_p999999_762639497.8e9a666b.webp",
+   "mapa_dif": "img/dif/cobolpdf_infinito_p999999_s762639497.c9ecb916.webp"
   },
   "cobolpdf:babel:zoom": {
    "clase": "ok",
@@ -9963,9 +9963,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 1.348,
+   "dif": 1.384,
    "imagen": "img/colibri_infinito_p1.402bf5e1.webp",
-   "mapa_dif": "img/dif/colibri_infinito_p1_s525608750.aeffe344.webp"
+   "mapa_dif": "img/dif/colibri_infinito_p1_s525608750.6e09e6a9.webp"
   },
   "colibri:babel:portada": {
    "clase": "ok",
@@ -10107,9 +10107,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 21.711,
+   "dif": 21.747,
    "imagen": "img/colibri_infinito_p982335.c0c84486.webp",
-   "mapa_dif": "img/dif/colibri_infinito_p982335_s525608750.8fe6f91d.webp"
+   "mapa_dif": "img/dif/colibri_infinito_p982335_s525608750.e750787b.webp"
   },
   "colibri:infinito:honda": {
    "clase": "ok",
@@ -10123,9 +10123,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 19.853,
+   "dif": 19.889,
    "imagen": "img/colibri_infinito_p999999.cf88cb54.webp",
-   "mapa_dif": "img/dif/colibri_infinito_p999999_s525608750.4ebff645.webp"
+   "mapa_dif": "img/dif/colibri_infinito_p999999_s525608750.5d1c3d37.webp"
   },
   "colibri:babel:zoom": {
    "clase": "ok",
@@ -10217,9 +10217,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 0.3,
+   "dif": 0.336,
    "imagen": "img/fiuuboom_infinito_p1.ba8231ee.webp",
-   "mapa_dif": "img/dif/fiuuboom_infinito_p1_s525608750.aa061205.webp"
+   "mapa_dif": "img/dif/fiuuboom_infinito_p1_s525608750.3b06c7a8.webp"
   },
   "fiuuboom:babel:portada": {
    "clase": "ok",
@@ -10358,9 +10358,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 0.62,
+   "dif": 0.656,
    "imagen": "img/fiuuboom_infinito_p982335.d0cb2ae6.webp",
-   "mapa_dif": "img/dif/fiuuboom_infinito_p982335_s525608750.17336185.webp"
+   "mapa_dif": "img/dif/fiuuboom_infinito_p982335_s525608750.629ea401.webp"
   },
   "fiuuboom:infinito:honda": {
    "clase": "ok",
@@ -10374,9 +10374,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 0.521,
+   "dif": 0.557,
    "imagen": "img/fiuuboom_infinito_p999999.5f3c5ed3.webp",
-   "mapa_dif": "img/dif/fiuuboom_infinito_p999999_s525608750.3f3008c8.webp"
+   "mapa_dif": "img/dif/fiuuboom_infinito_p999999_s525608750.d3cdd3c2.webp"
   },
   "fiuuboom:babel:zoom": {
    "clase": "ok",
@@ -10470,10 +10470,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 0.345,
+   "dif": 0.359,
    "imagen": "img/h1st0ry_infinito_p1.b07a2fb0.webp",
-   "referencia": "img/referencia_infinito_p1_610969681.efa74dc1.webp",
-   "mapa_dif": "img/dif/h1st0ry_infinito_p1_s610969681.5c93e5bc.webp"
+   "referencia": "img/referencia_infinito_p1_610969681.769763dd.webp",
+   "mapa_dif": "img/dif/h1st0ry_infinito_p1_s610969681.96c8d53b.webp"
   },
   "h1st0ry:babel:portada": {
    "clase": "ok",
@@ -10623,10 +10623,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 0.223,
+   "dif": 0.236,
    "imagen": "img/h1st0ry_infinito_p982335.ff26b284.webp",
-   "referencia": "img/referencia_infinito_p982335_610969681.43db2149.webp",
-   "mapa_dif": "img/dif/h1st0ry_infinito_p982335_s610969681.ab76f8fd.webp"
+   "referencia": "img/referencia_infinito_p982335_610969681.57564383.webp",
+   "mapa_dif": "img/dif/h1st0ry_infinito_p982335_s610969681.4f6950f3.webp"
   },
   "h1st0ry:infinito:honda": {
    "clase": "ok",
@@ -10640,10 +10640,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 0.357,
+   "dif": 0.369,
    "imagen": "img/h1st0ry_infinito_p999999.b0ca1ca0.webp",
-   "referencia": "img/referencia_infinito_p999999_610969681.7ef158d0.webp",
-   "mapa_dif": "img/dif/h1st0ry_infinito_p999999_s610969681.d7f86a38.webp"
+   "referencia": "img/referencia_infinito_p999999_610969681.a33e8988.webp",
+   "mapa_dif": "img/dif/h1st0ry_infinito_p999999_s610969681.644ce1a1.webp"
   },
   "h1st0ry:babel:zoom": {
    "clase": "ok",
@@ -10736,9 +10736,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 0.248,
+   "dif": 0.211,
    "imagen": "img/sangria_infinito_p1.5b8e8121.webp",
-   "mapa_dif": "img/dif/sangria_infinito_p1_s525608750.b84c8fcc.webp"
+   "mapa_dif": "img/dif/sangria_infinito_p1_s525608750.1f488945.webp"
   },
   "sangria:babel:portada": {
    "clase": "ok",
@@ -10880,9 +10880,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 0.27,
+   "dif": 0.233,
    "imagen": "img/sangria_infinito_p982335.f14721d2.webp",
-   "mapa_dif": "img/dif/sangria_infinito_p982335_s525608750.2b7e1d31.webp"
+   "mapa_dif": "img/dif/sangria_infinito_p982335_s525608750.1d721141.webp"
   },
   "sangria:infinito:honda": {
    "clase": "ok",
@@ -10896,9 +10896,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-25",
-   "dif": 0.245,
+   "dif": 0.209,
    "imagen": "img/sangria_infinito_p999999.1841ff17.webp",
-   "mapa_dif": "img/dif/sangria_infinito_p999999_s525608750.260194ff.webp"
+   "mapa_dif": "img/dif/sangria_infinito_p999999_s525608750.df24d212.webp"
   },
   "sangria:babel:zoom": {
    "clase": "ok",

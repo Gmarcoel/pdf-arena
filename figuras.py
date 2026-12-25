@@ -132,9 +132,10 @@ class Figura:
         c, f = math.floor((cx - q) / B) * B, math.floor((cy - q) / B) * B
         return c, f, math.ceil(2 * q / B + 1) * B
 
-    def dibujar(self, fondo=None, solo_placa=False, pdf=None, origen=(0, 0)):
+    def dibujar(self, fondo=None, solo_placa=False, pdf=None, origen=(0, 0), alfa=None):
         """Escribe la figura (en `pdf`, si se da) y la pinta sobre `fondo`, un color o los píxeles de su caja. Con
-        `solo_placa`, lo de quien solo dibuja la placa de debajo."""
+        `solo_placa`, lo de quien solo dibuja la placa de debajo. `alfa`: cuánto hay pintado en cada píxel de `fondo` (sin
+        él, todo); lo demás es papel, que no entra en la mezcla (ISO 32000-1, 11.4.7) y se pone al final."""
         r = random.Random(f"pdf-arena:{self.semilla}:{self.monstruo}:{self.pagina}:figura:{self.j}:{self.intento}")
         c, f, n = self.caja() if fondo is not None else (0, 0, 0)
         w = max(1, n * M)
@@ -145,6 +146,9 @@ class Figura:
             detras = np.asarray(fondo, np.float32)
             detras = np.kron(detras, np.ones((M, M, 1), np.float32)) if detras.ndim == 3 else np.broadcast_to(detras, (w, w, 3))
             esc.lienzo.p[:] = detras
+            if alfa is not None:
+                esc.lienzo.a[:] = np.kron(np.asarray(alfa, np.float32), np.ones((M, M), np.float32))
+                esc.lienzo.p[:] -= 1 - esc.lienzo.a[..., None]
         m = esc.sitio(self.x * self.ancho, self.y * self.ancho, self.q * self.ancho * 0.74)
         if self.debajo:
             esc.fondo = color_debajo(self.semilla, self.monstruo, self.pagina)
@@ -167,9 +171,11 @@ class Figura:
             getattr(esc, "e_" + self.tipo)(m)
         return esc.lienzo.p, esc
 
-    def vista(self, fondo, solo_placa=False):
+    def vista(self, fondo, solo_placa=False, alfa=None):
         """Los píxeles de su caja (de 0 a 255), con la figura sobre `fondo` (de 0 a 1)."""
-        p = self.dibujar(fondo, solo_placa)[0]
+        p, esc = self.dibujar(fondo, solo_placa, alfa=alfa)
+        if alfa is not None:
+            p = p + 1 - esc.lienzo.a[..., None]
         n = p.shape[0] // M
         return p.reshape(n, M, n, M, 3).mean((1, 3)) * 255
 
@@ -291,12 +297,13 @@ def _cortar(img, caja):
     return img[fi][:, co_]
 
 
-def poner(img, semilla, monstruo, pagina=1, base=None, ancho=1000.0):
-    """La respuesta del monstruo `img` (alto x ancho x 3, de 0 a 255) con sus figuras."""
+def poner(img, semilla, monstruo, pagina=1, base=None, ancho=1000.0, alfa=None):
+    """La respuesta del monstruo `img` (alto x ancho x 3, de 0 a 255) con sus figuras. `alfa`: cuánto hay pintado en cada
+    píxel, si la página no pinta su fondo (el infinito)."""
     img = np.array(img, np.float32)
     for fig in todas(semilla, monstruo, pagina, base, max(img.shape[:2]), ancho):
         caja = fig.caja()
-        _pegar(img, caja, fig.vista(_cortar(img, caja) / 255))
+        _pegar(img, caja, fig.vista(_cortar(img, caja) / 255, alfa=None if alfa is None else _cortar(alfa, caja)))
     return img
 
 
