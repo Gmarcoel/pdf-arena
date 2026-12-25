@@ -81,7 +81,7 @@
         <li><strong>保真度</strong>：在有可计算答案的页面上，画得离正确答案有多近。没画出来（报错、崩溃、超时）或画错的一律算零分。奖励的是<em>画得对</em>，不是跑得快；不少成熟引擎对这些怪兽只求“差不多得了”，分数自然难看。</li>
         <li><a href="#estabilidad"><strong>稳定性</strong></a>：面对<em>恶意</em> PDF（故意弄坏的那种）会怎样。统计 120 个用例里它能扛住多少个：不崩、不卡死、不把内存吃光。</li>
         <li><a href="#conformidad"><strong>符合度</strong></a>：ISO 32000 的特性里，它真正能画出多少项，用的是最小的合法 PDF（共 98 项）。这就是<em>广度</em>，也是 20 年老引擎和一天速成引擎之间的分水岭。</li>
-      </ul><p class="meta">数字说话：最强的那位画对了 <strong>16</strong>/16 项测试；最较真的那位保真度达 <strong>99%</strong>；最丝滑的那位交互性拿到 <strong>100%</strong>；<strong>4</strong> 款阅读器把 98 项特性全部画出；<strong>9</strong> 款扛住了全部 120 个恶意用例。按<strong>总分</strong>排序：其他五个维度的平均值乘以基本功（普通和真实）；点列名按该列排序，点数字直达完整表格。</p></details>
+      </ul><p class="meta">数字说话：最强的那位画对了 <strong>16</strong>/16 项测试；最较真的那位保真度达 <strong>99%</strong>；最丝滑的那位交互性拿到 <strong>100%</strong>；<strong>5</strong> 款阅读器把 98 项特性全部画出；<strong>9</strong> 款扛住了全部 120 个恶意用例。按<strong>总分</strong>排序：其他五个维度的平均值乘以基本功（普通和真实）；点列名按该列排序，点数字直达完整表格。</p></details>
     <div class="desliza"><table class="resumen panorama">
       <thead>
         <tr>
@@ -117,6 +117,16 @@
       <td class="centro bien"><a href="#estabilidad">120/120</a></td>
       <td class="centro bien"><a href="#conformidad">98/98</a></td>
     </tr><tr>
+      <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/cavearr/solstice-pdf" target="_blank" rel="noopener" title="引擎仓库">Solstice 0.2.6</a> <a class="autor" href="https://github.com/cavearr" target="_blank" rel="noopener">(cavearr)</a></th>
+      <td class="centro media" title="其他五个维度平均 99.2% × 基本功 99.9%（普通和真实）">99.1%</td>
+      <td class="centro bien"><a href="#corrientes">320/320</a></td>
+      <td class="centro media"><a href="#reales" title="真实 PDF 的 813 页中，有 812 页与成熟阅读器画得一样">99.9%</a></td>
+      <td class="centro bien"><a href="#rendimiento">16/16</a></td>
+      <td class="centro media"><a href="#interactividad" title="翻页、跳转、放大和打开巨型文档时的流畅度">98%</a></td>
+      <td class="centro media" title="与正确答案的平均接近度：14 个有答案的页面中画对了 14 个，其余算零分">98%</td>
+      <td class="centro bien"><a href="#estabilidad">120/120</a></td>
+      <td class="centro bien"><a href="#conformidad">98/98</a></td>
+    </tr><tr>
       <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/caviri/reader-core" target="_blank" rel="noopener" title="引擎仓库">reader-core 0.5.1</a> <a class="autor" href="https://github.com/caviri" target="_blank" rel="noopener">(caviri)</a></th>
       <td class="centro media" title="其他五个维度平均 98.1% × 基本功 99.9%（普通和真实）">98.0%</td>
       <td class="centro bien"><a href="#corrientes">320/320</a></td>
@@ -146,16 +156,6 @@
       <td class="centro media" title="与正确答案的平均接近度：14 个有答案的页面中画对了 14 个，其余算零分">96%</td>
       <td class="centro bien"><a href="#estabilidad">116/120</a></td>
       <td class="centro bien"><a href="#conformidad">97/98</a></td>
-    </tr><tr>
-      <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/cavearr/solstice-pdf" target="_blank" rel="noopener" title="引擎仓库">Solstice 0.2.5</a> <a class="autor" href="https://github.com/cavearr" target="_blank" rel="noopener">(cavearr)</a></th>
-      <td class="centro media" title="其他五个维度平均 98.2% × 基本功 96.9%（普通和真实）">95.2%</td>
-      <td class="centro bien"><a href="#corrientes">302/320</a></td>
-      <td class="centro media"><a href="#reales" title="真实 PDF 的 813 页中，有 809 页与成熟阅读器画得一样">99.5%</a></td>
-      <td class="centro bien"><a href="#rendimiento">16/16</a></td>
-      <td class="centro media"><a href="#interactividad" title="翻页、跳转、放大和打开巨型文档时的流畅度">99%</a></td>
-      <td class="centro media" title="与正确答案的平均接近度：14 个有答案的页面中画对了 14 个，其余算零分">98%</td>
-      <td class="centro bien"><a href="#estabilidad">120/120</a></td>
-      <td class="centro bien"><a href="#conformidad">92/98</a></td>
     </tr><tr>
       <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/ddmr2811/cobol-pdf" target="_blank" rel="noopener" title="引擎仓库">COBOL PDF 0.6.1</a> <a class="autor" href="https://github.com/ddmr2811" target="_blank" rel="noopener">(ddmr2811)</a></th>
       <td class="centro media" title="其他五个维度平均 95.1% × 基本功 99.4%（普通和真实）">94.6%</td>
@@ -226,7 +226,7 @@
         <button type="button" data-radar="todos" aria-pressed="false">全部显示</button>
       </div>
     </div>
-    <div class="radar-uno-wrap"><div class="radar-uno"></div><ul class="radar-leg"><li class="radar-leg-it" data-radar-lector="kriptapdf" title="点击在图中显示或隐藏"><button type="button" aria-pressed="true"><i></i>KriptaPDF The Two Towers 53b5cea <span>99.8%</span></button></li><li class="radar-leg-it" data-radar-lector="h1st0ry" title="点击在图中显示或隐藏"><button type="button" aria-pressed="true"><i></i>H1st0ry 0.1.5 <span>99.7%</span></button></li><li class="radar-leg-it" data-radar-lector="reader-core" title="点击在图中显示或隐藏"><button type="button" aria-pressed="true"><i style="background:#c9a400"></i>reader-core 0.5.1 <span>98.0%</span></button></li><li class="radar-leg-it" data-radar-lector="gopdf" title="点击在图中显示或隐藏"><button type="button" aria-pressed="true"><i></i>goPDF 0.1.5 <span>96.0%</span></button></li><li class="radar-leg-it" data-radar-lector="churro" title="点击在图中显示或隐藏"><button type="button" aria-pressed="true"><i style="background:#8a8a8a"></i>Churro (con chocolate) 2.1 (PHP 8.6.0) <span>95.4%</span></button></li></ul></div>
+    <div class="radar-uno-wrap"><div class="radar-uno"></div><ul class="radar-leg"><li class="radar-leg-it" data-radar-lector="kriptapdf" title="点击在图中显示或隐藏"><button type="button" aria-pressed="true"><i></i>KriptaPDF The Two Towers 53b5cea <span>99.8%</span></button></li><li class="radar-leg-it" data-radar-lector="h1st0ry" title="点击在图中显示或隐藏"><button type="button" aria-pressed="true"><i></i>H1st0ry 0.1.5 <span>99.7%</span></button></li><li class="radar-leg-it" data-radar-lector="solstice" title="点击在图中显示或隐藏"><button type="button" aria-pressed="true"><i style="background:#c9a400"></i>Solstice 0.2.6 <span>99.1%</span></button></li><li class="radar-leg-it" data-radar-lector="reader-core" title="点击在图中显示或隐藏"><button type="button" aria-pressed="true"><i></i>reader-core 0.5.1 <span>98.0%</span></button></li><li class="radar-leg-it" data-radar-lector="gopdf" title="点击在图中显示或隐藏"><button type="button" aria-pressed="true"><i style="background:#8a8a8a"></i>goPDF 0.1.5 <span>96.0%</span></button></li></ul></div>
     <ul class="leyenda">
       <li><span class="bien" style="padding:0 .3em">N/M</span> 该维度通过的测试数（越多越好） · <span class="lim">—</span> 该维度没测它</li>
       <li><strong>保真度</strong>：与正确答案的接近百分比；没画出来或画错的算零分</li>
