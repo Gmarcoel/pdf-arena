@@ -176,7 +176,7 @@ Las cifras están en la web. Lo que conviene saber al medir y al juzgar (el rest
 
 ## Estabilidad (sección aparte, decidida el 20-12-2026)
 
-Premia aguantar PDFs hostiles: 116 casos y 150 mutaciones, con 45 s y 24 GB de tope. `aguanta` es dar un error limpio o dibujar algo; lo demás es `cierre`, `cuelgue` o `memoria`. **Solo sanitizers, nunca exploits que funcionen.**
+Premia aguantar PDFs hostiles: 120 casos y 150 mutaciones, con 45 s y 24 GB de tope. `aguanta` es dar un error limpio o dibujar algo; lo demás es `cierre`, `cuelgue` o `memoria`. **Solo sanitizers, nunca exploits que funcionen.**
 
 - Los motores que compilamos en C pasan también con ASan y UBSan (`--asan`, binarios de `bin-asan`): un informe del sanitizer cuenta como `cierre` aunque el proceso no muera.
 - Los hallazgos por lector van en `medir/estabilidad_notas.json` (la web los lista en «Fallos encontrados»); el relato, en `HISTORIAL.md` y `LECTORES.md`.
@@ -185,7 +185,7 @@ Premia aguantar PDFs hostiles: 116 casos y 150 mutaciones, con 45 s y 24 GB de t
 
 ## Conformidad (tercer eje, decidido el 20-12-2026)
 
-Mide la amplitud: cuántas de las 95 features del ISO 32000 dibuja cada motor. **La respuesta se sabe por construcción**, nunca por un motor de referencia: la página sale de un color liso, y aprueba quien queda a 16 o menos de media por canal en el 50 % central. Las siete de JBIG2 comparan casilla a casilla (`casillas_jbig2`).
+Mide la amplitud: cuántas de las 98 features del ISO 32000 dibuja cada motor. **La respuesta se sabe por construcción**, nunca por un motor de referencia: la página sale de un color liso, y aprueba quien queda a 16 o menos de media por canal en el 50 % central. Las siete de JBIG2 comparan casilla a casilla (`casillas_jbig2`).
 
 - **Manda la norma, no la mayoría.** Solo entran casos que ISO 32000-1 decide sin ambigüedad.
 - **Descartados, con su porqué en `HISTORIAL.md`**: ICCBased, CalRGB y CalGray, `/Rotate`, sobreimpresión, AES-256, anotaciones sin `/AP`, `/Interpolate false`, fuentes CJK sin incrustar, extracción de texto. Pendientes: `JPXDecode` y AcroForm.

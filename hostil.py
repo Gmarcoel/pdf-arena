@@ -56,6 +56,8 @@ def tamanos(semilla):
         "ps4_negada": {"n": rnd.randrange(55, 80)},
         "guion_lejano": {"largo": mas(10 ** 9)},
         "guiones_form": {"largo": mas(10 ** 9)},
+        "cifrado_abanico": {"n": mas(1500)},
+        "sin_endobj": {"n": mas(60000)},
         "longitud_cadena": {"n": mas(60000)},
         "contenido_inflado": {"mb": mas(300)},
         "puntos_grosor": {"n": mas(1000000)},
@@ -1587,6 +1589,44 @@ def mosaico_inmenso():
     return ensamblar(o, 1)
 
 
+def tinta_falla():
+    """PDF válido: una imagen de dos tintas cuya función de tinte divide por cero en los píxeles a cero (y con todo a uno, que
+    es lo que se suele probar, no). Quien al fallar vuelve a leer la imagen, y vuelve a fallar, desborda la pila (Centollo
+    1.6.0, images.rs)."""
+    o = pagina_simple(b"q 400 0 0 400 50 50 cm /I Do Q", recursos=b"/XObject << /I 5 0 R >>")
+    o[5] = flujo(zlib.compress(bytes(range(0, 256, 8)) * 2), b"/Type /XObject /Subtype /Image /Width 8 /Height 4 /BitsPerComponent 8 "
+                 b"/Filter /FlateDecode /ColorSpace [/DeviceN [/Una /Otra] /DeviceRGB 6 0 R] ")
+    o[6] = flujo(b"{ pop 1 exch div dup dup }", b"/FunctionType 4 /Domain [0 1 0 1] /Range [0 1 0 1 0 1] ")
+    return ensamblar(o, 1)
+
+
+def cifrado_abanico(n=1500):
+    """Un /Encrypt con mil quinientas claves de más, todas la misma referencia a un diccionario con otras tantas, y así tres
+    veces: quien lo copia entero antes de mirarlo hace tres mil millones de copias (Centollo 1.6.0, protection.rs)."""
+    abanico = lambda k: b" ".join(b"/K%d %d 0 R" % (i, k) for i in range(n))
+    o = pagina_simple(b"0 0 1 rg 50 50 400 400 re f")
+    o[5] = b"<< /Filter /Standard /V 2 /R 3 /Length 128 /P -4 /O <%s> /U <%s> %s >>" % (b"00" * 32, b"00" * 32, abanico(6))
+    o[6], o[7], o[8] = b"<< %s >>" % abanico(7), b"<< %s >>" % abanico(8), b"<< /A 1 >>"
+    return ensamblar(o, 1, extra=b"/Encrypt 5 0 R /ID [<00><00>] ")
+
+
+def sin_endobj(n=60000):
+    """60.000 streams con `endstream` y sin `endobj` ni un /Length que valga: quien busca el final de cada uno hasta el del
+    fichero tarda el cuadrado (Centollo 1.6.0, salvage.rs)."""
+    return (b"%PDF-1.7\n" + _COMENTARIO + b"".join(b"%d 0 obj << /Length 0 0 R >> stream\nabc\nendstream\n" % k
+                                                  for k in range(1, n + 1)) + b"%%EOF\n")
+
+
+def form_rejilla(n=1500):
+    """PDF válido: un Form con 4.200 cuadraditos en un path, usado mil quinientas veces. Quien repasa la página entera por cada
+    relleno, ocupe lo que ocupe, no acaba (Centollo 1.6.0, winding.rs)."""
+    o = pagina_simple(b"0 0 1 rg\n" + b"\n".join(b"q 1 0 0 1 %d %d cm /X Do Q" % (i % 40 * 7, i // 40 * 7) for i in range(n)),
+                      recursos=b"/XObject << /X 5 0 R >>")
+    o[5] = flujo(b"\n".join(b"%d %d 1 1 re" % (i % 70 * 3, i // 70 * 3) for i in range(4200)) + b"\nf",
+                 b"/Type /XObject /Subtype /Form /BBox [-600 -600 1200 1200] /Resources << >> ")
+    return ensamblar(o, 1)
+
+
 CASOS = {
     "arbol_ciclo":        ("estructura",   "El árbol de páginas se contiene a sí mismo (ciclo en /Kids).", arbol_ciclo),
     "arbol_hondo":        ("estructura",   "Árbol de páginas degenerado de 50.000 niveles (desborde de pila).", arbol_hondo),
@@ -1704,6 +1744,10 @@ CASOS = {
     "glifos_cadena": ("fuente", "Siete glifos compuestos en cadena, cada uno nueve veces el siguiente (casi cinco millones de contornos; goPDF).", glifos_cadena),
     "indice_menos_cinco": ("estructura", "xref stream con /Index [-5 10] (índice negativo; goPDF).", indice_menos_cinco),
     "mosaico_inmenso": ("interprete", "Mosaico de paso 1 y /BBox de 4.000 millones de lado (goPDF).", mosaico_inmenso),
+    "tinta_falla": ("imagen", "PDF válido: imagen de dos tintas cuya función divide por cero en algún píxel (recursión; Centollo).", tinta_falla),
+    "cifrado_abanico": ("estructura", "/Encrypt con miles de referencias en abanico (3.000 millones de copias; Centollo).", cifrado_abanico),
+    "sin_endobj": ("estructura", "60.000 streams sin endobj ni longitud (tiempo cuadrático; Centollo).", sin_endobj),
+    "form_rejilla": ("interprete", "PDF válido: un Form con 4.200 cuadraditos, usado mil quinientas veces (Centollo).", form_rejilla),
 }
 
 

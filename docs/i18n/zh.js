@@ -602,6 +602,10 @@
       glifos_cadena: "七个首尾相连的复合字形，每个包含下一个九次（近五百万条轮廓；goPDF）。",
       indice_menos_cinco: "带 /Index [-5 10] 的 xref 流（负索引；goPDF）。",
       mosaico_inmenso: "步长为 1、/BBox 边长四十亿的平铺图案（goPDF）。",
+      tinta_falla: "合法 PDF：双墨图像，其色调函数在某些像素上除以零（递归；Centollo）。",
+      cifrado_abanico: "/Encrypt 里有几千个扇形展开的引用（30 亿份拷贝；Centollo）。",
+      sin_endobj: "六万个没有 endobj 也没有长度的流（平方时间；Centollo）。",
+      form_rejilla: "合法 PDF：一个含 4200 个小方块的 Form，用了一千五百次（Centollo）。",
     },
 
     notasEst: {
@@ -726,6 +730,9 @@
       sombra_tinta: "/Separation 色彩空间中的轴向渐变。",
       forms_pagina: "六百个 Form，每个的 /BBox 都有整页那么大。",
       forms_sellos: "同一个 Form 用了两万五千次：沿用调用者的颜色，并按自己的 /BBox 裁剪。",
+      cajas_alfa: "同一条半透明路径里的几千个矩形：算一个图形。",
+      cajas_trazo: "同一条路径里的几千个矩形，描边半透明。",
+      fusion_declarada: "页面声明了混合模式却没用，里面有一条密集的不透明路径。",
       patron_anidado: "平铺图案里再填充一个带空隙的图案：空隙中应露出下面的内容。",
       recorte_patron: "连续裁剪，每次裁剪后都用纯色盖满整页，随后是渐变或 Form。",
       fusion_no_separable: "不可分离的混合模式（Hue、Saturation、Color 和 Luminosity）。",

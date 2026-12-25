@@ -319,6 +319,11 @@ class Escena:
                          f"/Domain [0 1] /C0 [1 1 1] /C1 [{nums(*c)}] /N 1 >>]", rec)
         return f"{n} {'CS' if trazo else 'cs'} 1 {'SCN' if trazo else 'scn'}"
 
+    def rasgo(self, clave, sorteado, opciones):
+        """Un rasgo que cambia lo que hay que saber hacer: aquí, el sorteado; en las figuras de los monstruos (figuras.py), uno de
+        `opciones`, siempre el mismo en cada monstruo."""
+        return sorteado
+
     # -- formas, en un espacio local de -100 a 100
     def f_poligono(self):
         r, n = self.r, self.r.choice([3, 3, 4, 5, 6, 7])
@@ -434,6 +439,7 @@ class Escena:
                 pts = self._quebrada(r.choice([3, 4, 5]))
                 op = self._path_lineas(pts)[:-2] + " S"
             ancho, remate, union = red(r.uniform(9, 20)), r.randrange(3), r.randrange(3)
+            remate, union = self.rasgo("remate", remate, (0, 1, 2)), self.rasgo("unión", union, (1, 0, 2, 0))
             self.ops.append(f"q {self.cm(m)} {self.pon_color(c, True)} {num(ancho)} w {remate} J {union} j 10 M {op} Q")
             t = contorno_trazo(aplica(por(m, self.base), pts), ancho * esc * self.escala, remate, union, cerrado)
             self.lienzo.pinta(zona(t, self.lienzo.w, self.lienzo.h), c)
@@ -583,7 +589,7 @@ class Escena:
     def _funcion(self, colores):
         """La función de 0 a 1 que pasa por esos colores, como tipo 2, 3 o 0, y la misma en numpy."""
         n = len(colores) - 1
-        if self.r.random() < 0.3:               # muestreada, con las muestras en los colores
+        if self.rasgo("muestreada", self.r.random() < 0.3, (False, False, True)):       # con las muestras en los colores
             datos = bytes(round(v * 255) for c in colores for v in c)
             colores = [tuple(round(v * 255) / 255 for v in c) for c in colores]
             txt = f"{self.flujo(f'/FunctionType 0 /Domain [0 1] /Range [0 1 0 1 0 1] /Size [{n + 1}] /BitsPerSample 8', datos)} 0 R"
@@ -600,14 +606,14 @@ class Escena:
 
     def _colores_degradado(self):
         cs = [self.color([self.fondo])]
-        for _ in range(self.r.choice([1, 2])):
+        for _ in range(self.rasgo("tramos", self.r.choice([1, 2]), (2, 1))):
             cs.append(self.color([cs[-1]]))
         return cs
 
     def _sombra(self, m, dic, color):
         """Pinta la forma con el sombreado, con `sh` dentro de un recorte o como patrón (con la matriz en la /Matrix)."""
         path, pol = self.forma()
-        if self.r.random() < 0.5:
+        if self.rasgo("sh", self.r.random() < 0.5, (True, False)):
             n = self.recurso("/Shading", dic)
             self.ops.append(f"q {self.cm(m)} {path} W n {n} sh Q")
         else:
@@ -662,7 +668,7 @@ class Escena:
         def onda():
             fx, fy, f0 = r.uniform(-1.3, 1.3), r.uniform(-1.3, 1.3), r.uniform(0, 1)
             return 0.5 + 0.5 * np.sin(2 * math.pi * (fx * x + fy * y + f0))
-        clase = r.choice(["rgb", "rgb", "gris", "paleta"])
+        clase = self.rasgo("clase", r.choice(["rgb", "rgb", "gris", "paleta"]), ("rgb", "paleta", "gris", "rgb"))
         if clase == "rgb":
             pix = np.stack([np.round(255 * onda()) for _ in range(3)], -1).astype(np.uint8)
             datos, canales, espacio = pix, 3, "/DeviceRGB"
@@ -677,11 +683,11 @@ class Escena:
             canales, espacio, col = 1, f"[/Indexed /DeviceRGB 255 <{pal.tobytes().hex()}>]", pal[datos] / 255
         dic = f"/Type /XObject /Subtype /Image /Width {n} /Height {alto} /BitsPerComponent 8 /ColorSpace {espacio}"
         alfa = None
-        if r.random() < 0.4:
+        if self.rasgo("máscara", r.random() < 0.4, (True, False, False)):
             alfa = np.round(255 * (0.25 + 0.75 * onda())).astype(np.uint8)
             dic += (f" /SMask {self.flujo(f'/Type /XObject /Subtype /Image /Width {n} /Height {alto} /BitsPerComponent 8 /ColorSpace /DeviceGray', alfa.tobytes())} 0 R")
         filas = datos.reshape(alto, -1)
-        modo = r.randrange(3)
+        modo = self.rasgo("filtro", r.randrange(3), (1, 2, 1, 0, 1))
         if modo == 0:
             o = self.flujo(dic, filas.tobytes())
         elif modo == 1:                         # predictor PNG, con un filtro distinto en cada fila
@@ -729,6 +735,9 @@ class Escena:
         """Tres formas translúcidas, con distintos modos de fusión."""
         r, modos = self.r, self.r.sample(["Normal", "Multiply", "Darken", "Difference"], 2)
         modos.append(r.choice(["Screen", "Lighten", "Normal"]))         # sobre el fondo claro casi no se ven: el último, encima
+        # en los monstruos, siempre alguno que no se pueda pintar directamente sobre el papel
+        modos = self.rasgo("modos", modos, (("Multiply", "Difference", "Normal"), ("Difference", "Darken", "Screen"),
+                                            ("Normal", "Difference", "Lighten"), ("Difference", "Multiply", "Normal")))
         cs = [self.fondo]
         for mi, modo in zip(self._tres(), modos):
             path, pol = self.forma()

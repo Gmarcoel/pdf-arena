@@ -2657,6 +2657,43 @@ def forms_sellos():
     return pagina(_rect(_FS_FONDO) + b" %s rg\n%s" % (_rgb(_FS_TINTA), usos), recursos=b"/XObject << /M 5 0 R >>", extra_obj={5: sello})
 
 
+_CA_FONDO, _CA_TINTA = (230, 210, 90), (40, 90, 170)
+
+
+def _cajas(n, sobra=0.3):
+    """n × n rectángulos derechos en un solo path, que se pisan un poco y tapan la página."""
+    p = W / n
+    return b"\n".join(b"%g %g %g %g re" % tuple(round(v, 3) for v in (i * p - sobra, j * p - sobra, p + 2 * sobra, p + 2 * sobra))
+                      for j in range(n) for i in range(n))
+
+
+def cajas_alfa():
+    """Un path de 4.356 rectángulos derechos, relleno con /ca 0.5: es una sola figura, y donde dos se pisan no sale más
+    oscuro (§11.3.7.2). Centollo 1.6.0 los guarda aparte cuando pasan de 4.096 y luego solo sabe pintarlos opacos."""
+    return pagina(_rect(_CA_FONDO) + b" /G gs %s rg\n%s\nf" % (_rgb(_CA_TINTA), _cajas(66)),
+                  recursos=b"/ExtGState << /G << /ca 0.5 >> >>")
+
+
+_CZT_FONDO, _CZT_TINTA = (90, 200, 210), (170, 50, 90)
+
+
+def cajas_trazo():
+    """4.624 rectángulos derechos en un path, trazados con /CA 0.5 y tan gruesos que lo tapan todo (GoodhartPDF, Centollo
+    1.6.0)."""
+    return pagina(_rect(_CZT_FONDO) + b" /G gs %s RG 4 w\n%s\nS" % (_rgb(_CZT_TINTA), _cajas(68)),
+                  recursos=b"/ExtGState << /G << /CA 0.5 >> >>")
+
+
+_FU_FONDO, _FU_TINTA = (210, 190, 230), (30, 130, 70)
+
+
+def fusion_declarada():
+    """Mil doscientas barras opacas en un path, en una página que declara un /ExtGState con /BM /Screen y no lo usa. Quien al
+    verlo cambia de manera de dibujar no tiene presupuesto para ellas (Centollo 1.6.0; sin esa línea, sí)."""
+    barras = b"\n".join(b"%g -5 %g %d re" % (round(i * W / 1200 - 0.1, 4), round(2 * W / 1200, 4), H + 10) for i in range(-1, 1201))
+    return pagina(_rect(_FU_FONDO) + b" %s rg\n%s\nf" % (_rgb(_FU_TINTA), barras), recursos=b"/ExtGState << /S << /BM /Screen >> >>")
+
+
 _VT_FONDO, _VT_TINTA = (200, 210, 80), (60, 50, 160)
 
 
@@ -2710,6 +2747,7 @@ _GRUPOS = {
     "patron_anidado": ["_PA_FONDO", "_PA_HIJO"],
     "miniatura": ["_MI_PAGINA", "_MI_THUMB"], "multiply_form": ["_MX_FONDO", "_MX_COLOR"], "sombra_tinta": ["_ST_TINTA"],
     "forms_pagina": ["_FP_COLOR"], "forms_sellos": ["_FS_FONDO", "_FS_TINTA"],
+    "cajas_alfa": ["_CA_FONDO", "_CA_TINTA"], "cajas_trazo": ["_CZT_FONDO", "_CZT_TINTA"], "fusion_declarada": ["_FU_FONDO", "_FU_TINTA"],
     "recorte_patron": ["_RA_FONDO", "_RA_UNO", "_RA_DOS", "_RA_PATRON", "_RA_FIN"],
     "vertical_tj": ["_VT_FONDO", "_VT_TINTA"], "indexed_decode": ["_ID_COLOR", "_ID_BAJO", "_ID_ALTO"],
     "costura_larga": ["_CL_COLOR", "_CL_FONDO"], "post_cambiada": ["_PC_FONDO", "_PC_TINTA"], "tounicode_simbolica": ["_TU_FONDO", "_TU_TINTA"],
@@ -2791,6 +2829,9 @@ def _malos(nombre):
         return 25, [(128, 0, 0), (128,) * 3, _ST_TINTA]
     if nombre == "forms_sellos":
         return 25, [_FS_FONDO, _FS_TINTA, _media(_FS_FONDO, (0,) * 3)]
+    if nombre in ("cajas_alfa", "cajas_trazo"):         # sin pintar, opaco o pintado dos veces
+        a, b = (_CA_FONDO, _CA_TINTA) if nombre == "cajas_alfa" else (_CZT_FONDO, _CZT_TINTA)
+        return 20, [a, b, _mezcla(a, b, 0.75)]
     if nombre == "patron_anidado":
         return 25, [_PA_FONDO, _PA_HIJO, _media((255,) * 3, _PA_HIJO)]
     if nombre == "smask_solape":
@@ -2902,6 +2943,9 @@ def _pruebas():
         "sombra_tinta":     ("sombreado", "Sombreado axial en un espacio /Separation.", _media((255,) * 3, _ST_TINTA), sombra_tinta),
         "forms_pagina":     ("estructura", "Seiscientos Forms con el /BBox de la página entera.", _FP_COLOR, forms_pagina),
         "forms_sellos":     ("estructura", "Veinticinco mil usos de un Form: con el color de quien lo usa y recortado por su /BBox.", _media(_FS_FONDO, _FS_TINTA), forms_sellos),
+        "cajas_alfa":       ("transparencia", "Miles de rectángulos en un solo path, translúcido: es una sola figura.", _media(_CA_FONDO, _CA_TINTA), cajas_alfa),
+        "cajas_trazo":      ("transparencia", "Miles de rectángulos en un solo path, con el trazo translúcido.", _media(_CZT_FONDO, _CZT_TINTA), cajas_trazo),
+        "fusion_declarada": ("transparencia", "Un path denso y opaco en una página que declara un modo de fusión y no lo usa.", _FU_TINTA, fusion_declarada),
         "patron_anidado":   ("estructura", "Un mosaico relleno con otro que tiene huecos: por ellos se ve lo de debajo.", _media(_PA_FONDO, _PA_HIJO), patron_anidado),
         "color_inicial":    ("color", "Color inicial de cada espacio: rellenar tras `cs` sin `sc` (Separation, Indexed y DeviceCMYK).", _ci_objetivo(), color_inicial),
         "bitshift":         ("color", "Operador `bitshift` en una función de tipo 4, en los dos sentidos.", _bs_color(), bitshift),

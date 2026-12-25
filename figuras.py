@@ -5,7 +5,7 @@ encima y debajo de él, con las que no puede quien solo sabe dibujar nuestros mo
 - Encima: ocho figuras más, unas escritas en el contenido de la página y otras dentro de un Form. La translúcida se sale
   de su placa y se mezcla con lo que dibuje el monstruo.
 - Son los elementos básicos de corrientes.py, que ya cuadran con los motores maduros, y siempre los mismos en todos los
-  monstruos: la semilla solo cambia formas, colores, medidas y sitios. No cuestan casi nada: la dificultad es la de antes.
+  monstruos, con los mismos rasgos en cada uno (`rasgo`): la semilla solo cambia formas, colores, medidas y sitios. No cuestan casi nada: la dificultad es la de antes.
 - El infinito lleva solo las de encima, en un Form que comparten sus páginas; el pergamino, ninguna.
 
 Lo usan igual generar.py (que las escribe), medir/referencia.py (que las pinta sobre la respuesta) y medir/arena.py (que
@@ -62,6 +62,10 @@ class _Escena(co.Escena):
         self.escala = math.hypot(base[0], base[1])
         if pdf:
             self.usados |= {"/" + a for a in pdf.pluma.alias.values()} | pdf.nombres_figuras
+
+    def rasgo(self, clave, sorteado, opciones):
+        """Los rasgos no dependen de la semilla: si no, a un lector le podría tocar una ronda fácil y a otro una difícil."""
+        return opciones[(self.turno + len(clave)) % len(opciones)]
 
     def obj(self, cuerpo):
         if not self.pdf:
@@ -136,7 +140,7 @@ class Figura:
         w = max(1, n * M)
         a, b, cc, d, e, g = self.base
         esc = _Escena(r, w, w, (a, b, cc, d, e - c * M, g - f * M), 4 * MONSTRUOS.index(self.monstruo) + 1 + (self.j == 0), pdf)
-        esc.origen = origen
+        esc.origen, esc.turno = origen, MONSTRUOS.index(self.monstruo) + self.j
         if fondo is not None:
             detras = np.asarray(fondo, np.float32)
             detras = np.kron(detras, np.ones((M, M, 1), np.float32)) if detras.ndim == 3 else np.broadcast_to(detras, (w, w, 3))

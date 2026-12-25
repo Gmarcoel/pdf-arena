@@ -594,6 +594,10 @@
       glifos_cadena: "Sette glifi composti in catena, ciascuno nove volte il successivo (quasi cinque milioni di contorni; goPDF).",
       indice_menos_cinco: "xref stream con /Index [-5 10] (indice negativo; goPDF).",
       mosaico_inmenso: "Motivo di passo 1 e /BBox di 4 miliardi di lato (goPDF).",
+      tinta_falla: "PDF valido: immagine a due inchiostri la cui funzione divide per zero in qualche pixel (ricorsione; Centollo).",
+      cifrado_abanico: "/Encrypt con migliaia di riferimenti a ventaglio (3 miliardi di copie; Centollo).",
+      sin_endobj: "60.000 stream senza endobj né lunghezza (tempo quadratico; Centollo).",
+      form_rejilla: "PDF valido: un Form con 4.200 quadratini, usato millecinquecento volte (Centollo).",
     },
 
     notasEst: {
@@ -718,6 +722,9 @@
       sombra_tinta: "Sfumatura assiale in uno spazio /Separation.",
       forms_pagina: "Seicento Form con la /BBox grande quanto la pagina.",
       forms_sellos: "Venticinquemila usi di un Form: con il colore di chi lo usa e ritagliato dalla sua /BBox.",
+      cajas_alfa: "Migliaia di rettangoli in un solo tracciato traslucido: è un'unica figura.",
+      cajas_trazo: "Migliaia di rettangoli in un solo tracciato, con il contorno traslucido.",
+      fusion_declarada: "Un tracciato denso e opaco in una pagina che dichiara un metodo di fusione e non lo usa.",
       patron_anidado: "Un motivo riempito con un altro che ha dei buchi: attraverso si vede quello che c'è sotto.",
       recorte_patron: "Ritagli concatenati, ognuno seguito da un riempimento a tutta pagina, e poi una sfumatura o un Form.",
       fusion_no_separable: "Modi di fusione non separabili (Hue, Saturation, Color e Luminosity).",

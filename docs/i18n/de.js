@@ -594,6 +594,10 @@
       glifos_cadena: "Sieben verkettete zusammengesetzte Glyphen, jede neunmal die nächste (fast fünf Millionen Konturen; goPDF).",
       indice_menos_cinco: "xref-Stream mit /Index [-5 10] (negativer Index; goPDF).",
       mosaico_inmenso: "Kachelmuster mit Schrittweite 1 und einer /BBox von vier Milliarden Seitenlänge (goPDF).",
+      tinta_falla: "Gültiges PDF: Bild mit zwei Druckfarben, dessen Funktion bei manchen Pixeln durch null teilt (Rekursion; Centollo).",
+      cifrado_abanico: "/Encrypt mit Tausenden fächerförmigen Verweisen (3 Milliarden Kopien; Centollo).",
+      sin_endobj: "60.000 Streams ohne endobj und ohne Länge (quadratische Zeit; Centollo).",
+      form_rejilla: "Gültiges PDF: ein Form mit 4.200 winzigen Quadraten, tausendfünfhundertmal benutzt (Centollo).",
     },
 
     notasEst: {
@@ -718,6 +722,9 @@
       sombra_tinta: "Axialer Verlauf in einem /Separation-Farbraum.",
       forms_pagina: "Sechshundert Forms, jedes mit einer /BBox von der Größe der ganzen Seite.",
       forms_sellos: "Fünfundzwanzigtausend Verwendungen eines Forms: in der Farbe dessen, der es benutzt, und an seiner /BBox beschnitten.",
+      cajas_alfa: "Tausende Rechtecke in einem einzigen durchscheinenden Pfad: Das ist eine einzige Figur.",
+      cajas_trazo: "Tausende Rechtecke in einem einzigen Pfad mit durchscheinender Kontur.",
+      fusion_declarada: "Ein dichter, deckender Pfad auf einer Seite, die eine Mischmethode deklariert und nie benutzt.",
       patron_anidado: "Ein Kachelmuster, gefüllt mit einem zweiten mit Lücken: Durch sie sieht man, was darunter liegt.",
       recorte_patron: "Verkettete Beschneidungen, jede gefolgt von einer ganzseitigen Füllung, danach ein Verlauf oder ein Form.",
       fusion_no_separable: "Nicht separierbare Mischmodi (Hue, Saturation, Color und Luminosity).",

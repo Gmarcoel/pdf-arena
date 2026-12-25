@@ -594,6 +594,10 @@
       glifos_cadena: "Sept glyphes composés en chaîne, chacun neuf fois le suivant (presque cinq millions de contours ; goPDF).",
       indice_menos_cinco: "Flux xref avec /Index [-5 10] (indice négatif ; goPDF).",
       mosaico_inmenso: "Motif de pas 1 et /BBox de 4 milliards de côté (goPDF).",
+      tinta_falla: "PDF valide : image à deux encres dont la fonction divise par zéro sur certains pixels (récursion ; Centollo).",
+      cifrado_abanico: "/Encrypt avec des milliers de références en éventail (3 milliards de copies ; Centollo).",
+      sin_endobj: "60 000 flux sans endobj ni longueur (temps quadratique ; Centollo).",
+      form_rejilla: "PDF valide : un Form de 4 200 petits carrés, utilisé mille cinq cents fois (Centollo).",
     },
 
     notasEst: {
@@ -718,6 +722,9 @@
       sombra_tinta: "Dégradé axial dans un espace /Separation.",
       forms_pagina: "Six cents Forms avec un /BBox de la taille de la page.",
       forms_sellos: "Vingt-cinq mille usages d'un même Form : avec la couleur de qui l'utilise et découpé par son /BBox.",
+      cajas_alfa: "Des milliers de rectangles dans un seul tracé translucide : c'est une seule figure.",
+      cajas_trazo: "Des milliers de rectangles dans un seul tracé, au contour translucide.",
+      fusion_declarada: "Un tracé dense et opaque dans une page qui déclare un mode de fusion et ne s'en sert pas.",
       patron_anidado: "Un motif rempli d'un autre motif troué : on voit par les trous ce qu'il y a dessous.",
       recorte_patron: "Découpes enchaînées, chacune suivie d'un aplat sur toute la page, puis un dégradé ou un Form.",
       fusion_no_separable: "Modes de fusion non séparables (Hue, Saturation, Color et Luminosity).",

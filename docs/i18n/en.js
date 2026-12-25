@@ -594,6 +594,10 @@
       glifos_cadena: "Seven chained composite glyphs, each holding the next one nine times (almost five million outlines; goPDF).",
       indice_menos_cinco: "xref stream with /Index [-5 10] (negative index; goPDF).",
       mosaico_inmenso: "Tiling pattern with step 1 and a /BBox four billion wide and tall (goPDF).",
+      tinta_falla: "Valid PDF: a two-ink image whose tint function divides by zero on some pixels (recursion; Centollo).",
+      cifrado_abanico: "/Encrypt with thousands of references fanning out (3 billion copies; Centollo).",
+      sin_endobj: "60,000 streams with no endobj and no length (quadratic time; Centollo).",
+      form_rejilla: "Valid PDF: a Form with 4,200 tiny squares, used fifteen hundred times (Centollo).",
     },
 
     notasEst: {
@@ -718,6 +722,9 @@
       sombra_tinta: "Axial shading in a /Separation space.",
       forms_pagina: "Six hundred Forms, each with a /BBox the size of the whole page.",
       forms_sellos: "One Form used twenty-five thousand times: in the colour of whoever uses it and clipped by its /BBox.",
+      cajas_alfa: "Thousands of rectangles in a single translucent path: it is one shape.",
+      cajas_trazo: "Thousands of rectangles in a single path, with a translucent stroke.",
+      fusion_declarada: "A dense opaque path on a page that declares a blend mode and never uses it.",
       patron_anidado: "A tiling pattern filled with another one that has gaps: what lies underneath shows through.",
       recorte_patron: "Chained clips, each with the whole page painted over behind it, followed by a gradient or a Form.",
       fusion_no_separable: "Non-separable blend modes (Hue, Saturation, Color and Luminosity).",
