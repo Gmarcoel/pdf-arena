@@ -126,7 +126,7 @@ window.ARENA_INTERACTIVIDAD = {
   },
   {
    "id": "kriptapdf",
-   "nombre": "KriptaPDF The Fellowship of the Ring",
+   "nombre": "KriptaPDF The Two Towers 53b5cea",
    "nota": "derivado de kret-pdf-engine",
    "autor": "Kripta-Studios",
    "emoji": null
@@ -644,10 +644,10 @@ window.ARENA_INTERACTIVIDAD = {
   "kriptapdf": {
    "inter": 1.0,
    "ms": {
-    "scroll": 1.23,
-    "salto": 5.43,
-    "zoom": 7.1,
-    "gigante": 274.76
+    "scroll": 1.38,
+    "salto": 5.81,
+    "zoom": 12.44,
+    "gigante": 234.12
    },
    "notas": {
     "scroll": 1.0,
@@ -655,8 +655,8 @@ window.ARENA_INTERACTIVIDAD = {
     "zoom": 1.0,
     "gigante": 1.0
    },
-   "abrir": 0.62,
-   "zoom1000": 5.43,
+   "abrir": 1.3,
+   "zoom1000": 5.81,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",
