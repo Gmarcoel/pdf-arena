@@ -476,3 +476,15 @@ La primera con las figuras sueltas y con los corpus ampliados (Conformidad 98, E
 ## «Interactividad» no se abría (25-12-2026)
 
 Lo vio el usuario: al pinchar en la sección no pasaba nada. Fallaba desde que entró Corchete, en la madrugada del 24: dibuja el pergamino a 1008×779 en vez de 1008×713 (toma el tamaño de página por defecto), así que no hay diferencia que dar, `dif` va vacío y `coma(null)` paraba la sección entera. El cero de Corchete es justo; ahora la celda dice que las medidas no son las pedidas (`interDibujoMedidas`) y `coma` pone una raya si no hay dato. `medir/test_web.py` recorre todas las secciones en los ocho idiomas y se pasa antes de publicar.
+
+## La web nueva (25-12-2026)
+
+El usuario pidió rehacer la web entera («cambia todo»), sin perder nada de lo que había. Se diseñó primero como prototipo y se iteró con él: estética de imprenta (papel, tinta, magenta de cuatricromía, marcas de corte), en claro y oscuro según el sistema.
+
+- **La portada** sustituye al Resumen: un visor de PDF que se hojea por los trece monstruos (la página 1 es el ovillo dibujándose), la clasificación con podio, orden por eje, búsqueda y la «huella» de siete barritas de cada lector, el cara a cara (radares, eje a eje y monstruo a monstruo), la fórmula de la nota, «La nota es un área» (lo básico × lo difícil, con curvas de nota igual), los siete ejes como enjambres de puntos con «Sigue a un lector», el bestiario, un mapa de calor de las dieciséis pruebas y cómo participar.
+- **La ficha de cada lector** (al pulsar cualquiera) y **el cara a cara** se guardan en la dirección para compartirlos (`?lector=…`, `?a=…&b=…#vs`), con botones de «Compartir en X» y «Copiar enlace». En la vista previa de claude.ai, X no abre (manda `Cross-Origin-Opener-Policy`); en la web, sí. El usuario quiso que el botón de X abriera X, no que copiara el enlace.
+- **Nada se pierde**: las tablas de antes (Rendimiento, cada monstruo, Lo que dibuja cada uno, Interactividad, Corrientes, Reales, Estabilidad, Conformidad, Cómo se mide) siguen enteras, con el estilo nuevo, como páginas de detalle con la vuelta a la portada, las demás tablas y el filtro de lectores arriba; la tabla de notas con su radar pasa a «Todas las notas» (`#panorama`).
+- **Idiomas**: un desplegable con el nombre de cada uno en su lengua (`PAGINAS[...]['nombre']`); las pastillas no cabían. Los enlaces de idioma conservan el duelo o la ficha.
+- **Patrocinio**: un aviso discreto arriba, que se puede cerrar (se recuerda en el navegador).
+- **Fuentes propias** en `docs/fuentes/`, para no mandar a cada visitante a Google.
+- `test_web.py` prueba también la ficha, el cara a cara, el orden y el filtro de lectores.
