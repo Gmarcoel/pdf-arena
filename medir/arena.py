@@ -1796,41 +1796,43 @@ def miniatura(origen, destino, Image):
 # La web en varios idiomas, cada uno en su carpeta (para los buscadores, cada idioma tiene su propia dirección y su
 # cabecera ya escrita en el HTML). Los textos de la interfaz están en docs/i18n/; aquí, solo lo que va en el HTML.
 # El título y la descripción son los lemas que eligió el mantenedor (el doble sentido de «medirse» es a propósito).
-# Los tres primeros (sin «menu») salen como botones en el selector; los que llevan 'menu': True, en un desplegable.
+# Todos salen en el desplegable de idiomas de la cabecera, con su nombre en su lengua.
 PAGINAS = {
-    'es': {'carpeta': '', 'html': 'es', 'og_locale': 'es_ES', 'corto': 'ES',
+    'es': {'nombre': 'Español', 'carpeta': '', 'html': 'es', 'og_locale': 'es_ES',
            'titulo': 'Aquí hemos venido a medirnos los lectores',
            'descripcion': 'Estamos buscando el mejor lector de PDFs del mundo',
            'noscript': 'Esta página necesita JavaScript para mostrar los resultados.'},
-    'en': {'carpeta': 'en/', 'html': 'en', 'og_locale': 'en_US', 'corto': 'EN',
+    'en': {'nombre': 'English', 'carpeta': 'en/', 'html': 'en', 'og_locale': 'en_US',
            'titulo': 'We came here to see whose reader is bigger',
            'descripcion': "We're looking for the best PDF reader in the world",
            'noscript': 'This page needs JavaScript to show the results.'},
-    'zh': {'carpeta': 'zh/', 'html': 'zh-Hans', 'og_locale': 'zh_CN', 'corto': '中文',
+    'zh': {'nombre': '中文', 'carpeta': 'zh/', 'html': 'zh-Hans', 'og_locale': 'zh_CN',
            'titulo': '我们是来比谁的阅读器更大的',
            'descripcion': '我们在寻找世界上最好的 PDF 阅读器',
            'noscript': '本页面需要 JavaScript 才能显示结果。'},
-    'pt': {'carpeta': 'pt/', 'html': 'pt', 'og_locale': 'pt_PT', 'corto': 'PT', 'menu': True,
+    'pt': {'nombre': 'Português', 'carpeta': 'pt/', 'html': 'pt', 'og_locale': 'pt_PT',
            'titulo': 'Viemos aqui para ver quem tem o leitor maior',
            'descripcion': 'Andamos à procura do melhor leitor de PDF do mundo',
            'noscript': 'Esta página precisa de JavaScript para mostrar os resultados.'},
-    'fr': {'carpeta': 'fr/', 'html': 'fr', 'og_locale': 'fr_FR', 'corto': 'FR', 'menu': True,
+    'fr': {'nombre': 'Français', 'carpeta': 'fr/', 'html': 'fr', 'og_locale': 'fr_FR',
            'titulo': 'On est venus comparer la taille de nos lecteurs',
            'descripcion': 'On cherche le meilleur lecteur de PDF du monde',
            'noscript': 'Cette page a besoin de JavaScript pour afficher les résultats.'},
-    'de': {'carpeta': 'de/', 'html': 'de', 'og_locale': 'de_DE', 'corto': 'DE', 'menu': True,
+    'de': {'nombre': 'Deutsch', 'carpeta': 'de/', 'html': 'de', 'og_locale': 'de_DE',
            'titulo': 'Wir sind hier, um zu sehen, wessen Reader größer ist',
            'descripcion': 'Wir suchen den besten PDF-Reader der Welt',
            'noscript': 'Diese Seite braucht JavaScript, um die Ergebnisse anzuzeigen.'},
-    'it': {'carpeta': 'it/', 'html': 'it', 'og_locale': 'it_IT', 'corto': 'IT', 'menu': True,
+    'it': {'nombre': 'Italiano', 'carpeta': 'it/', 'html': 'it', 'og_locale': 'it_IT',
            'titulo': "Siamo qui per vedere chi ce l'ha… il lettore più grande",
            'descripcion': 'Stiamo cercando il miglior lettore di PDF del mondo',
            'noscript': 'Questa pagina ha bisogno di JavaScript per mostrare i risultati.'},
-    'ru': {'carpeta': 'ru/', 'html': 'ru', 'og_locale': 'ru_RU', 'corto': 'RU', 'menu': True,
+    'ru': {'nombre': 'Русский', 'carpeta': 'ru/', 'html': 'ru', 'og_locale': 'ru_RU',
            'titulo': 'Мы пришли сюда померяться читалками',
            'descripcion': 'Мы ищем лучшую в мире программу для чтения PDF',
            'noscript': 'Чтобы показать результаты, этой странице нужен JavaScript.'},
 }
+GLOBO = ('<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/>'
+         '<path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>')
 IDIOMA_POR_DEFECTO = 'en'  # hreflang x-default: para quien no lea ninguno de los idiomas
 
 
@@ -1843,17 +1845,12 @@ def paginas(_args=None):
                              + [f'<link rel="alternate" hreflang="x-default" href="{url(IDIOMA_POR_DEFECTO)}">'])
     for k, v in PAGINAS.items():
         base = '../' * v['carpeta'].count('/')
+        # El desplegable de idiomas (funciona sin JS con <details>): cada uno, con su nombre en su lengua.
         enlace = lambda o: (f'<a href="{base}{o["carpeta"]}" hreflang="{o["html"]}" lang="{o["html"]}"'
-                            + (' aria-current="true"' if o is v else '') + f'>{html.escape(o["corto"])}</a>')
-        # Los idiomas sin «menu» salen como botones; los demás, en un desplegable <details> (funciona sin JS).
-        botones = ''.join(enlace(o) for o in PAGINAS.values() if not o.get('menu'))
-        extra = [o for o in PAGINAS.values() if o.get('menu')]
-        if extra:
-            activo = bool(v.get('menu'))
-            etiqueta = html.escape(v['corto']) if activo else '＋'
-            botones += (f'<details class="idiomas-mas"{" data-activo" if activo else ""}>'
-                        f'<summary aria-label="Más idiomas · More languages">{etiqueta}</summary>'
-                        f'<div class="idiomas-pop">{"".join(enlace(o) for o in extra)}</div></details>')
+                            + (' aria-current="true"' if o is v else '') + f'>{html.escape(o["nombre"])}</a>')
+        botones = (f'<summary aria-label="Idioma · Language · 语言: {html.escape(v["nombre"])}">{GLOBO}'
+                   f'<span>{html.escape(v["nombre"])}</span></summary>'
+                   f'<div class="pop" id="idiomas">{"".join(enlace(o) for o in PAGINAS.values())}</div>')
         scripts = ''.join(f'<script src="{base}i18n/{o}.js"></script>\n' for o in PAGINAS)
         texto = plantilla.substitute(
             idioma=k, html=v['html'], base=base, web=WEB, url=url(k), alternativas=alternativas, og_locale=v['og_locale'],

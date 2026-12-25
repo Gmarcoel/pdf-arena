@@ -144,7 +144,9 @@ Rasgos nuevos en los monstruos, sacados de los PDFs con los que se vio quién so
   - El idioma nunca cambia solo según el navegador: se sugiere con un aviso.
   - **Fidelidad** no tiene arnés: `fidBien`, en `visor.js`, suma `max(0, 1 - dif/16)` de las páginas dibujadas bien y divide por todas las que tienen respuesta (`SES_REF`, 14). **Lo que no se dibuja o se dibuja mal vale cero** (decidido por el usuario el 23-12-2026).
   - **Antes de publicar, `python3 medir/test_web.py`**: pinta todas las secciones en los ocho idiomas y se para si alguna falla (25-12-2026).
-  - Para revisarla: abrir `docs/index.html`, o Chrome headless con `--screenshot` y un `--user-data-dir` temporal.
+  - **La portada** (desde el 25-12-2026, ver `HISTORIAL.md`) es una sección más de `visor.js` (`seccionPortada`, `montarPortada`): sus anclas (`#clasificacion`, `#vs`, `#ejes`…) abren la portada y desplazan, y lo que monta se desmonta al repintar (`limpiar`). Las tablas de antes siguen enteras como páginas de detalle, con el filtro de lectores arriba; la tabla de notas es `#panorama`. Un duelo y una ficha se comparten por la dirección (`?a=…&b=…#vs`, `?lector=…`). Los veteranos de la portada son `VETERANOS`.
+  - **Las fuentes (Archivo e Inter, OFL) van en `docs/fuentes/`**: la web no pide nada a otros servidores.
+  - Para revisarla: abrir `docs/index.html`, o Chrome headless con `--screenshot` y un `--user-data-dir` temporal. Con la página desplazada (un ancla), las capturas salen en blanco: meterla en un `<iframe>`; y no baja de 500 px de ancho, así que el móvil también va en un `<iframe>`.
 
 ## Los monstruos (valores por defecto actuales; pesos sin semilla, con ella varían un poco)
 

@@ -4,7 +4,8 @@
     python3 medir/test_web.py [carpeta de la web]      (docs/ si no se da)
 
 Con un Chrome sin ventana, sobre una copia temporal. Nace de un número vacío que dejó «Interactividad» sin abrirse
-durante un día. Pasarlo antes de publicar cualquier cambio de la web o de los resultados."""
+durante un día. Prueba también lo básico de la portada: la ficha de un lector, el cara a cara y el filtro de lectores.
+Pasarlo antes de publicar cualquier cambio de la web o de los resultados."""
 import json
 import os
 import re
@@ -33,6 +34,33 @@ addEventListener('load', () => {
       hechas.push(a);
     } catch (e) { fallos.push(a + ': ' + e.message); }
   }
+  // La portada: las anclas, la ficha de un lector, el cara a cara, el orden y el filtro de lectores de las tablas.
+  try {
+    for (const h of ['clasificacion', 'vs', 'ejes', 'monstruos', 'participa']) {
+      history.replaceState(null, '', '#' + h);
+      if (seccionActual() !== 'resumen') fallos.push('#' + h + ': no abre la portada');
+    }
+    pintar(true);
+    const ficha = document.querySelector('#ficha');
+    document.querySelector('#rows .row[data-id]').click();
+    if (!ficha.open || ficha.textContent.length < 200) fallos.push('portada: la ficha no se abre');
+    if (/\\bundefined\\b|\\bNaN\\b/.test(ficha.innerHTML)) fallos.push('portada: la ficha dice undefined o NaN');
+    ficha.querySelector('.x').click();
+    if (ficha.open) fallos.push('portada: la ficha no se cierra');
+    const a = document.querySelector('#vs-a');
+    a.value = a.options[Math.min(5, a.options.length - 1)].value;
+    a.dispatchEvent(new Event('change'));
+    if (!/\\d/.test(document.querySelector('#veredicto').textContent)) fallos.push('portada: el cara a cara no da veredicto');
+    document.querySelector('#orden button:last-child').click();
+    document.querySelector('#grupo button:last-child').click();
+    if (!document.querySelector('#rows .row')) fallos.push('portada: ordenar y filtrar deja la clasificación vacía');
+    history.replaceState(null, '', '#rendimiento');
+    pintar(true);
+    document.querySelector('#ninguno').click();
+    if (document.querySelectorAll('#contenido tbody tr').length) fallos.push('filtro: «Ninguno» deja lectores');
+    document.querySelector('#todos').click();
+    if (!document.querySelectorAll('#contenido tbody tr').length) fallos.push('filtro: «Todos» no los devuelve');
+  } catch (e) { fallos.push('portada: ' + e.message); }
   const p = document.createElement('pre');
   p.id = 'informe-prueba';
   p.textContent = JSON.stringify({ hechas, fallos });

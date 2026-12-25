@@ -16,12 +16,14 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const I18N = window.ARENA_I18N || {};
 const CLAVE_IDIOMA = 'pdf-arena.idioma';
 
-// Cada idioma tiene su página (la raíz en español, en/ y zh/; las genera `arena.py paginas`), y la página dice cuál
+// Cada idioma tiene su página (la raíz en español y las demás en su carpeta; las genera `arena.py paginas`), y la página dice cuál
 // es y dónde están los ficheros comunes. El idioma no cambia según el navegador: como mucho se sugiere (sugerencia()).
 const RAIZ = document.documentElement.dataset.base || '';
 const idioma = I18N[document.documentElement.dataset.idioma] ? document.documentElement.dataset.idioma : 'es';
 const LEMA = document.title;
-const hrefIdioma = k => RAIZ + (k === 'es' ? '' : `${k}/`) + (location.protocol === 'file:' ? 'index.html' : '') + location.hash;
+// Con lo que haya en la dirección (un duelo, una ficha), menos el ?lang= de los enlaces de antes.
+const consulta = () => { const q = new URLSearchParams(location.search); q.delete('lang'); return q.toString() ? `?${q}` : ''; };
+const hrefIdioma = k => RAIZ + (k === 'es' ? '' : `${k}/`) + (location.protocol === 'file:' ? 'index.html' : '') + consulta() + location.hash;
 // Los enlaces de antes, con ?lang=en, van a la página de ese idioma.
 {
   const q = new URLSearchParams(location.search).get('lang');
@@ -141,7 +143,8 @@ const barraLog = (v, min, max) => {
 const SESIONES = A.pruebas.flatMap(p => p.sesiones.map(s => ({ ...s, pdf: p.id })));
 const nombreLector = Object.fromEntries(A.lectores.map(l => [l.id, l.nombre]));
 const REPOS = Object.fromEntries(A.lectores.map(l => [l.id, l.repo]));
-const nombrePrueba = id => td('nombres', id, id);
+// El nombre de cada monstruo, con mayúscula y acentos (`bestias`); si falta, el de los datos.
+const nombrePrueba = id => { const b = (t('bestias') || {})[id]; return b ? b[0] : td('nombres', id, id); };
 const notaLector = l => td('notas', l.id, l.nota);
 // Nombre del lector, con enlace al repositorio de su motor si se sabe, y, si lo aportó alguien a la arena, su autor
 // con enlace a GitHub (o a X, si el autor viene como '@usuario': hay quien prefiere no dar su GitHub).
@@ -400,7 +403,7 @@ function seccionResumen() {
     estPlenos: E ? A.lectores.filter(l => estBien(l) === ETOT).length : 0,
   };
   return `
-    <h1>${t('navResumen')}</h1>
+    <h1>${t('navPanorama')}</h1>
     ${metaRonda()}
     <div class="entrada">
       <p>${t('resumenIntro', nEjes)}</p>
@@ -1028,38 +1031,786 @@ function seccionInteractividad() {
     </ul>`;
 }
 
-// ------------------------------------------------------------------ barra lateral y navegación
+// ------------------------------------------------------------------ portada
 
-function pintarLateral() {
-  $('#boton-menu').textContent = t('botonMenu');
-  $('#titulo-lectores').textContent = t('lectores');
-  $('#todos').textContent = t('todos');
-  $('#ninguno').textContent = t('ninguno');
-  $('#enlace-repo').textContent = t('enlaceRepo');
-  $('#enlace-repo').href = A.repo;
-  $('#secciones').setAttribute('aria-label', t('secciones'));
-  enlacesIdioma();
-  $('#ronda').innerHTML = t('ronda', esc(A.actualizado), A.semilla);
-  $('#secciones').innerHTML = `
-    <a href="#resumen">${t('navResumen')}</a>
-    <a href="#rendimiento">${t('navRendimiento')}</a>
-    <a href="#dibujos">${t('navDibujos')}</a>
-    ${I ? `<a href="#interactividad">${t('navInteractividad')}</a>` : ''}
-    ${P ? `<a href="#corrientes">${t('navCorrientes')}</a>` : ''}
-    ${V ? `<a href="#reales">${t('navReales')}</a>` : ''}
-    ${E ? `<a href="#estabilidad">${t('navEstabilidad')}</a>` : ''}
-    ${C ? `<a href="#conformidad">${t('navConformidad')}</a>` : ''}
-    <span class="grupo">${t('navPruebas')}</span>
-    ${A.pruebas.map(p => `<a class="sub" href="#${p.id}">${esc(nombrePrueba(p.id))}</a>`).join('')}
-    <span class="grupo">${t('navMas')}</span>
-    <a href="#metodo">${t('navMetodo')}</a>`;
-  $('#lectores').innerHTML = A.lectores.map(l => {
-    const n = notaLector(l);
-    return `<li><label>
-      <input type="checkbox" value="${esc(l.id)}" ${ocultos.has(l.id) ? '' : 'checked'}>
-      <span>${esc(l.nombre)}${n ? `<small>${esc(n)}</small>` : ''}</span>
-    </label></li>`;
+// Los motores de siempre, que se miden como referencia. Los demás llegaron a la arena por un pull request.
+const VETERANOS = new Set(['pdfium', 'mupdf', 'sumatrapdf', 'pdfjs', 'pdfkit', 'poppler', 'ghostscript', 'xpdf', 'sioyek', 'onlyoffice']);
+const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+const nf = (x, d = 0) => (d ? coma(x, d) : miles(Math.round(x)));
+const pc = (x, d = 0) => (x == null ? '—' : `${nf(x * 100, d)}\u00a0%`);
+const fechaLarga = f => {
+  const d = new Date(`${f}T12:00:00`);
+  return isNaN(d) ? f : d.toLocaleDateString(L().locale, { day: 'numeric', month: 'long', year: 'numeric' });
+};
+const arroba = a => String(a || '').replace(/^@/, '');
+// Nombre corto, para titulares y etiquetas: sin versión ni paréntesis.
+const corto = n => {
+  const c = n.replace(/\s*\(.*\)\s*/g, ' ').replace(/\s+v?\d[\w.\-]*$/, '').trim();
+  return c.length > 16 ? c.split(/\s+/)[0] : c;
+};
+const bestias = () => t('bestias') || {};
+const nomM = nombrePrueba;
+const etiquetaSes = s => nomM(s.pdf) + (s.id === 'portada' ? '' : s.id === 'zoom' ? ` · ${t('zoomCorto')}` : ` · ${t('pagCorta', miles(s.pagina))}`);
+const anclaSes = s => (A.pruebas.find(p => p.id === s.pdf).sesiones.length > 1 ? `#${s.pdf}-${s.id}` : `#${s.pdf}`);
+
+// Una vez por página: la nota y los siete ejes de cada lector, con las mismas cuentas que la tabla de notas.
+let PORTADA = null;
+function datosPortada() {
+  if (PORTADA) return PORTADA;
+  const RTOT = SESIONES.length, ETOT = E ? E.casos.length : 0, CTOT = C ? C.pruebas.length : 0, PTOT = P ? P.paginas : 0;
+  const prom = xs => { const p = xs.filter(x => x != null); return p.length ? p.reduce((a, b) => a + b, 0) / p.length : null; };
+  const lectores = A.lectores.map(l => {
+    const o = { id: l.id, n: l.nombre, d: notaLector(l), a: l.autor, r: REPOS[l.id], e: l.emoji || null, m: null, ax: {}, cu: {} };
+    o.s = SESIONES.map(s => res(l.id, s.pdf, s.id) || null);
+    if (l.emoji) return o;
+    const rend = rendBien(l), est = estBien(l), conf = confBien(l), fid = fidBien(l), iv = interBien(l), real = realBien(l), corr = corrBien(l);
+    const luce = prom([rend / RTOT, est == null ? null : est / ETOT, conf == null ? null : conf / CTOT, fid ? fid.media : null, iv]);
+    const bas = prom([real ? real.media : null, corr == null ? null : corr / PTOT]);
+    Object.assign(o, {
+      luce, bas, m: luce == null ? null : luce * (bas == null ? 1 : bas),
+      ax: { rend: rend / RTOT, inter: iv, fid: fid ? fid.media : null, corr: corr == null ? null : corr / PTOT,
+            real: real ? real.media : null, estab: est == null ? null : est / ETOT, conf: conf == null ? null : conf / CTOT },
+      cu: { rend, est, conf, corr },
+      it: I && I.resultados[l.id] ? I.resultados[l.id] : null,
+    });
+    return o;
+  });
+  const L1 = lectores.filter(l => l.m != null);
+  const rank = L1.slice().sort((a, b) => b.m - a.m);
+  const nFuzz = (E && E.fuzz && Object.values(E.fuzz).map(f => f.normal && f.normal.n).find(Boolean)) || 0;
+  const AX = [
+    { k: 'rend', n: t('ejeRend'), nc: t('ejeRend'), href: '#rendimiento', d: t('ejeDescRend', RTOT, A.limite, A.memoria_gb), c: l => `${l.cu.rend}/${RTOT}` },
+    I && { k: 'inter', n: t('ejeInter'), nc: t('ejeInter'), href: '#interactividad', d: t('ejeDescInter'), c: l => pc(l.ax.inter) },
+    { k: 'fid', n: t('ejeFid'), nc: t('ejeFid'), href: '#dibujos', d: t('ejeDescFid'), c: l => pc(l.ax.fid) },
+    P && { k: 'corr', b: 1, n: t('navCorrientes'), nc: t('ejeCorr'), href: '#corrientes', d: t('ejeDescCorr', PTOT, P.tipos.length), c: l => `${l.cu.corr}/${PTOT}` },
+    V && { k: 'real', b: 1, n: t('navReales'), nc: t('ejeReal'), href: '#reales', d: t('ejeDescReal', miles(V.juzgadas)), c: l => pc(l.ax.real, 1) },
+    E && { k: 'estab', n: t('ejeEstab'), nc: t('ejeEstab'), href: '#estabilidad', d: t('ejeDescEstab', ETOT, nFuzz), c: l => `${l.cu.est}/${ETOT}` },
+    C && { k: 'conf', n: t('ejeConf'), nc: t('ejeConf'), href: '#conformidad', d: t('ejeDescConf', CTOT), c: l => `${l.cu.conf}/${CTOT}` },
+  ].filter(Boolean);
+  PORTADA = { lectores, L: L1, SIN: lectores.filter(l => l.m == null), rank, pos: new Map(rank.map((l, i) => [l.id, i + 1])), AX, RTOT };
+  return PORTADA;
+}
+
+// La imagen de cada monstruo: su respuesta calculada, o, si no tiene, lo que dibuja un motor maduro.
+function imagenMonstruo(id) {
+  const p = A.pruebas.find(x => x.id === id);
+  if (p.sesiones[0].referencia) return { src: ruta(p.sesiones[0].referencia), por: null };
+  for (const l of ['mupdf', 'pdfium', 'poppler', ...A.lectores.map(x => x.id)]) {
+    const r = res(l, id, p.sesiones[0].id);
+    if (r && r.clase === 'ok' && r.imagen) return { src: ruta(r.imagen), por: nombreLector[l] };
+  }
+  return { src: '', por: null };
+}
+
+// Radar de los ejes de un lector.
+function radar(l, size, opts = {}) {
+  const { AX } = datosPortada();
+  const m = AX.length, c = size / 2, R = size / 2 - (opts.pad ?? 6);
+  const p = (i, f) => { const a = (-90 + i * 360 / m) * Math.PI / 180; return [(c + R * f * Math.cos(a)).toFixed(1), (c + R * f * Math.sin(a)).toFixed(1)]; };
+  const poly = f => AX.map((a, i) => p(i, typeof f === 'number' ? f : (f[a.k] ?? 0)).join(',')).join(' ');
+  let s = `<svg viewBox="0 0 ${size} ${size}" role="img" aria-label="${esc(t('radarDe', l.n))}">`;
+  s += [0.5, 1].map(v => `<polygon points="${poly(v)}" fill="none" stroke="currentColor" stroke-opacity=".22"/>`).join('');
+  s += AX.map((_, i) => { const [x, y] = p(i, 1); return `<line x1="${c}" y1="${c}" x2="${x}" y2="${y}" stroke="currentColor" stroke-opacity=".15"/>`; }).join('');
+  const col = opts.col || 'var(--mag)';
+  s += `<polygon points="${poly(l.ax)}" fill="${col}" fill-opacity=".22" stroke="${col}" stroke-width="2" stroke-linejoin="round"/>`;
+  if (opts.marcas) s += AX.map((a, i) => {
+    const v = l.ax[a.k], [x, y] = p(i, v ?? 0), [ex, ey] = p(i, 1);
+    return `<g class="vx" data-i="${i}"><line x1="${c}" y1="${c}" x2="${ex}" y2="${ey}" stroke="var(--mag)" stroke-width="2.5"${v == null ? ' stroke-dasharray="4 4"' : ''}/>`
+      + `<circle cx="${x}" cy="${y}" r="11" fill="var(--mag)" fill-opacity=".22"/><circle cx="${x}" cy="${y}" r="5.5" fill="var(--paper)" stroke="var(--mag)" stroke-width="3"/></g>`;
   }).join('');
+  if (opts.labels) s += AX.map((a, i) => { const [x, y] = p(i, 1.18); return `<text x="${x}" y="${y}" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">${esc(a.nc)}</text>`; }).join('');
+  return s + '</svg>';
+}
+
+const ICONO_X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
+const ICONO_ENLACE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a3 3 0 1 1 4.2 4.2l-2 2a1 1 0 1 1-1.4-1.4l2-2a1 1 0 1 0-1.4-1.4l-3.5 3.5a1 1 0 0 1-1.4 0zm2.8-2.8a1 1 0 0 1 0 1.4l-3.5 3.5a3 3 0 1 1-4.2-4.2l2-2a1 1 0 0 1 1.4 1.4l-2 2a1 1 0 1 0 1.4 1.4l3.5-3.5a1 1 0 0 1 1.4 0z"/></svg>';
+const ICONO_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
+const ICONO_NO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+const MARCA_REG = '<svg class="reg" style="%" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="7" fill="none" stroke="#111" stroke-width="1"/><path d="M13 0v26M0 13h26" stroke="#111" stroke-width="1"/></svg>';
+
+// Compartir: lo que se ve va en la dirección (?a=…&b=…#vs, ?lector=…#clasificacion). Fuera de pdf-arena.com (una copia
+// en el disco, una vista previa), los enlaces apuntan a la web publicada.
+const WEB = 'https://pdf-arena.com/';
+const enLaWeb = /(^|\.)pdf-arena\.com$/.test(location.hostname);
+const urlWeb = (q, hash) => `${enLaWeb ? location.origin + location.pathname : WEB + (idioma === 'es' ? '' : `${idioma}/`)}?${q}#${hash}`;
+const intentX = (texto, url) => `https://x.com/intent/post?text=${encodeURIComponent(texto)}&url=${encodeURIComponent(url)}`;
+// En la web, X en otra pestaña. Algunos bloqueadores esconden los enlaces a x.com/intent: si no se ve, sale un botón.
+function prepararX(a) {
+  if (!a) return;
+  if (enLaWeb) { a.target = '_blank'; a.rel = 'noopener'; }
+  requestAnimationFrame(() => {
+    if (!a.isConnected || (getComputedStyle(a).display !== 'none' && a.getClientRects().length)) return;
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn pri'; b.innerHTML = a.innerHTML;
+    b.addEventListener('click', () => { window.open(a.href, '_blank', 'noopener'); });
+    a.after(b);
+  });
+}
+async function copiar(url, ok, dice = t('enlaceCopiado')) {
+  if (!ok) return;
+  try { await navigator.clipboard.writeText(url); ok.textContent = dice; ok.style.userSelect = ''; }
+  catch (_) { ok.textContent = url; ok.style.userSelect = 'all'; }
+  ok.classList.add('si');
+}
+function guardarURL(cambia, hash) {
+  if (!/^https?:$/.test(location.protocol)) return;
+  const q = new URLSearchParams(location.search);
+  for (const [k, v] of Object.entries(cambia)) if (v == null) q.delete(k); else q.set(k, v);
+  const h = hash == null ? location.hash : hash ? `#${hash}` : '';
+  try { history.replaceState(null, '', `${location.pathname}${q.toString() ? `?${q}` : ''}${h}`); } catch (_) { /* sin historial */ }
+}
+
+// Lo que la portada monta (observadores, animaciones, escuchas fuera de #contenido) se desmonta al repintar.
+let limpiar = [];
+const escucha = (obj, tipo, fn, opc) => { obj.addEventListener(tipo, fn, opc); limpiar.push(() => obj.removeEventListener(tipo, fn, opc)); };
+function desmontar() { limpiar.forEach(f => { try { f(); } catch (_) { /* nada */ } }); limpiar = []; }
+
+// Estado de la portada que sobrevive a ir a una tabla y volver.
+const estadoPortada = { orden: 'm', grupo: 'todos', filtro: '', sigo: null, duelo: null, zoom: 0 };
+let primeraPortada = true;
+
+function seccionPortada() {
+  const D = datosPortada();
+  const { rank, L: LS, AX } = D;
+  const top = rank[0];
+  const RTOT = SESIONES.length;
+  const nM = A.pruebas.length;
+  const sel = id => `<span class="sel"><select id="${id}"></select></span>`;
+  const formula = AX.filter(a => !a.b).map(a => `<span>${esc(a.n)}</span>`).join('');
+  const basico = AX.filter(a => a.b).map(a => `<span>${esc(a.n)}</span>`).join('');
+  return `
+<section class="band hero" id="inicio">
+  <div class="wrap">
+    <div class="txt">
+      <div class="kick"><span class="pill"><i></i>${esc(t('heroRonda', fechaLarga(A.actualizado)))}</span><span>${esc(t('heroSemilla', A.semilla, A.lados))}</span></div>
+      <h1>${top ? t('heroTitular', esc(corto(top.n)), `<b>${pc(top.m, 1)}</b>`) : esc(LEMA)}</h1>
+      <p class="lede"><strong>${esc(LEMA)}.</strong> ${t('heroLede')}</p>
+      <div class="cta"><a class="btn pri" href="#clasificacion">${t('verClasificacion')}</a><a class="btn" href="#participa">${t('presentarLector')}</a></div>
+      <div class="stats">
+        <div><b>${LS.length}</b><span>${t('statLectores')}</span></div>
+        <div><b>${nM}</b><span>${t('statMonstruos')}</span></div>
+        <div><b>${AX.length}</b><span>${t('statEjes')}</span></div>
+        <div><b>${A.limite} s</b><span>${t('statLimite')}</span></div>
+      </div>
+    </div>
+    <div class="sheet" aria-label="${esc(t('visorAria', nM))}">
+      <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
+      <div class="viewer">
+        <div class="vbar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><code id="v-fich"></code><span class="vnav"><button type="button" id="v-ant" aria-label="${esc(t('paginaAnterior'))}" disabled>‹</button><output id="v-pag" aria-live="polite"></output><button type="button" id="v-sig" aria-label="${esc(t('paginaSiguiente'))}">›</button></span></div>
+        <div class="page">
+          <div class="hojas" id="hojas" tabindex="0" aria-label="${esc(t('hojasAria'))}">
+            <div class="hoja"><canvas id="ovillo" role="img" aria-label="${esc(t('ovilloAria'))}"></canvas></div>
+            ${A.pruebas.map(p => { const im = imagenMonstruo(p.id); return `<div class="hoja">${im.src ? `<img src="${esc(im.src)}" alt="${esc(t('monstruoAlt', nomM(p.id)))}" loading="lazy">` : ''}</div>`; }).join('')}
+          </div>
+          ${MARCA_REG.replace('%', 'top:10px;left:10px')}${MARCA_REG.replace('%', 'bottom:10px;right:10px')}
+        </div>
+        <div class="bar" id="v-bar"><i id="ov-bar"></i></div>
+        <div class="vfoot"><span id="ov-txt"></span><span id="v-cap"></span></div>
+        <div class="cmyk" aria-hidden="true"><i style="background:#00a0e3"></i><i style="background:#e5007d"></i><i style="background:#ffed00"></i><i style="background:#111"></i><i style="background:#80d0f1"></i><i style="background:#f280be"></i><i style="background:#fff680"></i><i style="background:#888"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="clasificacion" style="background:var(--field)">
+  <div class="wrap">
+    <div class="head"><h2>${t('clasTitulo')}</h2><p class="lede">${t('clasLede', LS.length, esc(fechaLarga(A.actualizado)))}</p></div>
+    <div class="podium">${rank.slice(0, 3).map((l, i) => `<button class="pod" type="button" data-id="${esc(l.id)}">
+      <span class="rank">${i + 1}</span><span class="nm">${esc(l.n)}<br><span class="mute small">${l.a ? `@${esc(arroba(l.a))}` : esc(t('veterano'))}</span></span><span class="sc">${pc(l.m, 1)}</span>${radar(l, 112)}</button>`).join('')}</div>
+    <div class="tools">
+      <div class="seg" id="orden" role="group" aria-label="${esc(t('ordenarPor'))}">${[{ k: 'm', n: t('media') }, ...AX].map(a => `<button type="button" data-k="${a.k}" aria-pressed="${a.k === estadoPortada.orden}">${esc(a.n)}</button>`).join('')}</div>
+      <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="buscar" type="search" value="${esc(estadoPortada.filtro)}" placeholder="${esc(t('buscar'))}" aria-label="${esc(t('buscar'))}"></label>
+    </div>
+    <div class="seg" id="grupo" role="group" aria-label="${esc(t('queLectores'))}" style="margin-bottom:16px">${[['todos', t('grupoTodos')], ['nuevos', t('grupoNuevos')], ['vet', t('grupoVet')]].map(([k, n]) => `<button type="button" data-g="${k}" aria-pressed="${k === estadoPortada.grupo}">${esc(n)}</button>`).join('')}</div>
+    <div class="rows" id="rows"></div>
+    <div class="legend"><span>${t('leyHuella')}</span><span><span class="vet" style="margin:0">${t('veterano')}</span> ${t('leyVeterano')}</span><a href="#panorama">${t('verTablaNotas')}</a></div>
+  </div>
+</section>
+
+<section class="band" id="vs">
+  <div class="wrap">
+    <div class="head"><h2>${t('vsTitulo')}</h2><p class="lede">${t('vsLede')}</p></div>
+    <div class="vs-pick">
+      <label>${t('vsIzq')}${sel('vs-a')}</label>
+      <span class="vsx" aria-hidden="true">VS</span>
+      <label>${t('vsDer')}${sel('vs-b')}</label>
+    </div>
+    <div class="fight" id="fight"></div>
+    <p class="verdict" id="veredicto"></p>
+    <div class="comparte">
+      <a class="btn pri" id="vs-x" href="https://x.com/intent/post">${ICONO_X}${t('compartirX')}</a>
+      <button class="btn" type="button" id="vs-copiar">${ICONO_ENLACE}${t('copiarEnlace')}</button>
+      <span class="ok" id="vs-ok" role="status"></span>
+    </div>
+    <div class="mons" id="mons"></div>
+  </div>
+</section>
+
+<section class="band banda-nota" id="nota">
+  <div class="wrap">
+    <div>
+      <h2>${t('notaTit')}</h2>
+      <p style="margin-top:22px">${t('notaTexto')}</p>
+      <p id="nota-ej"></p>
+    </div>
+    <div class="eq" aria-label="${esc(t('notaFormula'))}">
+      <div class="blk"><h3>${t('loDificil')}</h3><div class="chips">${formula}</div><b>${top ? pc(top.luce) : '—'}</b></div>
+      <div class="op" aria-hidden="true">×</div>
+      <div class="blk"><h3>${t('loBasico')}</h3><div class="chips">${basico}</div><b>${top ? pc(top.bas) : '—'}</b></div>
+      <div class="op" aria-hidden="true">=</div>
+      <div class="res">${top ? pc(top.m, 1) : '—'}</div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="area">
+  <div class="wrap">
+    <div class="head"><h2>${t('areaTit')}</h2><p class="lede">${t('areaLede')}</p></div>
+    <div class="map-box">
+      <div class="map" id="mapa"><svg id="mapa-svg" role="img" aria-label="${esc(t('mapaAria'))}"></svg><div class="tip" id="tip"></div></div>
+      <div class="side">
+        <div class="toggle" role="group" aria-label="${esc(t('encuadre'))}"><button type="button" data-z="0" aria-pressed="${!estadoPortada.zoom}">${t('zoomTodos')}</button><button type="button" data-z="1" aria-pressed="${!!estadoPortada.zoom}">${t('zoomCabeza')}</button></div>
+        <div class="eqt">${t('areaEq')}</div>
+        <p>${t('areaP1')}</p>
+        <p>${t('areaP2')}</p>
+        <p id="area-caso"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ejes">
+  <div class="wrap">
+    <div class="head"><h2>${t('ejesTit')}</h2><p class="lede">${t('ejesLede')}</p></div>
+    <div class="sigue">
+      <label for="sigue">${t('sigue')}</label>
+      ${sel('sigue')}
+      <div class="ley"><span><i class="yo"></i>${t('leySigues')}</span><span><i class="top"></i>${t('leyMejorEje')}</span><span><i></i>${t('leyDemas')}</span></div>
+    </div>
+    <div class="axes" id="axes"></div>
+  </div>
+</section>
+
+<section class="band dark" id="monstruos">
+  <div class="wrap">
+    <div class="head"><h2>${t('bestTit')}</h2><p class="lede">${t('bestLede', nM)}</p></div>
+    <div class="beasts">${A.pruebas.map(p => {
+      const [n, d] = bestias()[p.id] || [nombrePrueba(p.id), ''];
+      const i = SESIONES.findIndex(s => s.pdf === p.id);
+      const oks = LS.filter(l => l.s[i] && l.s[i].clase === 'ok').length;
+      const im = imagenMonstruo(p.id);
+      return `<a class="beast" href="#${p.id}"><span class="im">${im.src ? `<img src="${esc(im.src)}" alt="${esc(t('comoSeVe', n))}" loading="lazy">` : ''}<span class="wt">${fmtPeso(p.peso)}</span></span>
+        <span class="tx"><span class="bt">${esc(n)}</span><span class="bd">${esc(d)}</span>
+        <span class="ok"><span class="t"><i style="width:${LS.length ? (oks / LS.length * 100).toFixed(0) : 0}%"></i></span>${t('bienDe', oks, LS.length)}</span></span></a>`;
+    }).join('')}</div>
+  </div>
+</section>
+
+<section class="band" id="tiempos">
+  <div class="wrap">
+    <div class="head"><h2>${t('tiemposTit', RTOT)}</h2><p class="lede">${t('tiemposLede', A.limite)}</p></div>
+    <div class="heat-box"><div class="heat" id="heat" role="table" aria-label="${esc(t('tiemposAria'))}" style="grid-template-columns:minmax(150px,220px) repeat(${RTOT},minmax(30px,1fr))"></div></div>
+    <div class="keys"><span><i class="grad"></i>${t('leyTBien', A.limite)}</span><span><i class="c na"></i>${t('leyTNa')}</span><span><i class="c lim"></i>${t('leyTLim')}</span><span><i class="c no" style="border:1px solid var(--line)"></i>${t('sinMedir')}</span><a href="#rendimiento">${t('verTabla')}</a></div>
+  </div>
+</section>
+
+<section class="band" id="participa" style="background:var(--field)">
+  <div class="wrap">
+    <div class="head"><h2>${t('partTit')}</h2><p class="lede">${t('partLede')}</p></div>
+    <div class="steps">
+      <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg><h3>${t('paso1t')}</h3><p>${t('paso1')}</p></div>
+      <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M6 8.5v7M18 15.5V10a3 3 0 0 0-3-3h-4"/><path d="m13 5-2 2 2 2"/></svg><h3>${t('paso2t')}</h3><p>${t('paso2')}</p></div>
+      <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><h3>${t('paso3t')}</h3><p>${t('paso3', esc(A.maquina), A.limite, A.memoria_gb)}</p></div>
+      <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><h3>${t('paso4t')}</h3><p>${t('paso4')}</p></div>
+    </div>
+    <div class="rules">
+      <ul>
+        <li>${ICONO_OK}<div><b>${t('regla1t')}</b><span class="mute">${t('regla1')}</span></div></li>
+        <li>${ICONO_OK}<div><b>${t('regla2t')}</b><span class="mute">${t('regla2')}</span></div></li>
+        <li>${ICONO_NO}<div><b>${t('regla3t')}</b><span class="mute">${t('regla3')}</span></div></li>
+        <li>${ICONO_NO}<div><b>${t('regla4t')}</b><span class="mute">${t('regla4')}</span></div></li>
+      </ul>
+      <div class="code">
+        <div class="top"><span>${t('repetir')}</span><button type="button" id="copiar-cmds">${t('copiar')}</button></div>
+        <pre id="cmds"><span>$</span> python3 generar.py todos --semilla ${A.semilla}
+<span>$</span> python3 medir/arena.py compilar
+<span>$</span> python3 medir/arena.py medir
+<span>$</span> python3 medir/arena.py web</pre>
+      </div>
+    </div>
+    <p class="mute small" style="margin-top:28px">${t('participaMas', `<a href="${esc(A.repo)}">GitHub</a>`)}</p>
+  </div>
+</section>`;
+}
+
+function pie() {
+  return `<footer>
+  <div class="wrap">
+    <div class="big">PDF Arena</div>
+    <div class="cols">
+      <p>${t('pieTexto', esc(A.maquina))}</p>
+      <nav aria-label="${esc(t('pieEnlaces'))}"><a href="${esc(A.repo)}">${t('pieCodigo')}</a><a href="#participa">${t('piePresentar')}</a><a href="#nota">${t('pieComo')}</a><a href="#metodo">${t('navMetodo')}</a></nav>
+    </div>
+    <div class="cmyk" aria-hidden="true" style="max-width:260px;border-radius:2px;overflow:hidden"><i style="background:#00a0e3"></i><i style="background:#e5007d"></i><i style="background:#ffed00"></i><i style="background:#888"></i></div>
+  </div>
+</footer>`;
+}
+
+function montarPortada() {
+  const D = datosPortada();
+  const { L: LS, SIN, rank, pos, AX } = D;
+  if (!rank.length) return;
+  const st = estadoPortada;
+  const fptip = $('#fptip');
+  const byId = id => D.lectores.find(l => l.id === id);
+  const lg = s => Math.min(1, Math.max(0, (Math.log10(Math.max(s, 0.01)) + 2) / (Math.log10(A.limite) + 2)));
+  const top = rank[0];
+  const TOP3 = new Set(rank.slice(0, 3).map(l => l.id));
+  const ocultarTip = () => { fptip.style.opacity = 0; };
+  escucha(window, 'scroll', ocultarTip, { passive: true });
+  limpiar.push(ocultarTip);
+
+  // Clasificación
+  const val = (l, k) => (k === 'm' ? l.m : l.ax[k]);
+  const huella = (l, a) => {
+    const v = l.ax[a.k];
+    if (v == null) return t('noSeMide');
+    const c = a.c(l), p = pc(v, v < 1 && v > 0.995 ? 1 : 0);
+    return c.includes('/') ? `${p} · ${c}` : c;
+  };
+  function filas() {
+    const f = st.filtro.toLowerCase();
+    const pasa = l => (st.grupo === 'todos' || (st.grupo === 'vet') === VETERANOS.has(l.id))
+      && (!f || l.n.toLowerCase().includes(f) || (l.a || '').toLowerCase().includes(f));
+    const ls = rank.filter(pasa).sort((a, b) => (val(b, st.orden) ?? -1) - (val(a, st.orden) ?? -1));
+    const sin = SIN.filter(pasa);
+    $('#rows').innerHTML = ls.map(l => {
+      const v = val(l, st.orden);
+      return `<button class="row${TOP3.has(l.id) ? ' top3' : ''}" type="button" data-id="${esc(l.id)}">
+        <span class="r">${pos.get(l.id)}</span>
+        <span class="who"><b>${esc(l.n)}${VETERANOS.has(l.id) ? `<span class="vet">${t('veterano')}</span>` : ''}</b><small>${esc(l.d || '')}</small></span>
+        <span class="meter"><span class="t"><i style="width:${v == null ? 0 : (v * 100).toFixed(1)}%"></i></span><b>${pc(v, st.orden === 'm' ? 1 : 0)}</b></span>
+        <span class="fp" aria-label="${esc(AX.map(a => `${a.n}: ${huella(l, a)}`).join(', '))}">${AX.map(a => `<span class="fb" data-eje="${esc(a.n)}" data-val="${esc(huella(l, a))}">${l.ax[a.k] == null ? '<i class="no"></i>' : `<i style="height:${Math.max(2, l.ax[a.k] * 30).toFixed(0)}px"></i>`}</span>`).join('')}</span>
+      </button>`;
+    }).join('') + sin.map(l => `<button class="row" type="button" data-id="${esc(l.id)}">
+        <span class="r">·</span>
+        <span class="who"><b>${esc(l.n)}</b><small>${esc(l.d || '')}</small></span>
+        <span class="meter"><b>${esc(t('sinMedir'))}</b></span>
+        <span class="emo" role="img" aria-label="${esc(t('emojiAria'))}">${esc(l.e)}</span>
+      </button>`).join('') || `<p class="mute" style="padding:20px 4px">${t('ningunoAsi')}</p>`;
+  }
+  filas();
+  $('#orden').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.orden = b.dataset.k; $('#orden').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); filas(); });
+  $('#grupo').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.grupo = b.dataset.g; $('#grupo').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); filas(); });
+  $('#buscar').addEventListener('input', e => { st.filtro = e.target.value.trim(); filas(); });
+  const ponerTip = (el, titulo, texto, margen) => {
+    fptip.innerHTML = `<b>${esc(titulo)}</b>${esc(texto)}`;
+    const r = el.getBoundingClientRect();
+    fptip.style.left = `${Math.max(margen, Math.min(innerWidth - margen, r.left + r.width / 2))}px`;
+    fptip.style.top = `${r.top - 8}px`;
+    fptip.style.opacity = 1;
+  };
+  $('#rows').addEventListener('pointerover', e => { const b = e.target.closest('.fb'); if (b) ponerTip(b, b.dataset.eje, b.dataset.val, 90); });
+  $('#rows').addEventListener('pointerout', e => { if (e.target.closest('.fb') && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('.fb'))) ocultarTip(); });
+
+  // La nota
+  const caida = LS.filter(l => l.luce > 0.6 && l.bas != null && l.bas < 0.5).sort((a, b) => b.luce - a.luce)[0];
+  $('#nota-ej').innerHTML = t('notaEjemplo', esc(top.n), pc(top.luce), pc(top.bas))
+    + (caida ? ` ${t('notaCaida', esc(caida.n), pc(caida.luce), pc(caida.bas), pc(caida.m, 1))}` : '');
+
+  // Los ejes
+  if (!st.sigo || !byId(st.sigo) || byId(st.sigo).m == null) st.sigo = top.id;
+  const opciones = rank.map(l => `<option value="${esc(l.id)}">${pos.get(l.id)}. ${esc(l.n)}</option>`).join('');
+  $('#sigue').innerHTML = opciones;
+  const puesto = (ls, l, k) => 1 + ls.filter(o => o.ax[k] > l.ax[k]).length;
+  function ejes() {
+    $('#sigue').value = st.sigo;
+    const yo = byId(st.sigo);
+    $('#axes').innerHTML = AX.map(a => {
+      const ls = LS.filter(l => l.ax[a.k] != null).sort((x, y) => x.ax[a.k] - y.ax[a.k]);
+      if (!ls.length) return '';
+      const tope = ls[ls.length - 1].ax[a.k];
+      const empat = ls.filter(l => l.ax[a.k] === tope);
+      const best = empat.find(l => l === yo) || empat.sort((x, y) => pos.get(x.id) - pos.get(y.id))[0];
+      const mas = empat.length > 1 ? t('yMas', empat.length - 1) : '';
+      const pisos = [];
+      let mio = null;
+      const dots = ls.map(l => {
+        const x = l.ax[a.k] * 100;
+        let r = 0; while ((pisos[r] || []).some(p => Math.abs(p - x) < 2.6)) r++;
+        (pisos[r] = pisos[r] || []).push(x);
+        const b = 3 + Math.min(r, 6) * 11;
+        if (l === yo) mio = { x, b };
+        const cl = [l === best ? 'top' : '', l === yo ? 'yo' : ''].join(' ').trim();
+        return `<i class="${cl}" data-l="${esc(l.id)}" data-n="${esc(l.n)}" data-val="${esc(`${a.c(l)} · ${t('puestoDe', puesto(ls, l, a.k), ls.length)}`)}" style="left:${x.toFixed(1)}%;bottom:${b}px"></i>`;
+      }).join('');
+      const med = ls[Math.floor(ls.length / 2)].ax[a.k];
+      const grid = [25, 50, 75].map(g => `<span class="gl" style="left:${g}%"></span>`).join('') + `<span class="md" style="left:${(med * 100).toFixed(1)}%"></span>`;
+      const flag = mio
+        ? `<span class="pin" style="left:${mio.x.toFixed(1)}%;top:26px;height:${112 - 26 - mio.b - 12}px"></span><span class="flag" style="left:${mio.x.toFixed(1)}%;transform:translateX(-${mio.x.toFixed(1)}%)">${esc(yo.n)} · ${esc(a.c(yo))}</span>`
+        : `<span class="flag no">${esc(yo.n)}: ${t('noSeMide')}</span>`;
+      const p = mio ? puesto(ls, yo, a.k) : 0;
+      const dice = !mio ? t('ejeNoMide', esc(yo.n))
+        : p === 1 ? (empat.length > 1 ? t('ejeComparte', esc(yo.n), empat.length - 1) : t('ejeMejor', esc(yo.n), ls.length))
+        : t('ejePuesto', esc(yo.n), p, ls.length, esc(best.n), mas, esc(a.c(best)));
+      return `<article class="ax"><div class="hd"><h3>${esc(a.n)}</h3><span class="tag${a.b ? ' b' : ''}">${a.b ? t('tagBasico') : t('tagDificil')}</span></div>
+        <p class="mute small">${a.d}</p>
+        <div class="swarm" role="img" aria-label="${esc(t('swarmAria', ls.length, pc(ls[0].ax[a.k]), pc(tope)))}">${grid}${dots}${flag}</div>
+        <div class="ticks"><span style="left:0">0 %</span><span style="left:50%">50 %</span><span style="left:100%">100 %</span></div>
+        <p class="lead">${dice} ${t('mediana', pc(med))}</p>
+        <a class="ir" href="${a.href}">${t('verTabla')}</a></article>`;
+    }).join('');
+  }
+  ejes();
+  $('#sigue').addEventListener('change', e => { st.sigo = e.target.value; ejes(); });
+  const axes = $('#axes');
+  axes.addEventListener('pointerover', e => {
+    const d = e.target.closest('.swarm i'); if (!d) return;
+    axes.querySelectorAll(`i[data-l="${CSS.escape(d.dataset.l)}"]`).forEach(x => x.classList.add('hl'));
+    ponerTip(d, d.dataset.n, d.dataset.val, 120);
+  });
+  axes.addEventListener('pointerout', e => {
+    if (!e.target.closest('.swarm i')) return;
+    axes.querySelectorAll('i.hl').forEach(x => x.classList.remove('hl')); ocultarTip();
+  });
+  axes.addEventListener('click', e => { const d = e.target.closest('.swarm i'); if (!d) return; st.sigo = d.dataset.l; ocultarTip(); ejes(); });
+
+  // Tiempos: una fila por lector, una casilla por prueba.
+  $('#heat').innerHTML = '<span role="columnheader"></span>' + SESIONES.map(s => `<a class="h" role="columnheader" href="${anclaSes(s)}">${esc(etiquetaSes(s))}</a>`).join('')
+    + rank.map(l => `<button type="button" class="n" role="rowheader" data-id="${esc(l.id)}">${esc(l.n)}</button>` + SESIONES.map((s, i) => {
+      const r = l.s[i], q = `${l.n} · ${etiquetaSes(s)}`;
+      if (!r) return `<span class="c no" role="cell" title="${esc(`${q}: ${t('sinMedir')}`)}"></span>`;
+      if (r.clase === 'ok') return `<span class="c ok" role="cell" style="opacity:${(1 - lg(r.pagina) * 0.82).toFixed(2)}" title="${esc(`${q}: ${fmtS(r.pagina)}`)}"></span>`;
+      if (r.clase === 'limite') return `<span class="c lim" role="cell" title="${esc(`${q}: ${t('celdaLim', A.limite, A.memoria_gb)}`)}"></span>`;
+      return `<span class="c na" role="cell" title="${esc(`${q}: N/A${r.motivo ? ` · ${motivoTr(r.motivo)}` : ''}`)}"></span>`;
+    }).join('')).join('');
+
+  // Cara a cara
+  const selA = $('#vs-a'), selB = $('#vs-b');
+  selA.innerHTML = opciones; selB.innerHTML = opciones;
+  const pedido = new URLSearchParams(location.search);
+  const enlazado = primeraPortada && [pedido.get('a'), pedido.get('b')].every(id => id && byId(id) && byId(id).m != null);
+  if (enlazado) st.duelo = [pedido.get('a'), pedido.get('b')];
+  if (!st.duelo || !st.duelo.every(id => byId(id) && byId(id).m != null)) st.duelo = [rank[0].id, (rank[1] || rank[0]).id];
+  [selA.value, selB.value] = st.duelo;
+  const enlaceDuelo = (a, b) => urlWeb(`a=${encodeURIComponent(a.id)}&b=${encodeURIComponent(b.id)}`, 'vs');
+  const guardarDuelo = () => { st.duelo = [selA.value, selB.value]; guardarURL({ a: selA.value, b: selB.value, lector: null }, 'vs'); };
+  const fight = $('#fight');
+  function pelea() {
+    const a = byId(selA.value), b = byId(selB.value);
+    const winA = a.m >= b.m;
+    const filasEje = AX.map(ax => { const va = a.ax[ax.k], vb = b.ax[ax.k]; return { ax, va, vb, g: va == null && vb == null ? 0 : (va ?? -1) > (vb ?? -1) ? 1 : (va ?? -1) < (vb ?? -1) ? 2 : 0 }; });
+    const luchador = (l, gana) => `<div class="fighter${gana ? ' win' : ''}">${radar(l, 220, { pad: 12, marcas: 1, col: gana ? 'var(--mag)' : 'var(--ink)' })}<span class="eje" aria-hidden="true"></span><span class="n">${esc(l.n)}</span><span class="s">${pc(l.m, 1)}</span><span class="small mute">${t('puesto', pos.get(l.id))}</span></div>`;
+    fight.innerHTML = luchador(a, winA) + `<div class="mid tug">${filasEje.map((e, i) => `<div class="r" data-i="${i}" tabindex="0">
+        <span class="b l${e.g === 1 ? ' w' : ''}"><i style="width:${((e.va || 0) * 100).toFixed(1)}%"></i>${e.va == null ? '—' : esc(e.ax.c(a))}</span>
+        <span>${esc(e.ax.nc)}</span>
+        <span class="b${e.g === 2 ? ' w' : ''}"><i style="width:${((e.vb || 0) * 100).toFixed(1)}%"></i>${e.vb == null ? '—' : esc(e.ax.c(b))}</span></div>`).join('')}</div>` + luchador(b, !winA);
+    let ma = 0, mb = 0;
+    $('#mons').innerHTML = SESIONES.map((s, i) => {
+      const ra = a.s[i], rb = b.s[i];
+      const ta = ra && ra.clase === 'ok' ? ra.pagina : null, tb = rb && rb.clase === 'ok' ? rb.pagina : null;
+      const g = ta == null && tb == null ? 0 : tb == null || (ta != null && ta < tb) ? 1 : ta == null || tb < ta ? 2 : 0;
+      if (g === 1) ma++;
+      if (g === 2) mb++;
+      const txt = (r, tt) => (tt != null ? fmtS(tt) : !r ? t('sinMedir') : r.clase === 'limite' ? t('limiteCorto') : 'N/A');
+      return `<a class="mon" href="${anclaSes(s)}"><span class="t${g === 1 ? ' w' : ''}${ta == null ? ' x' : ''}">${txt(ra, ta)}</span><span>${esc(etiquetaSes(s))}</span><span class="t${g === 2 ? ' w' : ''}${tb == null ? ' x' : ''}">${txt(rb, tb)}</span></a>`;
+    }).join('');
+    const ea = filasEje.filter(e => e.g === 1).length, eb = filasEje.filter(e => e.g === 2).length;
+    const pts = nf(Math.abs(a.m - b.m) * 100, 1), gan = corto(winA ? a.n : b.n);
+    $('#veredicto').textContent = a.id === b.id ? t('vsEmpate') : t('vsVeredicto', gan, pts, ea, eb, ma, mb);
+    const texto = a.id === b.id ? t('vsTextoMismo', a.n) : t('vsTexto', a.n, b.n, gan, pts, ea, eb, ma, mb);
+    const x = $('#vs-x');
+    x.href = intentX(texto, enlaceDuelo(a, b));
+    x.setAttribute('aria-label', `${t('compartirX')}: ${texto}`);
+    $('#vs-ok').classList.remove('si');
+  }
+  prepararX($('#vs-x'));
+  pelea();
+  $('#vs-copiar').addEventListener('click', () => copiar(enlaceDuelo(byId(selA.value), byId(selB.value)), $('#vs-ok')));
+  function marca(r) {
+    fight.querySelectorAll('.on').forEach(x => x.classList.remove('on'));
+    fight.querySelectorAll('.fighter .eje').forEach(x => { x.textContent = ''; });
+    if (!r) return;
+    const i = r.dataset.i, e = AX[i], a = byId(selA.value), b = byId(selB.value);
+    r.classList.add('on');
+    fight.querySelectorAll(`.vx[data-i="${i}"]`).forEach(x => x.classList.add('on'));
+    fight.querySelectorAll('.fighter .eje').forEach((x, j) => { const l = j ? b : a; x.textContent = `${e.n}: ${l.ax[e.k] == null ? t('noSeMide') : e.c(l)}`; });
+  }
+  fight.addEventListener('pointerover', e => marca(e.target.closest('.tug .r')));
+  fight.addEventListener('pointerleave', () => marca(null));
+  fight.addEventListener('focusin', e => marca(e.target.closest('.tug .r')));
+  fight.addEventListener('focusout', () => marca(null));
+  selA.addEventListener('change', () => { pelea(); guardarDuelo(); });
+  selB.addEventListener('change', () => { pelea(); guardarDuelo(); });
+  retar = id => {
+    selA.value = id; selB.value = id === rank[0].id ? (rank[1] || rank[0]).id : rank[0].id;
+    pelea(); guardarDuelo();
+    $('#vs').scrollIntoView({ behavior: quieto.matches ? 'auto' : 'smooth' });
+  };
+
+  // La nota es un área
+  const svg = $('#mapa-svg'), tip = $('#tip');
+  let foco = null;
+  function mapa() {
+    const W = svg.clientWidth || 600, H = Math.min(640, Math.max(340, W * 0.72));
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.style.height = `${H}px`;
+    const m = { l: 46, r: 18, t: 30, b: 44 };
+    const zoom = st.zoom;
+    const [x0, y0] = zoom ? [0.9, 0.75] : [0, 0];
+    const sx = v => m.l + (v - x0) / (1 - x0) * (W - m.l - m.r), sy = v => H - m.b - (v - y0) / (1 - y0) * (H - m.t - m.b);
+    let s = `<defs><clipPath id="recorte-mapa"><rect x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}"/></clipPath></defs>`;
+    const tx = zoom ? [0.9, 0.92, 0.94, 0.96, 0.98, 1] : [0, 0.25, 0.5, 0.75, 1], ty = zoom ? [0.75, 0.8, 0.85, 0.9, 0.95, 1] : [0, 0.25, 0.5, 0.75, 1];
+    s += tx.map(v => `<line x1="${sx(v)}" x2="${sx(v)}" y1="${m.t}" y2="${H - m.b}" stroke="#fff" stroke-opacity=".08"/><text x="${sx(v)}" y="${H - m.b + 20}" fill="#a9a9a6" font-size="13" text-anchor="middle">${pc(v)}</text>`).join('');
+    s += ty.map(v => `<line x1="${m.l}" x2="${W - m.r}" y1="${sy(v)}" y2="${sy(v)}" stroke="#fff" stroke-opacity=".08"/><text x="${m.l - 8}" y="${sy(v) + 4}" fill="#a9a9a6" font-size="13" text-anchor="end">${pc(v)}</text>`).join('');
+    s += `<text x="${W - m.r}" y="${H - 6}" fill="#f1f1ef" font-size="13" font-weight="600" text-anchor="end">${esc(t('mapaX'))}</text><text x="${m.l + 6}" y="${m.t + 16}" fill="#f1f1ef" font-size="13" font-weight="600">${esc(t('mapaY'))}</text>`;
+    const notas = zoom ? [0.7, 0.75, 0.8, 0.85, 0.9, 0.95] : [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9];
+    s += '<g clip-path="url(#recorte-mapa)">' + notas.map(n => {
+      const pts = [];
+      for (let i = 0; i <= 60; i++) { const x = Math.max(n, x0) + (1 - Math.max(n, x0)) * i / 60; pts.push(`${sx(x).toFixed(1)},${sy(n / x).toFixed(1)}`); }
+      return `<polyline points="${pts.join(' ')}" fill="none" stroke="#ff5aad" stroke-opacity="${n >= 0.9 ? 0.8 : 0.32}" stroke-dasharray="${n >= 0.9 ? '' : '4 5'}"/>`;
+    }).join('');
+    if (foco) s += `<rect x="${sx(x0)}" y="${sy(foco.luce)}" width="${Math.max(0, sx(foco.bas) - sx(x0))}" height="${Math.max(0, sy(y0) - sy(foco.luce))}" fill="#ff5aad" fill-opacity=".14" stroke="#ff5aad" stroke-width="1.5"/>`;
+    s += '</g>';
+    const estrecho = W < 560;
+    const conMapa = LS.filter(l => l.bas != null);
+    const etiquetar = zoom ? new Set(rank.slice(0, 10).map(l => l.id)) : new Set(conMapa.filter(l => l.bas < 0.7).map(l => l.id));
+    const puestas = [], nombres = [];
+    s += conMapa.slice().sort((a, b) => b.luce - a.luce).map(l => {
+      const x = sx(l.bas), y = sy(l.luce);
+      if (x < m.l - 2 || y > H - m.b + 2) return '';
+      const t3 = TOP3.has(l.id), r = t3 ? 7 : 5.5;
+      const nom = corto(l.n), ancho = nom.length * 7.4;
+      const izq = x + 10 + ancho > W - m.r;
+      let ly = y + 4;
+      const lx = izq ? x - 10 - ancho : x + 10;
+      if (etiquetar.has(l.id)) {
+        while (puestas.some(p => Math.abs(p.y - ly) < 14 && lx < p.x + p.w && p.x < lx + ancho)) ly += 14;
+        puestas.push({ x: lx, y: ly, w: ancho });
+        nombres.push(`<text x="${izq ? x - 10 : x + 10}" y="${ly}" fill="#f1f1ef" font-size="13" font-weight="600" text-anchor="${izq ? 'end' : 'start'}" stroke="#0f0f10" stroke-width="4" paint-order="stroke" pointer-events="none">${esc(nom)}</text>`);
+      }
+      return `<g class="dot" data-id="${esc(l.id)}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="${r}" fill="${t3 ? '#ff5aad' : '#f1f1ef'}" fill-opacity="${t3 ? 1 : 0.75}" stroke="#0f0f10" stroke-width="1.5"><title>${esc(l.n)}: ${pc(l.m, 1)}</title></circle><circle cx="${x}" cy="${y}" r="14" fill="transparent"/></g>`;
+    }).join('');
+    const puntos = conMapa.map(l => [sx(l.bas), sy(l.luce)]);
+    s += notas.filter((n, k) => zoom || !estrecho || k % 2 === 0 || n >= 0.9).map(n => {
+      if (zoom) {
+        const a = Math.max(n, x0), b = Math.min(1, n / y0);
+        const libre = (x, y) => !puntos.some(([px, py]) => Math.abs(px - x) < 28 && py < y + 8 && py > y - 24) && !puestas.some(q => x + 20 > q.x && x - 20 < q.x + q.w && Math.abs(q.y - (y - 7)) < 16);
+        let x = 0, y = 0;
+        for (const f of [0.5, 0.35, 0.65, 0.2, 0.8, 0.1, 0.9]) { const xm = a + (b - a) * f; x = sx(xm); y = sy(n / xm); if (libre(x, y)) break; }
+        return `<text x="${x}" y="${y - 7}" fill="#ff8cc6" font-size="13" text-anchor="middle" stroke="#0f0f10" stroke-width="4" paint-order="stroke">${pc(n)}</text>`;
+      }
+      if (n >= x0) { const x = sx(n); return x > m.l + 30 && x < W - m.r - 10 ? `<text x="${x}" y="${m.t - 8}" fill="#ff8cc6" font-size="13" text-anchor="middle">${pc(n)}</text>` : ''; }
+      const y = sy(n / x0);
+      return y > m.t + 24 && y < H - m.b - 6 ? `<text x="${m.l + 8}" y="${y - 6}" fill="#ff8cc6" font-size="13">${pc(n)}</text>` : '';
+    }).join('');
+    svg.innerHTML = s + nombres.join('');
+  }
+  mapa();
+  const obsMapa = new ResizeObserver(() => mapa());
+  obsMapa.observe(svg);
+  limpiar.push(() => obsMapa.disconnect());
+  svg.addEventListener('pointermove', e => {
+    const g = e.target.closest('.dot');
+    const l = g && byId(g.dataset.id);
+    if (l !== foco) { foco = l; mapa(); }
+    if (l) {
+      const r = $('#mapa').getBoundingClientRect();
+      tip.innerHTML = `<b>${esc(l.n)}</b>${pc(l.bas)} × ${pc(l.luce)} = ${pc(l.m, 1)}`;
+      tip.style.left = `${Math.max(0, Math.min(r.width - 230, e.clientX - r.left + 14))}px`;
+      tip.style.top = `${e.clientY - r.top - 54}px`;
+      tip.style.opacity = 1;
+    } else tip.style.opacity = 0;
+  });
+  svg.addEventListener('pointerleave', () => { foco = null; tip.style.opacity = 0; mapa(); });
+  document.querySelectorAll('.toggle button').forEach(b => b.addEventListener('click', () => {
+    st.zoom = +b.dataset.z;
+    document.querySelectorAll('.toggle button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    mapa();
+  }));
+  const altos = LS.filter(l => l.m >= 0.9 && l.bas != null);
+  if (altos.length) $('#area-caso').textContent = t('areaCaso', altos.length, pc(Math.min(...altos.map(l => l.bas))));
+
+  // Comandos para repetir la ronda
+  $('#copiar-cmds').addEventListener('click', async e => {
+    const b = e.currentTarget;
+    try { await navigator.clipboard.writeText($('#cmds').textContent.replace(/^\$ /gm, '')); b.textContent = t('copiado'); }
+    catch (_) { b.textContent = t('noSePudo'); }
+    setTimeout(() => { b.textContent = t('copiar'); }, 1600);
+  });
+
+  // Sección activa en el menú de la cabecera
+  const vista = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) document.querySelectorAll('#nav-portada a').forEach(a => a.classList.toggle('on', a.hash === `#${en.target.id}`));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('#contenido section[id]').forEach(s => vista.observe(s));
+  limpiar.push(() => { vista.disconnect(); document.querySelectorAll('#nav-portada a.on').forEach(a => a.classList.remove('on')); });
+
+  montarVisorPdf();
+
+  // Quien llega con un duelo o una ficha en el enlace, los encuentra. El duelo se repite al cargar fuentes e
+  // imágenes, que empujan el contenido, salvo que la persona ya se haya movido por su cuenta.
+  if (primeraPortada) {
+    const id = pedido.get('lector');
+    if (id && byId(id)) ficha(id);
+    else if (enlazado) {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      let movido = false;
+      const quieta = () => { movido = true; };
+      ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(tp => addEventListener(tp, quieta, { once: true, passive: true }));
+      const alDuelo = () => { if (!movido && $('#vs')) $('#vs').scrollIntoView({ behavior: 'instant', block: 'start' }); };
+      alDuelo(); requestAnimationFrame(alDuelo);
+      if (document.fonts) document.fonts.ready.then(alDuelo);
+      addEventListener('load', () => { alDuelo(); setTimeout(alDuelo, 300); }, { once: true });
+    }
+  }
+  primeraPortada = false;
+}
+let retar = () => {};
+
+// El visor de la portada: la página 1 es el ovillo dibujándose (1.400 agujas en vez de 333.334); las demás, los monstruos.
+function montarVisorPdf() {
+  const cv = $('#ovillo'), hojas = $('#hojas');
+  if (!cv || !hojas) return;
+  const cx = cv.getContext('2d');
+  const N = 1400;
+  const HOJAS = [{ f: 'singularidad_ovillo.pdf' }, ...A.pruebas.map(p => ({ id: p.id, f: p.fichero, n: nomM(p.id), peso: p.peso, im: imagenMonstruo(p.id) }))];
+  let hoja = 0, hechas = 0, raf = 0;
+  function mostrar(i) {
+    hoja = i;
+    const h = HOJAS[i];
+    $('#v-fich').textContent = h.f;
+    $('#v-pag').textContent = t('visorPag', i + 1, HOJAS.length);
+    $('#v-ant').disabled = i === 0; $('#v-sig').disabled = i === HOJAS.length - 1;
+    $('#v-bar').classList.toggle('oculta', i > 0);
+    if (i === 0) { $('#v-cap').textContent = t('ovilloCap'); trazar(hechas); return; }
+    $('#ov-txt').textContent = `${h.n} · ${fmtPeso(h.peso)}`;
+    $('#v-cap').textContent = h.im.por ? t('capDibujadoPor', h.im.por) : t('capRespuesta');
+  }
+  const ir = i => hojas.scrollTo({ left: Math.max(0, Math.min(HOJAS.length - 1, i)) * hojas.clientWidth, behavior: quieto.matches ? 'auto' : 'smooth' });
+  $('#v-ant').addEventListener('click', () => ir(hoja - 1));
+  $('#v-sig').addEventListener('click', () => ir(hoja + 1));
+  hojas.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); ir(hoja + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); ir(hoja - 1); }
+  });
+  hojas.addEventListener('scroll', () => { const i = Math.round(hojas.scrollLeft / hojas.clientWidth); if (i !== hoja) mostrar(i); }, { passive: true });
+  const dpr = () => Math.min(2, devicePixelRatio || 1);
+  function trazar(hasta) {
+    const w = cv.width / dpr(), c = w / 2, R = w * 0.4;
+    cx.lineWidth = Math.max(0.35, w / 1400);
+    for (; hechas < hasta; hechas++) {
+      const tt = hechas / N * Math.PI * 2;
+      const a = tt - Math.PI / 2, b = 7 * tt - Math.PI / 2;
+      cx.strokeStyle = hechas % 9 === 0 ? 'rgba(209,0,108,.55)' : 'rgba(17,17,17,.22)';
+      cx.beginPath(); cx.moveTo(c + R * Math.cos(a), c + R * Math.sin(a)); cx.lineTo(c + R * Math.cos(b), c + R * Math.sin(b)); cx.stroke();
+    }
+    $('#ov-bar').style.width = `${(hechas / N * 100).toFixed(1)}%`;
+    if (hoja === 0) $('#ov-txt').textContent = hechas < N ? t('ovilloDibujando', miles(hechas), miles(N)) : t('ovilloHecho', miles(N));
+  }
+  function lienzo() {
+    const r = cv.getBoundingClientRect(), d = dpr();
+    cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
+    cx.setTransform(d, 0, 0, d, 0, 0);
+    cx.fillStyle = '#fff'; cx.fillRect(0, 0, r.width, r.height);
+    const h0 = hechas; hechas = 0; trazar(h0);
+  }
+  function animar() { trazar(Math.min(N, hechas + 9)); if (hechas < N) raf = requestAnimationFrame(animar); }
+  function empezar() { cancelAnimationFrame(raf); if (quieto.matches) { trazar(N); return; } raf = requestAnimationFrame(animar); }
+  const tam = new ResizeObserver(() => lienzo());
+  tam.observe(cv);
+  limpiar.push(() => { cancelAnimationFrame(raf); tam.disconnect(); });
+  escucha(quieto, 'change', empezar);
+  mostrar(0);
+  lienzo(); empezar();
+}
+
+// ------------------------------------------------------------------ ficha de un lector
+
+const urlFicha = l => urlWeb(`lector=${encodeURIComponent(l.id)}`, 'clasificacion');
+const textoFicha = l => {
+  const D = datosPortada();
+  return l.m == null ? t('fichaTextoSin', l.n) : t('fichaTexto', l.n, D.pos.get(l.id), D.L.length, pc(l.m, 1), pc(l.luce), pc(l.bas));
+};
+function ficha(id) {
+  const D = datosPortada();
+  const l = D.lectores.find(x => x.id === id);
+  if (!l) return;
+  const dlg = $('#ficha');
+  const ses = SESIONES.map((s, i) => {
+    const r = l.s[i];
+    const st = !r ? ['no', t('sinMedir')] : r.clase === 'ok' ? ['ok', t('bienEn', fmtS(r.pagina))] : r.clase === 'limite' ? ['lim', t('seLeAcaba')] : ['na', 'N/A'];
+    const extra = r && r.clase === 'ok' && r.dif != null ? `<small>${t('aDeRespuesta', fmtDif(r.dif))}</small>`
+      : r && r.clase === 'na' && r.motivo ? `<small>${esc(motivoTr(r.motivo))}</small>` : '';
+    return `<a href="${anclaSes(s)}"><b>${esc(etiquetaSes(s))}</b><span class="st ${st[0]}">${esc(st[1])}</span>${extra}</a>`;
+  }).join('');
+  const it = l.it ? I.subpruebas.map(s => `${t(`sub_${s.id}`)}: ${l.it.ms[s.id] == null ? t('noLoConsigue') : `${nf(l.it.ms[s.id], 1)} ms`}`).join(' · ') : '';
+  const autor = l.a ? ` · ${t('fichaDe', `<a href="${enlaceAutor(l.a)}">@${esc(arroba(l.a))}</a>`)}` : '';
+  dlg.innerHTML = `<div class="dlg"><button class="x" type="button" aria-label="${esc(t('cerrar'))}">×</button>
+    <div class="top"><div style="display:grid;gap:10px"><span class="mute small">${l.m == null ? esc(t('sinMedir')) : t('fichaPuesto', D.pos.get(l.id), D.L.length)}${autor}</span>
+      <h2 id="ficha-tit">${esc(l.n)}</h2><p class="mute">${esc(l.d || '')}</p><div class="big">${l.m == null ? `<span role="img" aria-label="${esc(t('emojiAria'))}">${esc(l.e || '—')}</span>` : pc(l.m, 1)}</div>
+      ${l.m == null ? '' : `<p class="small mute">${t('fichaDetalle', pc(l.luce), pc(l.bas))}${l.r ? ` · <a href="${esc(l.r)}">${t('codigo')}</a>` : ''}</p>`}
+      <div class="comparte">${l.m != null ? `<button class="btn" type="button" data-reto="${esc(l.id)}">${t('llevarVs')}</button>` : ''}
+        <a class="btn pri" id="ficha-x" href="${esc(intentX(textoFicha(l), urlFicha(l)))}">${ICONO_X}${t('compartirX')}</a>
+        <button class="btn" type="button" data-copiar="${esc(urlFicha(l))}">${ICONO_ENLACE}${t('copiarEnlace')}</button>
+        <span class="ok" role="status"></span></div></div>
+      <div>${l.m == null ? '' : radar(l, 220, { labels: 1, pad: 34 })}</div></div>
+    ${l.m == null ? '' : `<div class="axl">${D.AX.map(a => `<div class="axr"><a href="${a.href}">${esc(a.n)}</a><span class="t"><i style="width:${((l.ax[a.k] || 0) * 100).toFixed(1)}%"></i></span><span>${l.ax[a.k] == null ? '—' : esc(a.c(l))}</span></div>`).join('')}</div>`}
+    ${it ? `<p class="small mute">${esc(it)}</p>` : ''}
+    <h3>${t('fichaMonstruos')}</h3><div class="ses">${ses}</div></div>`;
+  if (!dlg.open) dlg.showModal();
+  prepararX($('#ficha-x'));
+  guardarURL({ lector: l.id });
+}
+// Al cerrar la ficha, el lector sale de la dirección.
+function cerrarFicha() { const d = $('#ficha'); if (d.open) d.close(); guardarURL({ lector: null }); }
+
+// ------------------------------------------------------------------ cabecera, pie y navegación
+
+const NAV_PORTADA = [['clasificacion', 'navClasificacion'], ['vs', 'navVs'], ['nota', 'navNota'], ['ejes', 'navEjes'], ['monstruos', 'navMonstruos'], ['tiempos', 'navTiempos'], ['participa', 'navParticipa']];
+// Las tablas completas, en el orden de los ejes.
+const tablas = () => [
+  ['panorama', t('navPanorama')], ['rendimiento', t('navRendimiento')], ['dibujos', t('navDibujos')],
+  ...(I ? [['interactividad', t('navInteractividad')]] : []), ...(P ? [['corrientes', t('navCorrientes')]] : []),
+  ...(V ? [['reales', t('navReales')]] : []), ...(E ? [['estabilidad', t('navEstabilidad')]] : []),
+  ...(C ? [['conformidad', t('navConformidad')]] : []), ['metodo', t('navMetodo')],
+];
+
+function pintarCabecera() {
+  $('#logo').setAttribute('aria-label', t('inicioAria'));
+  $('#nav-portada').setAttribute('aria-label', t('secciones'));
+  $('#nav-portada').innerHTML = NAV_PORTADA.map(([h, k]) => `<a href="#${h}">${t(k)}</a>`).join('');
+  $('#menu-tablas-txt').innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg><span class="largo">${t('menuTablas')}</span>`;
+  $('#menu-tablas-txt').setAttribute('aria-label', t('menuTablas'));
+  $('#menu-portada').innerHTML = `<span class="grupo">${t('menuPortada')}</span>` + NAV_PORTADA.map(([h, k]) => `<a href="#${h}">${t(k)}</a>`).join('');
+  $('#secciones').setAttribute('aria-label', t('menuTablas'));
+  $('#secciones').innerHTML = `<span class="grupo">${t('menuTablasGrupo')}</span>
+    <a href="#resumen">${t('menuPortadaEnlace')}</a>
+    ${tablas().map(([h, n]) => `<a href="#${h}">${n}</a>`).join('')}
+    <span class="grupo">${t('navPruebas')}</span>
+    ${A.pruebas.map(p => `<a class="sub" href="#${p.id}">${esc(nomM(p.id))}</a>`).join('')}`;
+  enlacesIdioma();
+  // Aviso de patrocinio: quien lo cierra no lo vuelve a ver en este navegador.
+  const patro = $('#patro');
+  patro.innerHTML = `<p><i aria-hidden="true"></i>${t('patro', '<a href="mailto:devruso@protonmail.com">devruso@protonmail.com</a>')}</p><button type="button" id="patro-x" aria-label="${esc(t('patroCerrar'))}">×</button>`;
+  let visto = false;
+  try { visto = localStorage.getItem(CLAVE_PATRO) === 'no'; } catch (_) { /* sin almacenamiento */ }
+  patro.hidden = visto;
+}
+const CLAVE_PATRO = 'pdf-arena.patrocinio';
+
+// Las páginas de detalle llevan arriba la vuelta a la portada, las demás tablas y el filtro de lectores.
+let filtroAbierto = false;
+function cabeceraDetalle(sec, p) {
+  const vis = visibles().length;
+  const filtro = `<details class="filtro" id="filtro"${filtroAbierto ? ' open' : ''}><summary>${t('lectores')} <b>${vis}/${A.lectores.length}</b></summary>
+    <div class="pop"><div class="acciones"><button type="button" id="todos">${t('todos')}</button><button type="button" id="ninguno">${t('ninguno')}</button></div>
+    <ul class="lectores-lista" id="lectores">${A.lectores.map(l => {
+      const n = notaLector(l);
+      return `<li><label><input type="checkbox" value="${esc(l.id)}" ${ocultos.has(l.id) ? '' : 'checked'}><span>${esc(l.nombre)}${n ? `<small>${esc(n)}</small>` : ''}</span></label></li>`;
+    }).join('')}</ul></div></details>`;
+  const chips = tablas().map(([h, n]) => `<a href="#${h}"${h === sec ? ' aria-current="page"' : ''}>${n}</a>`).join('');
+  const mons = p ? `<nav class="det-nav mons-nav det-mons" aria-label="${esc(t('navPruebas'))}">${A.pruebas.map(x => `<a href="#${x.id}"${x.id === p.id ? ' aria-current="page"' : ''}>${esc(nomM(x.id))}</a>`).join('')}</nav>` : '';
+  return `<div class="det-cab"><a class="volver" href="#resumen">← ${t('volverPortada')}</a><nav class="det-nav" aria-label="${esc(t('menuTablas'))}">${chips}</nav>${filtro}${mons}</div>`;
 }
 
 // El ancla de la dirección; una mal escrita (un % suelto) no debe dejar la página en blanco.
@@ -1068,6 +1819,7 @@ function ancla() {
   try { return decodeURIComponent(h); } catch (_) { return h; }
 }
 
+// Las anclas de la portada (#clasificacion, #vs…) y cualquier otra desconocida abren la portada.
 function seccionActual() {
   const h = ancla();
   const base = h.split('-')[0];
@@ -1076,37 +1828,52 @@ function seccionActual() {
   if (base === 'interactividad' && I) return base;
   if (base === 'reales' && V) return base;
   if (base === 'corrientes' && P) return base;
-  if (['resumen', 'rendimiento', 'dibujos', 'metodo'].includes(base)) return base;
+  if (['panorama', 'rendimiento', 'dibujos', 'metodo'].includes(base)) return base;
   return A.pruebas.some(p => p.id === base) ? base : 'resumen';
 }
 
 const TITULOS = {
   dibujos: 'tituloDibujos', metodo: 'navMetodo', estabilidad: 'navEstabilidad', conformidad: 'navConformidad',
-  interactividad: 'navInteractividad', reales: 'navReales', corrientes: 'navCorrientes', rendimiento: 'navRendimiento', resumen: 'navResumen',
+  interactividad: 'navInteractividad', reales: 'navReales', corrientes: 'navCorrientes', rendimiento: 'navRendimiento', panorama: 'navPanorama',
 };
 
-// Qué botón es, para encontrarlo después de repintar.
-const claveFoco = b => JSON.stringify([b.className, { ...b.dataset }, { ...(b.closest('[data-radar-lector]') || b).dataset }]);
+// Qué control es, para encontrarlo después de repintar.
+const claveFoco = b => JSON.stringify([b.tagName, b.className, b.id, b.value || '', { ...b.dataset }, { ...(b.closest('[data-radar-lector]') || b).dataset }]);
 
+let pintada = null;
 function pintar(volverArriba = false) {
   const sec = seccionActual();
   const p = A.pruebas.find(x => x.id === sec);
   const main = $('#contenido');
-  // Al repintar la misma sección (ordenar, cambiar de métrica), las tablas siguen por donde iban y el foco, en su botón.
-  const corridas = volverArriba ? [] : [...main.querySelectorAll('.desliza')].map(d => d.scrollLeft);
-  const foco = volverArriba || !main.contains(document.activeElement) ? null : claveFoco(document.activeElement);
-  main.innerHTML = sugerencia() + (sec === 'dibujos' ? seccionDibujos()
-    : sec === 'metodo' ? seccionMetodo()
-    : sec === 'estabilidad' ? seccionEstabilidad()
-    : sec === 'conformidad' ? seccionConformidad()
-    : sec === 'interactividad' ? seccionInteractividad()
-    : sec === 'reales' ? seccionReales()
-    : sec === 'corrientes' ? seccionCorrientes()
-    : sec === 'rendimiento' ? seccionRendimiento()
-    : p ? seccionPrueba(p) : seccionResumen());
+  // Al repintar la misma sección (ordenar, cambiar de métrica, filtrar), las tablas siguen por donde iban y el foco,
+  // en su control.
+  const misma = sec === pintada && !volverArriba;
+  const corridas = misma ? [...main.querySelectorAll('.desliza')].map(d => d.scrollLeft) : [];
+  const lista = misma && $('#filtro .pop') ? $('#filtro .pop').scrollTop : 0;
+  const foco = !misma || !main.contains(document.activeElement) ? null : claveFoco(document.activeElement);
+  if ($('#ficha').open) $('#ficha').close();
+  desmontar();
+  if (sec === 'resumen') {
+    main.innerHTML = sugerencia() + seccionPortada() + pie();
+  } else {
+    const cuerpo = sec === 'dibujos' ? seccionDibujos()
+      : sec === 'metodo' ? seccionMetodo()
+      : sec === 'estabilidad' ? seccionEstabilidad()
+      : sec === 'conformidad' ? seccionConformidad()
+      : sec === 'interactividad' ? seccionInteractividad()
+      : sec === 'reales' ? seccionReales()
+      : sec === 'corrientes' ? seccionCorrientes()
+      : sec === 'rendimiento' ? seccionRendimiento()
+      : sec === 'panorama' ? seccionResumen()
+      : seccionPrueba(p);
+    main.innerHTML = `${sugerencia()}<div class="det">${cabeceraDetalle(sec, p)}${cuerpo}</div>${pie()}`;
+  }
+  pintada = sec;
+  if (sec === 'resumen') montarPortada();
   main.querySelectorAll('.desliza').forEach((d, i) => { if (corridas[i]) d.scrollLeft = corridas[i]; });
+  if (lista && $('#filtro .pop')) $('#filtro .pop').scrollTop = lista;
   if (foco) {
-    const b = [...main.querySelectorAll('button')].find(x => claveFoco(x) === foco);
+    const b = [...main.querySelectorAll('button, input')].find(x => claveFoco(x) === foco);
     if (b) b.focus({ preventScroll: true });
   }
   document.querySelectorAll('#secciones a').forEach(a => {
@@ -1114,19 +1881,24 @@ function pintar(volverArriba = false) {
     else a.removeAttribute('aria-current');
   });
   // La portada lleva el lema de la arena (lo que enseña Google); las demás secciones, su nombre.
-  document.title = sec === 'resumen' ? LEMA : `${p ? nombrePrueba(p.id) : t(TITULOS[sec])} · PDF arena`;
-  if (volverArriba) {
-    const destino = location.hash.includes('-') ? document.getElementById(ancla()) : null;
-    if (destino) destino.scrollIntoView();
-    else window.scrollTo(0, 0);
-  }
+  document.title = sec === 'resumen' ? LEMA : `${p ? nomM(p.id) : t(TITULOS[sec])} · PDF Arena`;
+  if (volverArriba) irAlAncla();
+}
+
+// Tras pintar, a la parte de la página que dice el ancla (#vs, #babel-zoom…), o arriba del todo.
+function irAlAncla(suave = false) {
+  const h = ancla();
+  const destino = h && h !== 'resumen' && h !== 'inicio' && !A.pruebas.some(p => p.id === h) && !tablas().some(([x]) => x === h)
+    ? document.getElementById(h) : null;
+  if (destino) destino.scrollIntoView({ behavior: suave && !quieto.matches ? 'smooth' : 'instant' });
+  else window.scrollTo({ top: 0, behavior: suave && !quieto.matches ? 'smooth' : 'instant' });
 }
 
 // Los enlaces a las otras páginas de idioma llevan la sección en la que estás (y, desde el disco, index.html).
 function enlacesIdioma() {
   document.querySelectorAll('#idiomas a').forEach(a => {
     const k = Object.keys(I18N).find(x => I18N[x].html === a.getAttribute('hreflang'));
-    if (k) { a.href = hrefIdioma(k); a.dataset.idioma = k; a.title = I18N[k].nombre; }
+    if (k) { a.href = hrefIdioma(k); a.dataset.idioma = k; }
   });
 }
 
@@ -1157,6 +1929,28 @@ function abrirVisor(tituloTxt, imagenes, motivo) {
 // ------------------------------------------------------------------ eventos
 
 document.addEventListener('click', ev => {
+  // Los desplegables de la cabecera y el filtro se cierran al elegir o al pulsar fuera.
+  document.querySelectorAll('details.menu[open], details.filtro[open]').forEach(d => {
+    if (!d.contains(ev.target) || (d.classList.contains('menu') && ev.target.closest('a'))) d.open = false;
+  });
+  // Ficha de un lector (portada)
+  const fichaDlg = $('#ficha');
+  const reto = ev.target.closest('[data-reto]');
+  if (reto) { cerrarFicha(); retar(reto.dataset.reto); return; }
+  const cp = ev.target.closest('[data-copiar]');
+  if (cp) { copiar(cp.dataset.copiar, cp.parentElement.querySelector('.ok')); return; }
+  if (fichaDlg.contains(ev.target) && (ev.target.closest('.x') || ev.target === fichaDlg)) { cerrarFicha(); return; }
+  const quien = ev.target.closest('#contenido [data-id]');
+  if (quien && pintada === 'resumen' && !quien.matches('.radar-poly')) { ficha(quien.dataset.id); return; }
+  if (ev.target.closest('#patro-x')) {
+    $('#patro').hidden = true;
+    try { localStorage.setItem(CLAVE_PATRO, 'no'); } catch (_) { /* sin almacenamiento */ }
+    return;
+  }
+  // Volver a pulsar «Portada» o el logo estando ya en ella: arriba del todo.
+  const arriba = ev.target.closest('a[href="#resumen"]');
+  if (arriba && location.hash === '#resumen' && pintada === 'resumen') { ev.preventDefault(); irAlAncla(true); return; }
+
   const leg = ev.target.closest('.radar-leg-it');
   if (leg) {
     const id = leg.dataset.radarLector;
@@ -1167,7 +1961,7 @@ document.addEventListener('click', ev => {
   const b = ev.target.closest('button, a');
   if (!b) return;
   if (b.matches('a[data-idioma]')) { recordarIdioma(b.dataset.idioma); return; }
-  if (b.matches('[data-descartar]')) { recordarIdioma(idioma); pintar(); return; }
+  if (b.matches('[data-descartar]')) { recordarIdioma(idioma); b.closest('.sugerencia').remove(); return; }
   if (b.matches('[data-metrica]')) { metrica = b.dataset.metrica; pintar(); return; }
   if (b.matches('[data-radar]')) { radarModo = b.dataset.radar; pintar(); return; }
   if (b.matches('button.ordena')) {
@@ -1194,17 +1988,18 @@ document.addEventListener('click', ev => {
   }
   if (b.matches('.ver-ref')) { abrirVisor(b.dataset.titulo, [[b.dataset.src, t('respuestaCorrecta')]]); return; }
   if (b.matches('[data-cerrar]')) { $('#visor').close(); return; }
-  if (b.id === 'todos') { ocultos.clear(); guardar(); pintarLateral(); pintar(); return; }
-  if (b.id === 'ninguno') { A.lectores.forEach(l => ocultos.add(l.id)); guardar(); pintarLateral(); pintar(); return; }
-  if (b.id === 'boton-menu') {
-    const abierto = $('#lateral').classList.toggle('abierto');
-    b.setAttribute('aria-expanded', abierto);
-    return;
-  }
-  if (b.matches('#secciones a') && $('#lateral').classList.contains('abierto')) {
-    $('#lateral').classList.remove('abierto');
-    $('#boton-menu').setAttribute('aria-expanded', 'false');
-  }
+  if (b.id === 'todos') { ocultos.clear(); guardar(); pintar(); return; }
+  if (b.id === 'ninguno') { A.lectores.forEach(l => ocultos.add(l.id)); guardar(); pintar(); return; }
+});
+
+// El filtro de lectores recuerda si estaba abierto al repintar.
+document.addEventListener('toggle', ev => { if (ev.target.id === 'filtro') filtroAbierto = ev.target.open; }, true);
+document.addEventListener('change', ev => {
+  const c = ev.target;
+  if (!c.matches('#lectores input')) return;
+  if (c.checked) ocultos.delete(c.value); else ocultos.add(c.value);
+  guardar();
+  pintar();
 });
 
 // Al pasar el ratón por un nombre de la leyenda del radar, resalta ese lector y atenúa los demás.
@@ -1229,17 +2024,24 @@ document.addEventListener('focusin', ev => {
   resaltarRadar(li && !li.classList.contains('tachado') ? li.dataset.radarLector : null);
 });
 
-// Cerrar el visor al pulsar fuera de él.
+// Cerrar los diálogos al pulsar fuera de ellos.
 $('#visor').addEventListener('click', ev => { if (ev.target === ev.currentTarget) ev.currentTarget.close(); });
+$('#ficha').addEventListener('cancel', () => guardarURL({ lector: null }));
+$('#ficha').addEventListener('close', () => { if (!$('#ficha').open) guardarURL({ lector: null }); });
 
-$('#lectores').addEventListener('change', ev => {
-  const c = ev.target;
-  if (c.checked) ocultos.delete(c.value); else ocultos.add(c.value);
-  guardar();
-  pintar();
+// Dentro de la portada, las anclas (#vs, #ejes…) solo desplazan: no se repinta nada. Al salir de ella, el duelo y la
+// ficha salen de la dirección (se recuerdan para volver).
+window.addEventListener('hashchange', () => {
+  enlacesIdioma();
+  const sec = seccionActual();
+  if (sec === 'resumen' && pintada === 'resumen') {
+    const h = ancla();
+    if (!h || h === 'resumen' || h === 'inicio') irAlAncla(true);
+    return;
+  }
+  if (pintada === 'resumen') guardarURL({ a: null, b: null, lector: null });
+  pintar(true);
 });
 
-window.addEventListener('hashchange', () => { enlacesIdioma(); pintar(true); });
-
-pintarLateral();
+pintarCabecera();
 pintar(true);
