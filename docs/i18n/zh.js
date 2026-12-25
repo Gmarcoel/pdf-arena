@@ -278,6 +278,7 @@
     leyInter2: '<strong>滚动</strong> 每页中位数 · <strong>跳转</strong> 冷启动首页 · <strong>缩放</strong> 长卷渲染到 ≈4000 px · <strong>巨型</strong> 深渊渲染到 ≈1000 px',
     leyInter3: '没画出来、卡死、爆内存或崩溃',
     interDibujoPagina: (p, d, u) => `计 0 分：画的是别的东西（长卷第 ${p} 页与计算答案的平均差为 ${d}，超过 ${u}）`,
+    interDibujoMedidas: p => `计 0 分：长卷第 ${p} 页的尺寸不对，或没有留下可比较的图`,
     interDibujoTestigo: m => `计 0 分：画的是别的东西（${m}）`,
     leyInter4: '快，但画的是别的东西：该子测试计 0 分（长卷的页面与其计算答案比较，深渊要通过它的见证区）',
   },

@@ -105,7 +105,7 @@ function mdBloques(texto) {
 
 // ------------------------------------------------------------------ formatos (los mismos que medir/arena.py)
 
-const coma = (x, dec) => x.toFixed(dec).replace('.', L().num.dec);
+const coma = (x, dec) => (x == null ? '–' : x.toFixed(dec).replace('.', L().num.dec));    // sin dato, una raya
 const miles = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, L().num.mil);
 const pct = x => `${Math.round(x * 100)} %`;
 
@@ -977,6 +977,7 @@ function celdaInteract(ms, nt, estado, dibujo) {
   if (ms != null && dibujo) {
     const txt = ms >= 1000 ? coma(ms / 1000, ms >= 10000 ? 0 : 1) + ' s' : Math.round(ms) + ' ms';
     const por = dibujo.motivo ? t('interDibujoTestigo', motivoTr(dibujo.motivo))
+      : dibujo.dif == null ? t('interDibujoMedidas', dibujo.pagina)
       : t('interDibujoPagina', dibujo.pagina, coma(dibujo.dif, 1), coma(I.umbral_dibujo || 8, 0));
     return `<td class="centro it-mal" title="${esc(por)}"><s>${txt}</s> ✗</td>`;
   }

@@ -280,6 +280,7 @@
     leyInter2: '<strong>défilement</strong> médiane par page · <strong>saut</strong> première page à froid · <strong>zoom</strong> parchemin à ≈4000 px · <strong>géant</strong> abîme à ≈1000 px',
     leyInter3: `n'a pas dessiné, s'est figé, a manqué de mémoire ou a planté`,
     interDibujoPagina: (p, d, u) => `Vaut 0 : dessine autre chose (la page ${p} du parchemin s’écarte de ${d} en moyenne de la réponse calculée ; plus de ${u})`,
+    interDibujoMedidas: p => `Vaut 0 : la page ${p} du parchemin sort avec d’autres dimensions, ou ne laisse aucun dessin à comparer`,
     interDibujoTestigo: m => `Vaut 0 : dessine autre chose (${m})`,
     leyInter4: 'rapide, mais dessine autre chose : le sous-test vaut 0 (les pages du parchemin sont comparées à leur réponse calculée et l’abîme passe par ses témoins)',
   },

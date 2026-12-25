@@ -280,6 +280,7 @@
     leyInter2: '<strong>Scrollen</strong> Median pro Seite · <strong>Sprung</strong> erste kalte Seite · <strong>Zoom</strong> Pergament bei ≈4000 px · <strong>Riese</strong> Abgrund bei ≈1000 px',
     leyInter3: `hat nicht gezeichnet, hing, ging der Speicher aus oder stürzte ab`,
     interDibujoPagina: (p, d, u) => `Zählt 0: zeichnet etwas anderes (Seite ${p} des Pergaments weicht im Mittel um ${d} von der berechneten Antwort ab; mehr als ${u})`,
+    interDibujoMedidas: p => `Zählt 0: Seite ${p} des Pergaments kommt mit falschen Maßen heraus oder hinterlässt keine Zeichnung zum Vergleichen`,
     interDibujoTestigo: m => `Zählt 0: zeichnet etwas anderes (${m})`,
     leyInter4: 'schnell, aber zeichnet etwas anderes: der Untertest zählt 0 (die Seiten des Pergaments werden mit ihrer berechneten Antwort verglichen, der Abgrund mit seinen Zeugen)',
   },

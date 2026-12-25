@@ -282,6 +282,7 @@
     leyInter2: '<strong>scroll</strong> mediana por página · <strong>salto</strong> primera página fría · <strong>zoom</strong> pergamino a ≈4000 px · <strong>gigante</strong> abismo a ≈1000 px',
     leyInter3: 'no dibujó, se colgó, se quedó sin memoria o se cayó',
     interDibujoPagina: (p, d, u) => `Vale 0: dibuja otra cosa (la página ${p} del pergamino se aleja ${d} de media de la respuesta calculada; más de ${u})`,
+    interDibujoMedidas: p => `Vale 0: la página ${p} del pergamino sale con otras medidas, o no deja dibujo que comparar`,
     interDibujoTestigo: m => `Vale 0: dibuja otra cosa (${m})`,
     leyInter4: 'rápido, pero dibuja otra cosa: la subprueba vale 0 (las páginas del pergamino se comparan con su respuesta calculada y el abismo pasa por sus testigos)',
   },
