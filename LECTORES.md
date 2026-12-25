@@ -105,6 +105,17 @@ El usuario preguntó si los cinco primeros hacían trampas o estaban sobreajusta
 
 ## Historial de mediciones por lector
 
+- **Ronda del 25-12-2026, semilla 525608750 (1008 px), los 41 lectores: la primera con las figuras sueltas** (el resumen, en HISTORIAL.md). Monstruos bien dibujados, de 16, y lo que cambia frente a la medición anterior de cada uno:
+  - Con 16: BoquitaPDF, KriptaPDF, Churro, goPDF, Parrocha, Solstice, COBOL PDF, Colibrí, H1st0ry y Sangría. H1st0ry y Sangría dibujan bien el abismo, pero sin su atajo: de 0,27 a 10 s y de 0,26 a 17.
+  - PDFinitivo, 15: el ovillo sale con una mancha maciza (21,2; con la semilla 524751867, 0,5), la misma de ZigZagPdf (15) y de Cota PDF (12), que ya la tenía y se había dado por buena.
+  - LaminaPDF, 15: el anillo trampa del helipuerto, como antes. Teseo, 15: la cebolla no termina; el abismo, de 0,45 a 37 s.
+  - Darkline ae0cbc3, 14: en el abismo y en el helipuerto corta el dibujo por su presupuesto («truncated»). La 1.5.16 (PR n.º 94) llegó con la ronda en marcha.
+  - Centollo 1.6.0, 13: ovillo («Presupuesto agotado»), y cebolla y helipuerto al límite; el abismo, 54 s (la 1.5.0, 0,43). Fiuu-Boom, 13: se rinde en el firmamento, el Enigma y la cebolla («se tarda demasiado»).
+  - Cota PDF, 12: malla, ovillo, helipuerto (ahora en blanco) y Enigma (página lisa).
+  - reader-core, de 16 a 9. Legio, de 16 a 6: sin sus rutas cae en MuPDF y hace lo que MuPDF; en los guiones pasa de 0,007 de diferencia a 51,5.
+  - BloodPDF, de 14 a 10: no dibuja los degradados de las figuras. Anacleto, de 10 a 3, por las figuras de debajo. Galgo, de 10 a 0: no dibuja la fuente incrustada del rótulo. Thorpedf, de 11 a 0: ninguna figura.
+  - pdf.js, de 1 a 0: la malla, por el orden de /SMask y /BM (ver HISTORIAL.md). Tinta 0.4.0 ya dibuja la malla como MuPDF; tenía un veredicto anticuado.
+  - **Con ASan y UBSan** (los doce que compilamos con ellos; el fuzzing, 150/150 en todos). Memoria: Parrocha usa una zona ya liberada en `bbox_referencias` y desborda la pila en `dominio_ancho`, y ninguno de los dos se nota en la versión normal; Anacleto, lo mismo en `dominio_ancho`, y sigue el uso tras liberar de `punto_guion`; Legio lee por un puntero nulo en `sc_vacio` (vuelo.c:263). Pila por recursión: kret (`longitud_cadena`, `objstm_propio`, `lista_honda`), LaminaPDF (`cmap_enorme`, `longitud_cadena`) y Thorpedf (`patron_propio`). Números que no caben, casi todos inofensivos: `union_enorme`, `malla_fila_enorme`, `ps4_copia_doble`, `mosaico_inmenso`, `indice_signo` y `tounicode_rango`. Fiuu-Boom, limpio.
 - **Ronda del 22-12-2026, semilla 524751867 (1008 px), con los gemelos.** Pruebas bien dibujadas, de 16, y lo que pierde cada uno (el resumen, en HISTORIAL.md):
   - ZigZagPdf y PDFinitivo, 16. PDFinitivo tarda 61 s en el Enigma, 29 en el gigapixel y 28 en el firmamento; ZigZagPdf, 49 s en la cebolla, y su ovillo está a 23,3.
   - LaminaPDF, 15: pinta el anillo trampa del helipuerto. goPDF, 15: ovillo, por el testigo (cobertura 0,63). Parrocha, 14: gigapixel (no sale la imagen) y ovillo (0,63).

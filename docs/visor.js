@@ -773,11 +773,16 @@ function seccionEstabilidad() {
   // Hallazgos por lector (medir/estabilidad_notas.json), peor primero.
   const notas = (E.notas || {});
   const conNota = ordenados.filter(l => notas[l.id]).slice().reverse();
+  // Las notas son del día en que se escribieron; en qué cae ahora sale de los datos.
+  const ronda = l => {
+    const mal = E.casos.filter(c => { const e = estEfectivo((E.resultados[l.id] || {})[c.id]); return e && !e.estable; });
+    return `<span class="meta">${t('fallosRonda', mal.length, tot, mal.map(c => `<code>${esc(c.id)}</code>`).join(', '))}</span>`;
+  };
   const fallos = conNota.length ? `
     <h2 id="estabilidad-fallos">${t('fallosTitulo')}</h2>
     <p class="meta">${t('fallosIntro', tot)}</p>
     <dl class="est-fallos">
-      ${conNota.map(l => `<dt>${conAutor(l)}</dt><dd>${mdHtml(td('notasEst', l.id, notas[l.id]))}</dd>`).join('')}
+      ${conNota.map(l => `<dt>${conAutor(l)}</dt><dd>${mdHtml(td('notasEst', l.id, notas[l.id]))} ${ronda(l)}</dd>`).join('')}
     </dl>` : '';
   const nFuzz = (E.fuzz && Object.values(E.fuzz).map(f => f.normal && f.normal.n).find(Boolean)) || '';
   return `

@@ -370,6 +370,11 @@ class Pluma:
                     pares.append([self.alias.get(k, k)] + valor(k))
                 pos += 1
                 self.r.shuffle(pares)
+                # /SMask, siempre antes que /BM: pdf.js los aplica en el orden en que vienen y así mezcla mal. Que lo
+                # sorteara la semilla le daba o le quitaba la malla por suerte.
+                claves = [par[0] for par in pares]
+                if "/SMask" in claves and "/BM" in claves and claves.index("/SMask") > claves.index("/BM"):
+                    pares.insert(claves.index("/BM"), pares.pop(claves.index("/SMask")))
                 return ["<<"] + [x for par in pares for x in par] + [">>"]
             if t == "[":
                 sal = [t]

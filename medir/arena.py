@@ -639,6 +639,10 @@ def contexto(cmd=None):
     if exe:
         clave = (exe, os.path.getmtime(exe))
         if clave not in _HUELLAS:
+            # en los de bin-asan, las de los símbolos de depuración
+            if exe.startswith(BIN + os.sep) and (perdidas := rutas_perdidas(exe)):
+                raise SystemExit(f'{os.path.relpath(exe, RAIZ)} busca ficheros en {perdidas[0]}, que ya no existe: se compiló '
+                                 f'en una copia que se borró. Hay que recompilarlo aquí (python3 medir/arena.py compilar)')
             with open(exe, 'rb') as f:
                 _HUELLAS[clave] = hashlib.file_digest(f, 'sha256').hexdigest()[:12]
         c['binario'] = _HUELLAS[clave]
@@ -646,6 +650,17 @@ def contexto(cmd=None):
 
 
 _HUELLAS = {}
+
+
+def rutas_perdidas(exe):
+    """Las carpetas de esta máquina que el programa lleva escritas dentro y ya no existen. Parrocha, compilado en la copia
+    de su PR, buscaba allí las fuentes: al borrarla perdió 59 PDFs reales sin dar ningún error (25-12-2026). Las rutas de
+    ficheros de código, que solo sirven para los mensajes de error, no cuentan."""
+    with open(exe, 'rb') as f:
+        rutas = set(re.findall(rb'(?:/private)?/tmp/[\w./+@-]+|' + re.escape(RAIZ.encode()) + rb'/[\w./+@-]+', f.read()))
+    rutas = {r.decode().rstrip('/') for r in rutas}
+    return sorted(r for r in rutas if '.' not in os.path.basename(r) and not re.search(r'\.\w{1,4}/', r)
+                  and r.count('/') > 3 and not os.path.exists(r))
 
 
 def huella(ruta):
@@ -770,8 +785,9 @@ def juzgar(ruta, pdf, semilla, pagina=1):
         return {'testigo': 'Dice que termina, pero no deja ningún dibujo'}
     h, w = img.shape[:2]
     # con las figuras sueltas dibujadas, la página de un solo color se mira fuera de ellas
-    m = ~_cubierto(semilla, pdf, max(h, w))[:h, :w] if h == w else np.ones((h, w), bool)
-    if (img[m] == img[m][0]).all():
+    con = h == w and _con_figuras(semilla, pdf)
+    fuera = img[~_cubierto(semilla, pdf, h)] if con else img.reshape(-1, 3)
+    if (fuera == np.median(fuera, 0)).all(1).mean() >= (LISA if con else 1):
         return {'uniforme': True}
     if abs(max(h, w) - LADO) > 1:
         return {'testigo': f'No dibuja la página al tamaño pedido ({w} × {h} px, con {LADO} de lado mayor)'}
@@ -1201,12 +1217,22 @@ def _sueltas(semilla, monstruo, N):
     return [((x - q) * N, (1 - y - q) * N, (x + q) * N, (1 - y + q) * N) for x, y, q in figuras.sitios(semilla, monstruo)]
 
 
-def _cubierto(semilla, monstruo, N):
-    """Los píxeles que tapan las figuras sueltas."""
+LISA = 0.999    # la parte de la página, fuera de las figuras sueltas, que tiene que ser de un solo color para darla por
+                # vacía: siempre asoma algún borde de ellas (en la ronda 525608750, vacías a 0,9998 y dibujadas a 0,986)
+
+
+def _con_figuras(semilla, monstruo):
     _generar()
     import figuras
-    con = monstruo in figuras.MONSTRUOS and figuras.con_figuras(semilla)
-    return figuras.cubierto(semilla, monstruo, N) if con else np.zeros((N, N), bool)
+    return monstruo in figuras.MONSTRUOS and figuras.con_figuras(semilla)
+
+
+def _cubierto(semilla, monstruo, N):
+    """Los píxeles que tapan las figuras sueltas."""
+    if not _con_figuras(semilla, monstruo):
+        return np.zeros((N, N), bool)
+    import figuras
+    return figuras.cubierto(semilla, monstruo, N)
 
 
 SUELTAS_MAL = 0.4       # la parte de sus bloques que tiene que salir mal para dar por perdida una figura suelta
