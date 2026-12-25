@@ -8613,5 +8613,220 @@ null
 0.9364
 ]
 ]
+},
+"b1892998255cac4a4afdcfc4cc002e8df88209da": {
+"fecha": "2026-12-25T15:55:24+01:00",
+"notas": [
+[
+"pdfium",
+"PDFium 8206",
+0.4916
+],
+[
+"mupdf",
+"MuPDF 1.28.7",
+0.6103
+],
+[
+"asscii",
+"ASSCII 0.9 / MuPDF 1.28.7",
+0.0455
+],
+[
+"sumatrapdf",
+"SumatraPDF 3.6.1",
+0.5879
+],
+[
+"pdfjs",
+"pdf.js 6.5.438",
+0.4277
+],
+[
+"pdfkit",
+"PDFKit macOS 26.6.2",
+0.5335
+],
+[
+"poppler",
+"Poppler 24.04.0",
+0.5015
+],
+[
+"ghostscript",
+"Ghostscript 10.08.1",
+0.502
+],
+[
+"xpdf",
+"Xpdf 4.06",
+0.4832
+],
+[
+"puntillista",
+"El Puntillista 4 + MuPDF 1.28.7",
+0.611
+],
+[
+"laminapdf",
+"LaminaPDF 0.5.0",
+0.7581
+],
+[
+"kret-pdf-engine",
+"kret-pdf-engine 0.1.0 (arena-5f0974a)",
+0.435
+],
+[
+"boquitapdf",
+"BoquitaPDF 3.2.1",
+0.9284
+],
+[
+"kriptapdf",
+"KriptaPDF The Two Towers 53b5cea",
+0.9978
+],
+[
+"quijote",
+"Quijote 2 + MuPDF 1.28.7",
+0.7489
+],
+[
+"sioyek",
+"Sioyek 2.0.0",
+0.5634
+],
+[
+"churro",
+"Churro (con chocolate) 2.1 (PHP 8.6.0)",
+0.9541
+],
+[
+"anacleto",
+"Anacleto 0.3.0",
+0.2421
+],
+[
+"vibepdf",
+"vibe-pdf 1.0",
+null
+],
+[
+"pdfinitivo",
+"PDFinitivo 0.1.5",
+0.728
+],
+[
+"darkline",
+"Darkline 073867b",
+0.8928
+],
+[
+"onlyoffice",
+"ONLYOFFICE 10.0.0.169",
+0.4402
+],
+[
+"galgo",
+"Galgo 0.1.0",
+0.1043
+],
+[
+"centollo",
+"centollo-pdf 1.6.0",
+0.8468
+],
+[
+"tinta",
+"tinta 0.4.0",
+0.5238
+],
+[
+"teseo",
+"Teseo 0.1.0",
+0.9062
+],
+[
+"gopdf",
+"goPDF 0.1.5",
+0.96
+],
+[
+"reader-core",
+"reader-core 0.5.1",
+0.98
+],
+[
+"cotapdf",
+"Cota PDF 0.1.9",
+0.7283
+],
+[
+"parrocha",
+"parrocha 0.1.13",
+0.9302
+],
+[
+"goodhartpdf",
+"GoodhartPDF 1.0.0",
+0.3023
+],
+[
+"zigzagpdf",
+"ZigZagPdf 0.1.5",
+0.9281
+],
+[
+"legio",
+"Legio 0.2.1",
+0.6638
+],
+[
+"solstice",
+"Solstice 0.2.6",
+0.9913
+],
+[
+"corchete",
+"Corchete 0.14",
+0.0382
+],
+[
+"thorpedf",
+"Thorpedf 1.0.0",
+0.0477
+],
+[
+"bloodpdf",
+"BloodPDF 0.1.0",
+0.2843
+],
+[
+"cobolpdf",
+"COBOL PDF 0.6.2",
+0.9548
+],
+[
+"colibri",
+"Colibrí 1.2.2",
+0.896
+],
+[
+"fiuuboom",
+"Fiuu-Boom 0.2.0",
+0.8677
+],
+[
+"h1st0ry",
+"H1st0ry 0.1.5",
+0.9967
+],
+[
+"sangria",
+"Sangría 0.1.1",
+0.9364
+]
+]
 }
 }
