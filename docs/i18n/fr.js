@@ -492,7 +492,7 @@
     fichaReproducirTexto: semilla => `Avec la graine de sa mesure (${semilla}). Les temps dépendront de votre machine ; les dessins, non.`,
     comoSeMide: 'Comment on mesure',
     fichaHistorial: 'Sa note, version après version',
-    fichaHistorialNota: "Chaque note est recalculée avec les règles d'aujourd'hui sur ce qui a été mesuré à l'époque. Les changements de l'arène la font bouger aussi : graines, pages ordinaires et nouvelles figures.",
+    fichaHistorialNota: "Chaque point est une mesure, et les gros, une nouvelle version. Chaque note est recalculée avec les règles d'aujourd'hui sur ce qui a été mesuré à l'époque. Les changements de l'arène la font bouger aussi : graines, pages ordinaires et nouvelles figures.",
     mapaDif: dif => `Où il s'écarte de la réponse (différence moyenne ${dif})`,
     estColumnas: 'Quels cas afficher',
     estSoloFallos: (n, tot) => `Les ${n} qui envoient quelqu'un au tapis`,
@@ -501,7 +501,13 @@
     confSoloFallos: (n, tot) => `Les ${n} que quelqu'un rate`,
     confTodas: tot => `Toutes les ${tot}`,
     queEsCadaPrueba: "Ce qu'est chaque test",
-    tokensTotal: (nuevos, total) => `Passer les lecteurs en revue et monter l'arène nous a coûté ${nuevos} millions de tokens neufs (${total} millions en comptant le cache).`,
+    navsTit: "Les lecteurs des navigateurs, dans l'arène",
+    navsMarca: n => `${n}, le premier de l'arène`,
+    millonesCorto: "M",
+    tokensTit: "tokens neufs dépensés à passer les lecteurs en revue et à monter l'arène",
+    tokensSub: (total, desde) => `${total} millions en comptant le cache · depuis le ${desde}`,
+    fichaHistorialAria: (de, a, n) => `Sa note passe de ${de} à ${a} en ${n} mesures`,
+    fichaHistorialLista: n => `Les ${n} mesures, une par une`,
   },
 
   datos: {

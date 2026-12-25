@@ -492,7 +492,7 @@
     fichaReproducirTexto: semilla => `Com a semente da sua medição (${semilla}). Os tempos dependem da sua máquina; os desenhos, não.`,
     comoSeMide: 'Como se mede',
     fichaHistorial: 'A sua nota, versão a versão',
-    fichaHistorialNota: 'Cada nota é recalculada com as regras de hoje sobre o que se mediu na altura. Também mexem nela as mudanças da arena: sementes, páginas correntes e figuras novas.',
+    fichaHistorialNota: 'Cada ponto é uma medição, e os grandes, uma versão nova. Cada nota é recalculada com as regras de hoje sobre o que se mediu na altura. Também mexem nela as mudanças da arena: sementes, páginas correntes e figuras novas.',
     mapaDif: dif => `Onde se afasta da resposta (diferença média ${dif})`,
     estColumnas: 'Que casos mostrar',
     estSoloFallos: (n, tot) => `Os ${n} que deitam alguém abaixo`,
@@ -501,7 +501,13 @@
     confSoloFallos: (n, tot) => `As ${n} que alguém chumba`,
     confTodas: tot => `As ${tot}`,
     queEsCadaPrueba: 'O que é cada teste',
-    tokensTotal: (nuevos, total) => `Rever os leitores e montar a arena custou-nos ${nuevos} milhões de tokens novos (${total} milhões contando com a cache).`,
+    navsTit: "Os leitores dos navegadores, na arena",
+    navsMarca: n => `${n}, o primeiro da arena`,
+    millonesCorto: "M",
+    tokensTit: "tokens novos gastos a rever os leitores e a montar a arena",
+    tokensSub: (total, desde) => `${total} milhões contando com a cache · desde ${desde}`,
+    fichaHistorialAria: (de, a, n) => `A sua nota passa de ${de} a ${a} em ${n} medições`,
+    fichaHistorialLista: n => `As ${n} medições, uma a uma`,
   },
 
   datos: {

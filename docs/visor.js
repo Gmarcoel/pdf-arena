@@ -1223,6 +1223,9 @@ const estadoPortada = { orden: 'm', grupo: 'todos', filtro: '', sigo: null, duel
 const TOP_FILAS = 10;
 let primeraPortada = true;
 
+// Qué navegador lleva cada motor (los tres que se comparan en la portada).
+const NAVEGADORES = { pdfium: 'Chrome · Edge', pdfjs: 'Firefox', pdfkit: 'Safari' };
+const ICONO_NAVEGADOR = '<svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 8.5h19"/><circle cx="5.5" cy="6.3" r=".6"/><circle cx="7.6" cy="6.3" r=".6"/><circle cx="9.7" cy="6.3" r=".6"/></svg>';
 function seccionPortada() {
   const D = datosPortada();
   const { rank, L: LS, AX } = D;
@@ -1233,7 +1236,15 @@ function seccionPortada() {
   const formula = AX.filter(a => !a.b).map(a => `<span>${esc(a.n)}</span>`).join('');
   // Los motores de los navegadores (Chrome, Firefox y Safari), frente a los demás: lo que más se comparte.
   const navs = ['pdfium', 'pdfjs', 'pdfkit'].map(id => D.lectores.find(l => l.id === id)).filter(l => l && l.m != null);
-  const golpe = navs.length === 3 ? t('heroGolpe', `<b>${pc(Math.max(...navs.map(l => l.m)))}</b>`, D.L.filter(l => l.m > Math.max(...navs.map(n => n.m))).length) : '';
+  // Cada uno con su navegador, su puesto y su barra; al pulsarlo, su ficha.
+  const mejorNav = navs.length ? Math.max(...navs.map(l => l.m)) : 0;
+  const golpe = navs.length === 3 ? `<div class="golpe">
+        <p class="golpe-h"><span>${t('navsTit')}</span><span class="marca"><i aria-hidden="true"></i>${t('navsMarca', esc(corto(top.n)))}</span></p>
+        <div class="golpe-n">${navs.slice().sort((a, b) => b.m - a.m).map(l => `<button type="button" class="nv${l.m === mejorNav ? ' top' : ''}" data-id="${esc(l.id)}">
+          <span class="nb">${ICONO_NAVEGADOR}${NAVEGADORES[l.id]}</span><b class="nn">${pc(l.m, 1)}</b>
+          <span class="nm"><span>${esc(corto(l.n))}</span><span>${t('fichaPuesto', D.pos.get(l.id), D.L.length)}</span></span><i style="--v:${l.m.toFixed(4)};--top:${top.m.toFixed(4)}"></i></button>`).join('')}</div>
+        <p class="golpe-t">${t('heroGolpe', `<b>${pc(mejorNav)}</b>`, D.L.filter(l => l.m > mejorNav).length)}</p>
+      </div>` : '';
   const basico = AX.filter(a => a.b).map(a => `<span>${esc(a.n)}</span>`).join('');
   return `
 <section class="band hero" id="inicio">
@@ -1242,7 +1253,7 @@ function seccionPortada() {
       <div class="kick"><span class="pill" title="${esc(t('heroSemilla', A.semilla, A.lados))}"><i></i>${esc(t('heroRonda', fechaLarga(A.actualizado)))}</span></div>
       <h1>${top ? t('heroTitular', esc(corto(top.n)), `<b>${pc(top.m, 1)}</b>`) : esc(LEMA)}</h1>
       <p class="lede"><strong>${esc(LEMA)}${t('puntoFinal')}</strong> ${t('heroLede')}</p>
-      ${golpe ? `<p class="golpe">${golpe}</p>` : ''}
+      ${golpe}
       <div class="cta"><a class="btn pri" href="#clasificacion">${t('verClasificacion')}</a><a class="btn" href="#participa">${t('presentarLector')}</a></div>
       <div class="stats">
         <div><b>${LS.length}</b><span>${t('statLectores')}</span></div>
@@ -1250,7 +1261,9 @@ function seccionPortada() {
         <div><b>${AX.length}</b><span>${t('statEjes')}</span></div>
         <div><b>${A.limite}\u00a0${U('s')}</b><span>${t('statLimite')}</span></div>
       </div>
-      ${T ? `<p class="contador">${t('tokensTotal', `<b>${miles(Math.round(T.total.nuevos / 1e6))}</b>`, miles(Math.round((T.total.nuevos + T.total.cache) / 1e6)))}</p>` : ''}
+      ${T ? `<div class="contador" id="contador"><b class="ct-n"><span data-hasta="${(T.total.nuevos / 1e6).toFixed(1)}">${coma(T.total.nuevos / 1e6, 1)}</span>\u00a0${t('millonesCorto')}</b>
+        <span class="ct-t">${t('tokensTit')}</span>
+        <span class="ct-s">${t('tokensSub', miles(Math.round((T.total.nuevos + T.total.cache) / 1e6)), fechaLarga(T.desde))}</span></div>` : ''}
     </div>
     <div class="sheet" role="region" aria-label="${esc(t('visorAria', nM))}">
       <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
@@ -1420,7 +1433,29 @@ function pie() {
 </footer>`;
 }
 
+function animarContador() {
+  const n = $('#contador [data-hasta]');
+  if (!n || quieto.matches || !('IntersectionObserver' in window)) return;
+  const hasta = +n.dataset.hasta;
+  n.textContent = coma(0, 1);
+  const io = new IntersectionObserver(es => {
+    if (!es.some(e => e.isIntersecting)) return;
+    io.disconnect();
+    const t0 = performance.now(), dur = 1800;
+    const paso = ahora => {
+      const f = Math.min(1, (ahora - t0) / dur);
+      n.textContent = coma(hasta * (1 - (1 - f) ** 4), 1);
+      if (f < 1) requestAnimationFrame(paso);
+      else $('#contador').classList.add('hecho');
+    };
+    requestAnimationFrame(paso);
+  }, { threshold: 0.6 });
+  io.observe(n);
+  limpiar.push(() => io.disconnect());
+}
+
 function montarPortada() {
+  animarContador();
   const D = datosPortada();
   const { L: LS, SIN, rank, pos, AX } = D;
   if (!rank.length) return;
@@ -1899,23 +1934,91 @@ python3 medir/arena.py medir --lectores ${l.id}`;
     <div class="code"><div class="top"><span>${t('repetir')}</span><button type="button" data-copiar-cmds>${t('copiar')}</button></div><pre>${esc(cmds)}</pre></div>`}
     </div>`;
   if (!dlg.open) dlg.showModal();
+  dibujarHistorial();
   prepararX($('#ficha-x'));
   guardarURL({ lector: l.id });
 }
 // La nota de un lector en el tiempo (docs/historial.js, de medir/historial.py), más la de ahora si ha cambiado.
-function historial(l) {
+const puntosHistorial = l => {
   const pts = (((window.ARENA_HISTORIAL || {})[l.id]) || []).slice();
   const ult = pts[pts.length - 1];
   if (l.m != null && (!ult || ult[1] !== l.n || Math.abs(ult[2] - l.m) >= 0.001)) pts.push([A.actualizado, l.n, l.m]);
+  return pts;
+};
+function historial(l) {
+  const pts = puntosHistorial(l);
   if (pts.length < 2) return '';
-  const W = 520, H = 70, pad = 6;
-  const ms = pts.map(p => p[2]), lo = Math.max(0, Math.min(...ms) - 0.05), hi = Math.min(1, Math.max(...ms) + 0.05);
-  const x = i => pad + (i * (W - 2 * pad)) / (pts.length - 1), y = m => H - pad - ((m - lo) / (hi - lo || 1)) * (H - 2 * pad);
-  const linea = pts.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(p[2]).toFixed(1)}`).join('');
-  const nuevaVersion = (p, i) => i > 0 && pts[i - 1][1] !== p[1];
-  const svg = `<svg class="hist-g" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${linea}" fill="none" stroke="var(--mag)" stroke-width="2" vector-effect="non-scaling-stroke"/>${pts.map((p, i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(p[2]).toFixed(1)}" r="${nuevaVersion(p, i) || i === 0 ? 3.5 : 2}" fill="${nuevaVersion(p, i) || i === 0 ? 'var(--mag)' : 'var(--ink)'}" vector-effect="non-scaling-stroke"/>`).join('')}</svg>`;
-  const filas = pts.map((p, i) => `<li${nuevaVersion(p, i) || i === 0 ? ' class="v"' : ''}><span title="${esc(fechaLarga(p[0]))}">${esc(fechaCorta(p[0]))}</span><span>${esc(p[1])}</span><b>${pc(p[2], 1)}</b></li>`).reverse().join('');
-  return `<h3>${t('fichaHistorial')}</h3>${svg}<ol class="hist">${filas}</ol><p class="small mute">${t('fichaHistorialNota')}</p>`;
+  const nueva = (p, i) => i === 0 || pts[i - 1][1] !== p[1];
+  const filas = pts.map((p, i) => `<li${nueva(p, i) ? ' class="v"' : ''}><span title="${esc(fechaLarga(p[0]))}">${esc(fechaCorta(p[0]))}</span><span>${esc(p[1])}</span><b>${pc(p[2], 1)}</b></li>`).reverse().join('');
+  return `<h3>${t('fichaHistorial')}</h3>
+    <div class="hist-g" data-hist="${esc(l.id)}" role="img" aria-label="${esc(t('fichaHistorialAria', pc(pts[0][2], 1), pc(pts[pts.length - 1][2], 1), pts.length))}"></div>
+    <p class="small mute">${t('fichaHistorialNota')}</p>
+    <details class="hist-l"><summary>${t('fichaHistorialLista', pts.length)}</summary><ol class="hist">${filas}</ol></details>`;
+}
+// El gráfico se dibuja al ancho que tiene en la ficha (al abrirla y al cambiar el tamaño de la ventana): con un viewBox
+// fijo, los textos encogerían en el móvil.
+function dibujarHistorial() {
+  const caja = $('#ficha .hist-g');
+  if (!caja) return;
+  const l = datosPortada().lectores.find(x => x.id === caja.dataset.hist);
+  const pts = l ? puntosHistorial(l) : [];
+  if (pts.length < 2) return;
+  const W = Math.max(260, caja.clientWidth), H = 200, L0 = 46, R0 = 22, T0 = 26, B0 = 50;
+  const ms = pts.map(p => p[2]);
+  // El eje vertical, en pasos redondos, con algo de aire por encima y por debajo.
+  const rango = Math.max(...ms) - Math.min(...ms);
+  const paso = rango <= 0.04 ? 0.01 : rango <= 0.1 ? 0.025 : rango <= 0.25 ? 0.05 : rango <= 0.5 ? 0.1 : 0.2;
+  const lo = Math.max(0, Math.floor((Math.min(...ms) - paso / 2) / paso) * paso);
+  const hi = Math.min(1, Math.max(lo + paso, Math.ceil((Math.max(...ms) + paso / 4) / paso) * paso));
+  const x = i => L0 + (i * (W - L0 - R0)) / (pts.length - 1);
+  const y = m => T0 + (1 - (m - lo) / (hi - lo)) * (H - T0 - B0);
+  const dec = paso < 0.05 ? 1 : 0;
+  let s = '';
+  for (let v = lo; v <= hi + 1e-9; v += paso) {
+    s += `<line x1="${L0}" x2="${W - R0 / 2}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" class="hg-red"/><text x="${L0 - 8}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end" class="hg-eje">${esc(pct(v, dec))}</text>`;
+  }
+  // Las versiones: una marca y su nombre (sin lo que comparten todas, como «Solstice ») bajo el primer punto de cada una.
+  const nombres = pts.map(p => p[1]);
+  let comun = nombres[0];
+  for (const n of nombres) while (!n.startsWith(comun)) comun = comun.slice(0, -1);
+  comun = comun.slice(0, comun.lastIndexOf(' ') + 1);
+  const cambios = pts.map((p, i) => i).filter(i => i === 0 || pts[i - 1][1] !== pts[i][1]);
+  let ultX = -1e9, fila = 0;
+  for (const i of cambios) {
+    const xi = x(i);
+    fila = xi - ultX < 84 ? 1 - fila : 0;
+    ultX = xi;
+    const yv = H - B0 + 18 + fila * 15;
+    const anc = i === 0 ? 'start' : i === pts.length - 1 ? 'end' : 'middle';
+    s += `<line x1="${xi.toFixed(1)}" x2="${xi.toFixed(1)}" y1="${y(pts[i][2]).toFixed(1)}" y2="${H - B0 + 4}" class="hg-ver"/>`
+      + `<text x="${xi.toFixed(1)}" y="${yv}" text-anchor="${anc}" class="hg-v">${esc(pts[i][1].slice(comun.length) || pts[i][1])}</text>`;
+  }
+  const f0 = fechaCorta(pts[0][0]), f1 = fechaCorta(pts[pts.length - 1][0]);
+  s += `<text x="${L0}" y="${H - 4}" class="hg-eje">${esc(f0)}</text>`;
+  if (f1 !== f0) s += `<text x="${W - R0}" y="${H - 4}" text-anchor="end" class="hg-eje">${esc(f1)}</text>`;
+  s += `<path d="${pts.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(p[2]).toFixed(1)}`).join('')}" class="hg-l"/>`;
+  // La nota encima de los puntos que importan (el primero, el último, cada versión nueva, el más bajo y el más alto),
+  // sin pisarse.
+  const imin = ms.indexOf(Math.min(...ms)), imax = ms.indexOf(Math.max(...ms));
+  const importantes = [...new Set([pts.length - 1, 0, ...cambios, imin, imax])];
+  const puestas = [];
+  for (const i of importantes) {
+    if (puestas.some(j => Math.abs(x(j) - x(i)) < 46)) continue;
+    puestas.push(i);
+  }
+  pts.forEach((p, i) => {
+    const v = cambios.includes(i);
+    s += `<circle cx="${x(i).toFixed(1)}" cy="${y(p[2]).toFixed(1)}" r="${v ? 5 : 3.5}" class="${v ? 'hg-pv' : 'hg-p'}"><title>${esc(`${fechaLarga(p[0])} · ${p[1]}: ${pct(p[2], 1)}`)}</title></circle>`;
+  });
+  for (const i of puestas) {
+    const anc = i === 0 ? 'start' : i === pts.length - 1 ? 'end' : 'middle';
+    const dx = i === 0 ? -4 : i === pts.length - 1 ? 4 : 0;
+    // Encima, salvo que la línea suba hacia los dos lados (o hacia el único que tiene): entonces, debajo.
+    const vec = [i - 1, i + 1].filter(j => j >= 0 && j < pts.length).map(j => pts[j][2] - pts[i][2]);
+    const abajo = vec.every(d => d > 0.002) && y(pts[i][2]) + 22 < H - B0;
+    s += `<text x="${(x(i) + dx).toFixed(1)}" y="${(y(pts[i][2]) + (abajo ? 20 : -10)).toFixed(1)}" text-anchor="${anc}" class="hg-n">${esc(pct(pts[i][2], 1))}</text>`;
+  }
+  caja.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${s}</svg>`;
 }
 // Al cerrar la ficha, el lector sale de la dirección.
 function cerrarFicha() { const d = $('#ficha'); if (d.open) d.close(); guardarURL({ lector: null }); }
@@ -2272,6 +2375,8 @@ window.addEventListener('hashchange', ev => {
   enlacesIdioma();
   enfocarTitulo();
 });
+
+window.addEventListener('resize', () => { if ($('#ficha').open) dibujarHistorial(); });
 
 pintarCabecera();
 pintar(true);

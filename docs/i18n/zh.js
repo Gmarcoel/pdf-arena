@@ -492,7 +492,7 @@
     fichaReproducirTexto: semilla => `用它那次测量的种子（${semilla}）。耗时取决于你的机器；画面可不会。`,
     comoSeMide: '怎么测的',
     fichaHistorial: '它的总分，一版一版看',
-    fichaHistorialNota: '每个总分都是拿今天的规则，对当时测得的数据重新算的。竞技场自己的变化也会让它浮动：种子、普通页面、新加的零散图形。',
+    fichaHistorialNota: '每个点是一次测量，大点表示新版本。每个总分都是拿今天的规则，对当时测得的数据重新算的。竞技场自己的变化也会让它浮动：种子、普通页面、新加的零散图形。',
     mapaDif: dif => `哪里偏离了答案（平均差异 ${dif}）`,
     estColumnas: '显示哪些用例',
     estSoloFallos: (n, tot) => `放倒过谁的那 ${n} 个`,
@@ -501,7 +501,13 @@
     confSoloFallos: (n, tot) => `有人没过的那 ${n} 项`,
     confTodas: tot => `全部 ${tot} 项`,
     queEsCadaPrueba: '每项测试是什么',
-    tokensTotal: (nuevos, total) => `审查各款阅读器、搭起这座竞技场，一共花掉了我们 ${nuevos} 百万个新 token（算上缓存是 ${total} 百万）。`,
+    navsTit: "各大浏览器自带的阅读器，在竞技场里",
+    navsMarca: n => `${n}，竞技场第一名`,
+    millonesCorto: "百万",
+    tokensTit: "审查各款阅读器、搭建竞技场所花掉的新 token",
+    tokensSub: (total, desde) => `算上缓存共 ${total} 百万 · 自 ${desde} 起`,
+    fichaHistorialAria: (de, a, n) => `它的总分在 ${n} 次测量中从 ${de} 变到 ${a}`,
+    fichaHistorialLista: n => `全部 ${n} 次测量，逐一列出`,
   },
 
   datos: {
