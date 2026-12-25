@@ -169,10 +169,13 @@ def web(_args):
     os.makedirs(destino)
 
     def imagen(ruta, como):
+        # Con la huella del contenido en el nombre, que así no cambia nunca de imagen y se puede guardar para siempre
+        # (ver medir/miniaturas.py).
         if not os.path.exists(ruta):
             return None
-        shutil.copyfile(ruta, os.path.join(destino, como + ".webp"))
-        return "img/corrientes/%s.webp" % como
+        nombre = "%s.%s.webp" % (como, arena.huella(ruta)[:8])
+        shutil.copyfile(ruta, os.path.join(destino, nombre))
+        return "img/corrientes/" + nombre
 
     semillas = sorted({datos[l]["semilla"] for l in ids})
     ver = muestra()

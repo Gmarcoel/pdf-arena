@@ -1785,14 +1785,6 @@ def md_bloques(texto):
     return '\n'.join(bloques)
 
 
-def miniatura(origen, destino, Image):
-    """Imagen de out/medidas a WebP de 480 px como mucho, en docs/; devuelve la ruta relativa a docs/."""
-    im = Image.fromarray(leer_ppm(origen))
-    im.thumbnail((480, 480), Image.Resampling.LANCZOS)
-    im.save(os.path.join(DOCS, destino), 'WEBP', quality=82, method=6)
-    return destino
-
-
 # La web en varios idiomas, cada uno en su carpeta (para los buscadores, cada idioma tiene su propia dirección y su
 # cabecera ya escrita en el HTML). Los textos de la interfaz están en docs/i18n/; aquí, solo lo que va en el HTML.
 # El título y la descripción son los lemas que eligió el mantenedor (el doble sentido de «medirse» es a propósito).
@@ -1800,74 +1792,260 @@ def miniatura(origen, destino, Image):
 PAGINAS = {
     'es': {'nombre': 'Español', 'carpeta': '', 'html': 'es', 'og_locale': 'es_ES',
            'titulo': 'Aquí hemos venido a medirnos los lectores',
-           'descripcion': 'Estamos buscando el mejor lector de PDFs del mundo',
-           'noscript': 'Esta página necesita JavaScript para mostrar los resultados.'},
+           'descripcion': 'Buscamos el mejor lector de PDFs del mundo. MuPDF, PDFium, pdf.js, Poppler y los lectores que nos mandáis, medidos con PDFs monstruosos, páginas corrientes y PDFs reales, en siete ejes.',
+           'noscript': 'Esta página necesita JavaScript para mostrar los resultados.',
+           'saltar': 'Saltar al contenido', 'og_alt': 'PDF Arena: la clasificación de los lectores de PDF',
+           'no_encontrada': ('Página no encontrada', 'Aquí no hay nada. Ni siquiera un PDF roto.', 'Volver a la arena')},
     'en': {'nombre': 'English', 'carpeta': 'en/', 'html': 'en', 'og_locale': 'en_US',
            'titulo': 'We came here to see whose reader is bigger',
-           'descripcion': "We're looking for the best PDF reader in the world",
-           'noscript': 'This page needs JavaScript to show the results.'},
+           'descripcion': "We're looking for the best PDF reader in the world. MuPDF, PDFium, pdf.js, Poppler and the readers you send us, measured with monstrous PDFs, everyday pages and real PDFs across seven axes.",
+           'noscript': 'This page needs JavaScript to show the results.',
+           'saltar': 'Skip to content', 'og_alt': 'PDF Arena: the PDF reader leaderboard',
+           'no_encontrada': ('Page not found', 'Nothing here. Not even a broken PDF.', 'Back to the arena')},
     'zh': {'nombre': '中文', 'carpeta': 'zh/', 'html': 'zh-Hans', 'og_locale': 'zh_CN',
            'titulo': '我们是来比谁的阅读器更大的',
-           'descripcion': '我们在寻找世界上最好的 PDF 阅读器',
-           'noscript': '本页面需要 JavaScript 才能显示结果。'},
+           'descripcion': '我们在寻找世界上最好的 PDF 阅读器。MuPDF、PDFium、pdf.js、Poppler 以及你们提交的阅读器，用怪物级 PDF、普通页面和真实 PDF 在七个维度上接受测量。',
+           'noscript': '本页面需要 JavaScript 才能显示结果。',
+           'saltar': '跳到正文', 'og_alt': 'PDF Arena：PDF 阅读器排行榜',
+           'no_encontrada': ('页面不存在', '这里什么都没有，连一个坏掉的 PDF 都没有。', '返回竞技场')},
     'pt': {'nombre': 'Português', 'carpeta': 'pt/', 'html': 'pt', 'og_locale': 'pt_PT',
            'titulo': 'Viemos aqui para ver quem tem o leitor maior',
-           'descripcion': 'Andamos à procura do melhor leitor de PDF do mundo',
-           'noscript': 'Esta página precisa de JavaScript para mostrar os resultados.'},
+           'descripcion': 'Andamos à procura do melhor leitor de PDF do mundo. MuPDF, PDFium, pdf.js, Poppler e os leitores que nos enviam, medidos com PDFs monstruosos, páginas correntes e PDFs reais, em sete eixos.',
+           'noscript': 'Esta página precisa de JavaScript para mostrar os resultados.',
+           'saltar': 'Saltar para o conteúdo', 'og_alt': 'PDF Arena: a classificação dos leitores de PDF',
+           'no_encontrada': ('Página não encontrada', 'Aqui não há nada. Nem sequer um PDF partido.', 'Voltar à arena')},
     'fr': {'nombre': 'Français', 'carpeta': 'fr/', 'html': 'fr', 'og_locale': 'fr_FR',
            'titulo': 'On est venus comparer la taille de nos lecteurs',
-           'descripcion': 'On cherche le meilleur lecteur de PDF du monde',
-           'noscript': 'Cette page a besoin de JavaScript pour afficher les résultats.'},
+           'descripcion': 'On cherche le meilleur lecteur de PDF du monde. MuPDF, PDFium, pdf.js, Poppler et les lecteurs que vous nous envoyez, mesurés avec des PDF monstrueux, des pages ordinaires et de vrais PDF, sur sept axes.',
+           'noscript': 'Cette page a besoin de JavaScript pour afficher les résultats.',
+           'saltar': 'Aller au contenu', 'og_alt': 'PDF Arena : le classement des lecteurs de PDF',
+           'no_encontrada': ('Page introuvable', "Il n'y a rien ici. Pas même un PDF cassé.", "Retour à l'arène")},
     'de': {'nombre': 'Deutsch', 'carpeta': 'de/', 'html': 'de', 'og_locale': 'de_DE',
            'titulo': 'Wir sind hier, um zu sehen, wessen Reader größer ist',
-           'descripcion': 'Wir suchen den besten PDF-Reader der Welt',
-           'noscript': 'Diese Seite braucht JavaScript, um die Ergebnisse anzuzeigen.'},
+           'descripcion': 'Wir suchen den besten PDF-Reader der Welt. MuPDF, PDFium, pdf.js, Poppler und die Reader, die ihr uns schickt, gemessen mit monströsen PDFs, gewöhnlichen Seiten und echten PDFs auf sieben Achsen.',
+           'noscript': 'Diese Seite braucht JavaScript, um die Ergebnisse anzuzeigen.',
+           'saltar': 'Zum Inhalt springen', 'og_alt': 'PDF Arena: die Rangliste der PDF-Reader',
+           'no_encontrada': ('Seite nicht gefunden', 'Hier ist nichts. Nicht einmal ein kaputtes PDF.', 'Zurück in die Arena')},
     'it': {'nombre': 'Italiano', 'carpeta': 'it/', 'html': 'it', 'og_locale': 'it_IT',
            'titulo': "Siamo qui per vedere chi ce l'ha… il lettore più grande",
-           'descripcion': 'Stiamo cercando il miglior lettore di PDF del mondo',
-           'noscript': 'Questa pagina ha bisogno di JavaScript per mostrare i risultati.'},
+           'descripcion': 'Stiamo cercando il miglior lettore di PDF del mondo. MuPDF, PDFium, pdf.js, Poppler e i lettori che ci mandate, misurati con PDF mostruosi, pagine normali e PDF reali, su sette assi.',
+           'noscript': 'Questa pagina ha bisogno di JavaScript per mostrare i risultati.',
+           'saltar': 'Vai al contenuto', 'og_alt': 'PDF Arena: la classifica dei lettori di PDF',
+           'no_encontrada': ('Pagina non trovata', "Qui non c'è niente. Nemmeno un PDF rotto.", "Torna all'arena")},
     'ru': {'nombre': 'Русский', 'carpeta': 'ru/', 'html': 'ru', 'og_locale': 'ru_RU',
            'titulo': 'Мы пришли сюда померяться читалками',
-           'descripcion': 'Мы ищем лучшую в мире программу для чтения PDF',
-           'noscript': 'Чтобы показать результаты, этой странице нужен JavaScript.'},
+           'descripcion': 'Мы ищем лучшую в мире программу для чтения PDF. MuPDF, PDFium, pdf.js, Poppler и присланные вами читалки проходят испытание чудовищными PDF, обычными страницами и настоящими PDF по семи осям.',
+           'noscript': 'Чтобы показать результаты, этой странице нужен JavaScript.',
+           'saltar': 'Перейти к содержимому', 'og_alt': 'PDF Arena: рейтинг программ для чтения PDF',
+           'no_encontrada': ('Страница не найдена', 'Здесь ничего нет. Даже битого PDF.', 'Вернуться на арену')},
 }
 GLOBO = ('<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/>'
          '<path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>')
 IDIOMA_POR_DEFECTO = 'en'  # hreflang x-default: para quien no lea ninguno de los idiomas
 
 
+def idiomas_js():
+    """docs/i18n/idiomas.js: de cada idioma, lo que hace falta desde las páginas de los demás (su nombre, su código html y
+    la frase con que se sugiere). Cada página carga solo su idioma y el español; esto evita copiar esas frases a mano.
+    Las saca de los i18n/*.js con node; sin node, se queda el idiomas.js que hubiera."""
+    nodo = shutil.which('node')
+    if not nodo:
+        print('aviso: sin node no se regenera docs/i18n/idiomas.js')
+        return
+    js = ('const fs=require("fs"),vm=require("vm"),w={};'
+          'for(const k of process.argv.slice(1)){vm.runInNewContext(fs.readFileSync(`docs/i18n/${k}.js`,"utf8"),{window:w});}'
+          'const r={};for(const k of process.argv.slice(1)){const x=w.ARENA_I18N[k];'
+          'r[k]={nombre:x.nombre,html:x.html,sugerir:x.ui.sugerirIdioma("{a}","{/a}"),cerrar:x.ui.cerrar};}'
+          'process.stdout.write(JSON.stringify(r,null,1));')
+    datos = subprocess.run([nodo, '-e', js, *PAGINAS], cwd=os.path.dirname(DOCS), capture_output=True, text=True,
+                           check=True).stdout
+    with open(os.path.join(DOCS, 'i18n', 'idiomas.js'), 'w', encoding='utf-8') as f:
+        f.write('// Generado por `python3 medir/arena.py paginas` desde los i18n/*.js: no editar a mano.\n'
+                f'window.ARENA_IDIOMAS = {datos};\n')
+
+
+# Cabeceras de Cloudflare Pages (docs/_headers). Las imágenes llevan en el nombre la huella de su origen y las fuentes no
+# cambian: se guardan un año. Lo demás se vuelve a validar en cada visita (con ETag: no se baja si no ha cambiado).
+CABECERAS = """# Generado por `python3 medir/arena.py paginas`: no editar a mano.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'none'; object-src 'none'
+  Cache-Control: public, max-age=0, must-revalidate
+/img/*
+  Cache-Control: public, max-age=31536000, immutable
+/fuentes/*
+  Cache-Control: public, max-age=31536000, immutable
+"""
+
+PAGINA_404 = """<!DOCTYPE html>
+<!-- Generado por `python3 medir/arena.py paginas`: no editar a mano. -->
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{titulo} · PDF Arena</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/visor.css">
+</head>
+<body class="no-encontrada">
+<main>
+  <p class="codigo" aria-hidden="true">404</p>
+  <h1>{titulo}</h1>
+  <p>{texto}</p>
+  <p><a class="btn pri" href="/{carpeta}">{volver}</a></p>
+  <p class="otros">{otros}</p>
+</main>
+</body>
+</html>
+"""
+
+
+# Para los buscadores, cada página de idioma lleva ya pintada su sección, y cada tabla tiene además su propia página
+# (docs/<idioma>/<sección>/). Las pinta Chrome con el visor de verdad; de las tablas quedan las primeras filas y de los
+# dibujos, nada (cada PR las regenera todas: tienen que pesar poco).
+PRERENDER = """<script>
+addEventListener('load', () => setTimeout(() => {
+  const out = {};
+  for (const sec of ['resumen', ...tablas().map(x => x[0])]) {
+    history.replaceState(null, '', '#' + sec);
+    pintar(true);
+    const m = document.querySelector('#contenido').cloneNode(true);
+    m.querySelectorAll('img, svg, canvas, script, dialog, .heat-box, .swarm, .sugerencia, .pop, .hojas, .sheet, .vis, .radar, .real-fallos')
+      .forEach(x => x.remove());
+    m.querySelectorAll('tbody').forEach(tb => [...tb.rows].slice(12).forEach(r => r.remove()));
+    m.querySelectorAll('[style*="--"]').forEach(x => x.removeAttribute('style'));
+    const entrada = [...document.querySelectorAll('#contenido .entrada p, #contenido .lede')].map(x => x.textContent.trim())
+      .find(x => x.length > 60) || '';
+    out[sec] = { html: m.innerHTML.replace(/\\s+\\n/g, '\\n'), titulo: document.title.replace(/ · PDF Arena$/, ''), desc: entrada };
+  }
+  const p = document.createElement('pre');
+  p.id = 'prerender';
+  p.textContent = JSON.stringify(out);
+  document.body.append(p);
+}, 50));
+</script>
+"""
+
+
+def prerender():
+    """{idioma: {sección: {html, titulo, desc}}} con un Chrome sin ventana, o {} si no hay Chrome."""
+    chrome = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+    if not os.path.exists(chrome):
+        print('aviso: sin Chrome, las páginas van sin pintar (los buscadores solo verán el título)')
+        return {}
+    res = {}
+    with tempfile.TemporaryDirectory() as tmp:
+        web = os.path.join(tmp, 'docs')
+        shutil.copytree(DOCS, web, ignore=shutil.ignore_patterns('img', '*.webp', '*.jpg', '*.png'))
+        for k, v in PAGINAS.items():
+            pagina = os.path.join(web, v['carpeta'], 'index.html')
+            with open(pagina, encoding='utf-8') as f:
+                texto = f.read()
+            with open(pagina, 'w', encoding='utf-8') as f:
+                f.write(texto.replace('</body>', PRERENDER + '</body>'))
+            r = subprocess.run([chrome, '--headless', '--disable-gpu', '--user-data-dir=' + os.path.join(tmp, 'perfil'),
+                                '--virtual-time-budget=8000', '--dump-dom', 'file://' + pagina],
+                               capture_output=True, text=True, timeout=180)
+            m = re.search(r'<pre id="prerender">(.*?)</pre>', r.stdout, re.S)
+            if not m:
+                print(f'aviso: {k}: no se pudo pintar; va sin prerender')
+                continue
+            res[k] = json.loads(html.unescape(m[1]))
+    return res
+
+
+def resumir(texto, n=158):
+    texto = ' '.join(texto.split())
+    return texto if len(texto) <= n else texto[:n].rsplit(' ', 1)[0].rstrip(',;:') + '…'
+
+
 def paginas(_args=None):
-    """Una index.html por idioma (la raíz en español, el resto en su carpeta) desde la plantilla, más el sitemap."""
+    """Una index.html por idioma (la raíz en español, el resto en su carpeta) desde la plantilla, con la portada ya
+    pintada, y una por sección (docs/<idioma>/<sección>/); una 404.html por idioma, el sitemap, robots.txt,
+    i18n/idiomas.js y las cabeceras de Cloudflare (_headers)."""
     from string import Template
     plantilla = Template(open(os.path.join(MEDIR, 'plantilla_web.html'), encoding='utf-8').read())
-    url = lambda k: WEB + PAGINAS[k]['carpeta']
-    alternativas = '\n'.join([f'<link rel="alternate" hreflang="{v["html"]}" href="{url(k)}">' for k, v in PAGINAS.items()]
-                             + [f'<link rel="alternate" hreflang="x-default" href="{url(IDIOMA_POR_DEFECTO)}">'])
-    for k, v in PAGINAS.items():
-        base = '../' * v['carpeta'].count('/')
+    url = lambda k, sec='': WEB + PAGINAS[k]['carpeta'] + (f'{sec}/' if sec else '')
+    idiomas_js()
+
+    def escribir(k, sec='', pre=None):
+        v = PAGINAS[k]
+        base = '../' * (v['carpeta'].count('/') + (1 if sec else 0))
+        alternativas = '\n'.join([f'<link rel="alternate" hreflang="{o["html"]}" href="{url(j, sec)}">' for j, o in PAGINAS.items()]
+                                 + [f'<link rel="alternate" hreflang="x-default" href="{url(IDIOMA_POR_DEFECTO, sec)}">'])
         # El desplegable de idiomas (funciona sin JS con <details>): cada uno, con su nombre en su lengua.
-        enlace = lambda o: (f'<a href="{base}{o["carpeta"]}" hreflang="{o["html"]}" lang="{o["html"]}"'
+        enlace = lambda o: (f'<a href="{base}{o["carpeta"]}{sec + "/" if sec else ""}" hreflang="{o["html"]}" lang="{o["html"]}"'
                             + (' aria-current="true"' if o is v else '') + f'>{html.escape(o["nombre"])}</a>')
         botones = (f'<summary aria-label="Idioma · Language · 语言: {html.escape(v["nombre"])}">{GLOBO}'
                    f'<span>{html.escape(v["nombre"])}</span></summary>'
                    f'<div class="pop" id="idiomas">{"".join(enlace(o) for o in PAGINAS.values())}</div>')
-        scripts = ''.join(f'<script src="{base}i18n/{o}.js"></script>\n' for o in PAGINAS)
+        # El español (por si a una traducción le falta una clave), el de la página y, de los demás, lo justo.
+        scripts = ''.join(f'<script src="{base}i18n/{o}.js"></script>\n' for o in dict.fromkeys(['es', k, 'idiomas']))
+        tit_sec = (pre or {}).get('titulo') if sec else None
+        desc = resumir(pre['desc']) if sec and pre and pre.get('desc') else v['descripcion']
+        ld = {'@context': 'https://schema.org', '@type': 'WebPage' if sec else 'WebSite', 'name': tit_sec or 'PDF Arena',
+              'url': url(k, sec), 'inLanguage': v['html'], 'description': desc}
+        if sec:
+            ld['isPartOf'] = {'@type': 'WebSite', 'name': 'PDF Arena', 'url': url(k)}
+        ld = json.dumps(ld, ensure_ascii=False).replace('</', '<\\/')
         texto = plantilla.substitute(
-            idioma=k, html=v['html'], base=base, web=WEB, url=url(k), alternativas=alternativas, og_locale=v['og_locale'],
-            titulo=html.escape(v['titulo']), descripcion=html.escape(v['descripcion']),
-            noscript=html.escape(v['noscript']), idiomas=botones, i18n=scripts.rstrip('\n'))
-        os.makedirs(os.path.join(DOCS, v['carpeta']), exist_ok=True)
-        with open(os.path.join(DOCS, v['carpeta'], 'index.html'), 'w', encoding='utf-8') as f:
+            idioma=k, html=v['html'], base=base, web=WEB, url=url(k, sec), alternativas=alternativas, og_locale=v['og_locale'],
+            titulo=html.escape(f'{tit_sec or v["titulo"]} · PDF Arena'), lema=html.escape(v['titulo']),
+            lema_og=html.escape(tit_sec or v['titulo']), seccion=sec,
+            descripcion=html.escape(desc), og_alt=html.escape(v['og_alt']), saltar=html.escape(v['saltar']),
+            noscript=html.escape(v['noscript']), idiomas=botones, i18n=scripts.rstrip('\n'),
+            jsonld=f'<script type="application/ld+json">{ld}</script>', contenido=(pre or {}).get('html', ''))
+        carpeta = os.path.join(DOCS, v['carpeta'], sec)
+        os.makedirs(carpeta, exist_ok=True)
+        with open(os.path.join(carpeta, 'index.html'), 'w', encoding='utf-8') as f:
             f.write(texto)
-    enlaces = ''.join(f'    <xhtml:link rel="alternate" hreflang="{v["html"]}" href="{url(k)}"/>\n' for k, v in PAGINAS.items())
+
+    # Primero, sin pintar (es de donde se pinta); luego, pintadas.
+    for k in PAGINAS:
+        escribir(k)
+    pre = prerender()
+    secciones = [s for s in next(iter(pre.values()), {}) if s != 'resumen']
+    # Las páginas de sección de antes que ya no existan (una sección quitada), fuera.
+    for k, v in PAGINAS.items():
+        for d in glob.glob(os.path.join(DOCS, v['carpeta'], '*', 'index.html')):
+            nombre = os.path.basename(os.path.dirname(d))
+            if nombre not in PAGINAS and nombre not in secciones and nombre not in ('i18n', 'img', 'fuentes'):
+                os.remove(d)
+                os.rmdir(os.path.dirname(d))
+    for k in PAGINAS:
+        if k not in pre:
+            continue
+        escribir(k, '', pre[k].get('resumen'))
+        for sec in secciones:
+            escribir(k, sec, pre[k].get(sec))
+        # La 404 de cada idioma (Cloudflare sirve la de la carpeta más cercana), con rutas absolutas: sale en cualquier dirección.
+    for k, v in PAGINAS.items():
+        tit, txt, volver = (html.escape(x) for x in v['no_encontrada'])
+        otros = ' · '.join(f'<a href="/{o["carpeta"]}" lang="{o["html"]}">{html.escape(o["nombre"])}</a>'
+                           for o in PAGINAS.values() if o is not v)
+        with open(os.path.join(DOCS, v['carpeta'], '404.html'), 'w', encoding='utf-8') as f:
+            f.write(PAGINA_404.format(lang=v['html'], titulo=tit, texto=txt, volver=volver, carpeta=v['carpeta'], otros=otros))
+    hoy = datetime.date.today().isoformat()
+
+    def entrada(sec):
+        enlaces = ''.join(f'    <xhtml:link rel="alternate" hreflang="{v["html"]}" href="{url(k, sec)}"/>\n' for k, v in PAGINAS.items())
+        enlaces += f'    <xhtml:link rel="alternate" hreflang="x-default" href="{url(IDIOMA_POR_DEFECTO, sec)}"/>\n'
+        return ''.join(f'  <url>\n    <loc>{url(k, sec)}</loc>\n    <lastmod>{hoy}</lastmod>\n{enlaces}  </url>\n' for k in PAGINAS)
     with open(os.path.join(DOCS, 'sitemap.xml'), 'w', encoding='utf-8') as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
                 '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
-                + ''.join(f'  <url>\n    <loc>{url(k)}</loc>\n{enlaces}  </url>\n' for k in PAGINAS)
-                + '</urlset>\n')
+                + ''.join(entrada(sec) for sec in ['', *secciones]) + '</urlset>\n')
     with open(os.path.join(DOCS, 'robots.txt'), 'w', encoding='utf-8') as f:
         f.write(f'User-agent: *\nAllow: /\n\nSitemap: {WEB}sitemap.xml\n')
-    print(f'docs/: {len(PAGINAS)} páginas ({", ".join(k for k in PAGINAS)}), sitemap.xml y robots.txt')
+    with open(os.path.join(DOCS, '_headers'), 'w', encoding='utf-8') as f:
+        f.write(CABECERAS)
+    print(f'docs/: {len(PAGINAS)} idiomas ({", ".join(PAGINAS)}), {len(pre)} con la portada pintada y {len(secciones)} '
+          'secciones cada uno; sus 404, sitemap.xml, robots.txt, idiomas.js y _headers')
 
 
 _REFS = {}
@@ -1912,9 +2090,13 @@ def web(_args):
     datos.js es JavaScript y no JSON para que la página funcione también abierta desde el disco (file://).
     """
     try:
-        from PIL import Image
+        import PIL  # noqa: F401
     except ImportError:
         raise SystemExit('la web necesita Pillow: pip install pillow')
+    if MEDIR not in sys.path:
+        sys.path.insert(0, MEDIR)
+    import miniaturas
+    imagenes = miniaturas.Imagenes(DOCS, leer_ppm, encajar_como)
     reg = ultimos()
     if not reg:
         raise SystemExit('no hay resultados: python3 medir/arena.py medir')
@@ -1924,9 +2106,8 @@ def web(_args):
     if not glob.glob(os.path.join(IMAGENES, '**', 'referencia_*.ppm'), recursive=True):
         print('aviso: faltan las respuestas correctas (python3 medir/referencia.py)', file=sys.stderr)
     veredictos = cargar_veredictos()
-    os.makedirs(os.path.join(DOCS, 'img'), exist_ok=True)
-    for viejo in glob.glob(os.path.join(DOCS, 'img', '*.webp')):
-        os.remove(viejo)
+    # Las imágenes llevan en el nombre la huella de lo que las produce (ver miniaturas.py): las que ya están no se
+    # rehacen, y las que no usa nadie se borran al final.
     lectores = lectores_a_mostrar(reg)
     comun, semillas = semilla_comun(reg)
     r0 = next(iter(reg.values()))
@@ -1945,13 +2126,12 @@ def web(_args):
             ref = ruta_referencia(pdf, n, comun)
             titulo, texto = SESION_TEXTO[ses]
             sesiones.append({'id': ses, 'pagina': n, 'titulo': titulo, 'texto': texto,
-                             'referencia': miniatura(ref, f'img/referencia_{pdf}_p{n}.webp', Image)
+                             'referencia': imagenes.dibujo(ref, imagenes.huella_fichero(ref), f'referencia_{pdf}_p{n}')
                              if ref else None})
         pruebas.append({'id': pdf, 'fichero': f'singularidad_{pdf}.pdf', 'peso': peso,
                         'descripcion': md_html(MONSTRUOS[pdf]), 'sesiones': sesiones})
 
     resultados = {}
-    hechas = set()
     for l in lectores:
         for pdf, ses, pags in SESIONES:
             r = reg.get((l, pdf, ses))
@@ -1966,16 +2146,19 @@ def web(_args):
                                            None if dif is not None else otras_medidas(img, pdf, n, r.get('semilla')))
             # El dibujo correcto cambia con la semilla: quien se midió con otra lleva su propia respuesta.
             suya = ruta_referencia(pdf, n, r['semilla']) if r['semilla'] != comun else None
-            mini_suya = f'img/referencia_{pdf}_p{n}_{r["semilla"]}.webp'
-            if suya and mini_suya not in hechas:
-                hechas.add(miniatura(suya, mini_suya, Image))
+            mini_suya = suya and imagenes.dibujo(suya, imagenes.huella_fichero(suya), f'referencia_{pdf}_p{n}_{r["semilla"]}')
+            # Dónde falla y cuánto: |dibujo − respuesta de su semilla|, si la hay y tienen las mismas medidas.
+            ref_r = ruta_referencia(pdf, n, r['semilla'])
+            mapa = imagenes.diferencia(img, r['dibujos'][str(n)], ref_r, f'{l}_{pdf}_p{n}_s{r["semilla"]}') \
+                if img and ref_r and dif is not None else None
             resultados[f'{l}:{pdf}:{ses}'] = {
                 'clase': clase, 'pagina': s, 'motivo': motivo,
                 'clase_abrir': c_abrir, 'abrir': s_abrir, 'motivo_abrir': m_abrir,
                 'cpu': r['cpu'], 'rss_mb': r['rss_mb'], 'cortado': r['estado'] in ('limite', 'memoria'),
                 'limite': r['limite'], 'fecha': r['fecha'][:10], 'dif': dif,
-                'imagen': miniatura(img, f'img/{l}_{pdf}_p{n}.webp', Image) if img else None,
+                'imagen': imagenes.dibujo(img, r['dibujos'][str(n)], f'{l}_{pdf}_p{n}') if img else None,
                 **({'referencia': mini_suya} if suya else {}),
+                **({'mapa_dif': mapa} if mapa else {}),
             }
 
     datos = {
@@ -1994,8 +2177,10 @@ def web(_args):
         json.dump(datos, f, ensure_ascii=False, indent=1)
         f.write(';\n')
     paginas()
-    imgs = glob.glob(os.path.join(DOCS, 'img', '*.webp'))
-    print(f'docs/datos.js y {len(imgs)} imágenes ({sum(map(os.path.getsize, imgs)) / 2**20:.1f} MB)')
+    borradas = imagenes.limpiar()
+    peso = ', '.join(f'{n} {k} ({b / 2**20:.1f} MB)' for k, (n, b) in sorted(imagenes.peso().items()))
+    print(f'docs/datos.js e imágenes: {peso}; {imagenes.hechas} nuevas, {imagenes.ya_estaban} ya estaban, '
+          f'{borradas} ficheros viejos borrados')
 
 
 # --------------------------------------------------------------------------------------------- hoja

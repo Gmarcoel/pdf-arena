@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Pinta todas las secciones de la web, en los ocho idiomas, y se para si alguna falla o sale vacía.
 
-    python3 medir/test_web.py [carpeta de la web]      (docs/ si no se da)
+    python3 medir/test_web.py [--movil] [carpeta de la web]      (docs/ si no se da; --movil, solo lo de 390 px)
 
 Con un Chrome sin ventana, sobre una copia temporal. Nace de un número vacío que dejó «Interactividad» sin abrirse
-durante un día. Prueba también lo básico de la portada: la ficha de un lector, el cara a cara y el filtro de lectores.
-Pasarlo antes de publicar cualquier cambio de la web o de los resultados."""
+durante un día. Prueba también la portada (la ficha de cada lector, el cara a cara, el orden y el filtro), la
+navegación de verdad (el ancla, atrás y adelante, y adónde va el foco), los enlaces que se comparten (?lector=,
+?a=&b=#vs), «Ninguno» en todas las tablas, los errores de cualquier script (también de uno que no carga) y que nada
+se salga de la pantalla de un móvil de 390 px. Pasarlo antes de publicar cualquier cambio de la web o de los resultados."""
 import json
 import os
 import re
@@ -17,24 +19,93 @@ import tempfile
 DOCS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs")
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 IDIOMAS = ["", "en", "zh", "pt", "fr", "de", "it", "ru"]
+MOVIL = ["", "de", "ru"]  # los de palabras más largas
+
+# Lo primero del <head>: los errores de todo lo que venga después, también los de un script que no se encuentra.
+# Las imágenes no se copian (pesan), así que sus fallos de carga no cuentan.
+ERRORES = """<script>
+window.__fallos = [];
+addEventListener('error', e => {
+  const x = e.target;
+  if (x && (x.tagName === 'SCRIPT' || x.tagName === 'LINK')) __fallos.push('no carga ' + (x.src || x.href).split('/').slice(-2).join('/'));
+  else if (e.message) __fallos.push('error: ' + e.message);
+}, true);
+addEventListener('unhandledrejection', e => __fallos.push('promesa: ' + e.reason));
+</script>
+"""
+
 RECORRE = """
 <script>
-addEventListener('load', () => {
-  const fallos = [], hechas = [];
-  addEventListener('error', e => fallos.push('página: ' + e.message));
-  for (const a of [...document.querySelectorAll('#secciones a')].map(a => a.getAttribute('href').slice(1))) {
+addEventListener('load', async () => {
+  const fallos = window.__fallos, hechas = [];
+  const espera = (ms = 40) => new Promise(r => setTimeout(r, ms));
+  const raroEn = (donde, html) => {
+    const r = html.match(/.{0,60}([>"(]\\s*undefined\\b|\\bundefined\\s*([<"%)]|ms\\b|s\\b)|\\bNaN\\b|\\[object Object\\]).{0,30}/);
+    if (r) fallos.push(donde + ': ' + r[0]);
+  };
+  const informe = () => {
+    const p = document.createElement('pre');
+    p.id = 'informe-prueba';
+    p.textContent = JSON.stringify({ hechas, fallos });
+    document.body.append(p);
+  };
+  const q = new URLSearchParams(location.search);
+  await espera();
+  // En la página de una sección (docs/<idioma>/<sección>/), se abre esa sección.
+  const fija = document.documentElement.dataset.seccion;
+  if (fija && seccionActual() !== fija) fallos.push(fija + '/: abre ' + seccionActual());
+  if (fija && !document.querySelector('#contenido h1')) fallos.push(fija + '/: sale sin título');
+  // Los enlaces que se comparten: la ficha de un lector y un duelo.
+  if (q.has('lector')) {
+    const f = document.querySelector('#ficha');
+    if (!f.open || !f.textContent.includes(ARENA.lectores.find(l => l.id === q.get('lector')).nombre)) fallos.push('?lector=: no abre su ficha');
+    hechas.push('?lector=');
+    return informe();
+  }
+  if (q.has('a')) {
+    if (document.querySelector('#vs-a').value !== q.get('a') || document.querySelector('#vs-b').value !== q.get('b')) fallos.push('?a=&b=: no monta ese duelo');
+    hechas.push('?a=&b=');
+    return informe();
+  }
+  const secciones = [...document.querySelectorAll('#secciones a')].map(a => a.getAttribute('href').slice(1));
+  for (const a of secciones) {
     try {
       history.replaceState(null, '', '#' + a);
       pintar(true);
       const m = document.querySelector('#contenido');
       if (seccionActual() !== a) fallos.push(a + ': abre ' + seccionActual());
       if (m.textContent.trim().length < 200) fallos.push(a + ': sale vacía');
-      const raro = m.innerHTML.match(/.{0,60}([>"(]\\s*undefined\\b|\\bundefined\\s*([<"%)]|ms\\b|s\\b)|\\bNaN\\b|\\[object Object\\]).{0,30}/);
-      if (raro) fallos.push(a + ': ' + raro[0]);
+      raroEn(a, m.innerHTML);
+      // Sin ningún lector a la vista, la sección tiene que seguir en pie.
+      const ninguno = document.querySelector('#ninguno');
+      if (a !== 'resumen' && !ninguno) fallos.push(a + ': no tiene filtro de lectores');
+      if (ninguno) {
+        ninguno.click();
+        raroEn(a + ' sin lectores', m.innerHTML);
+        if (m.querySelector('#contenido tbody th.lector')) fallos.push(a + ': «Ninguno» deja lectores');
+        document.querySelector('#todos').click();
+      }
       hechas.push(a);
     } catch (e) { fallos.push(a + ': ' + e.message); }
   }
-  // La portada: las anclas, la ficha de un lector, el cara a cara, el orden y el filtro de lectores de las tablas.
+  // La navegación de verdad: el ancla, atrás y el foco en el título.
+  try {
+    history.replaceState(null, '', '#resumen');
+    pintar(true);
+    location.hash = '#rendimiento';
+    await espera();
+    if (seccionActual() !== 'rendimiento') fallos.push('navegar: el ancla no abre su sección');
+    if (document.activeElement !== document.querySelector('#contenido h1')) fallos.push('navegar: el foco no va al título');
+    location.hash = '#conformidad';
+    await espera();
+    history.back();
+    await espera(120);
+    if (seccionActual() !== 'rendimiento') fallos.push('navegar: «atrás» no vuelve a la sección de antes');
+    history.forward();
+    await espera(120);
+    if (seccionActual() !== 'conformidad') fallos.push('navegar: «adelante» no vuelve');
+  } catch (e) { fallos.push('navegar: ' + e.message); }
+  // La portada: las anclas, la ficha de cada lector, el cara a cara, el orden y el filtro de lectores.
   try {
     for (const h of ['clasificacion', 'vs', 'ejes', 'monstruos', 'participa']) {
       history.replaceState(null, '', '#' + h);
@@ -42,11 +113,18 @@ addEventListener('load', () => {
     }
     pintar(true);
     const ficha = document.querySelector('#ficha');
-    document.querySelector('#rows .row[data-id]').click();
-    if (!ficha.open || ficha.textContent.length < 200) fallos.push('portada: la ficha no se abre');
-    if (/\\bundefined\\b|\\bNaN\\b/.test(ficha.innerHTML)) fallos.push('portada: la ficha dice undefined o NaN');
-    ficha.querySelector('.x').click();
-    if (ficha.open) fallos.push('portada: la ficha no se cierra');
+    const ver = document.querySelector('#ver-filas');
+    if (ver) ver.click();
+    const filas = [...document.querySelectorAll('#rows .row[data-id]')];
+    if (filas.length !== ARENA.lectores.length) fallos.push(`portada: la clasificación enseña ${filas.length} de ${ARENA.lectores.length}`);
+    for (const id of filas.map(f => f.dataset.id)) {
+      document.querySelector(`#rows .row[data-id="${id}"]`).click();
+      if (!ficha.open || ficha.textContent.length < 200) fallos.push('ficha de ' + id + ': no se abre');
+      raroEn('ficha de ' + id, ficha.innerHTML);
+      ficha.querySelector('.x').click();
+      if (ficha.open) fallos.push('ficha de ' + id + ': no se cierra');
+    }
+    hechas.push('fichas');
     const a = document.querySelector('#vs-a');
     a.value = a.options[Math.min(5, a.options.length - 1)].value;
     a.dispatchEvent(new Event('change'));
@@ -54,13 +132,48 @@ addEventListener('load', () => {
     document.querySelector('#orden button:last-child').click();
     document.querySelector('#grupo button:last-child').click();
     if (!document.querySelector('#rows .row')) fallos.push('portada: ordenar y filtrar deja la clasificación vacía');
-    history.replaceState(null, '', '#rendimiento');
-    pintar(true);
-    document.querySelector('#ninguno').click();
-    if (document.querySelectorAll('#contenido tbody tr').length) fallos.push('filtro: «Ninguno» deja lectores');
-    document.querySelector('#todos').click();
-    if (!document.querySelectorAll('#contenido tbody tr').length) fallos.push('filtro: «Todos» no los devuelve');
+    raroEn('portada', document.querySelector('#contenido').innerHTML);
+    raroEn('pie', document.querySelector('#pie').innerHTML);
   } catch (e) { fallos.push('portada: ' + e.message); }
+  informe();
+});
+</script>
+"""
+
+# Un móvil de 390 px (Chrome sin ventana no baja de 500): la web en un <iframe>, sección por sección. Se sale lo que
+# pasa del borde sin estar dentro de algo que se desplaza o recorta (las tablas van en .desliza).
+MOVIL_HTML = """<!DOCTYPE html><meta charset="utf-8"><body style="margin:0">
+<iframe id="m" src="%s" style="width:390px;height:844px;border:0"></iframe>
+<script>
+const espera = (ms = 60) => new Promise(r => setTimeout(r, ms));
+document.querySelector('#m').addEventListener('load', async () => {
+  const w = document.querySelector('#m').contentWindow, d = w.document, fallos = [], hechas = [];
+  await espera();
+  const corta = new Map();
+  const recortado = el => {
+    for (let x = el.parentElement; x && x !== d.body; x = x.parentElement) {
+      if (corta.has(x)) { if (corta.get(x)) return true; continue; }
+      const o = w.getComputedStyle(x).overflowX;
+      const si = o !== 'visible';
+      corta.set(x, si);
+      if (si) return true;
+    }
+    return false;
+  };
+  const secs = ['resumen', ...[...d.querySelectorAll('#secciones a')].map(a => a.getAttribute('href').slice(1)).filter(a => a !== 'resumen')];
+  for (const s of secs) {
+    w.location.hash = '#' + s;
+    await espera();
+    corta.clear();
+    const fuera = [...d.querySelectorAll('body *')].filter(el => {
+      const r = el.getBoundingClientRect();
+      return r.width > 1 && r.right > 391 && w.getComputedStyle(el).position !== 'fixed' && !recortado(el);
+    });
+    // Basta con el más externo de cada rama.
+    const raices = fuera.filter(el => !fuera.includes(el.parentElement));
+    if (raices.length) fallos.push(s + ': se sale ' + raices.slice(0, 3).map(el => el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\\s+/).join('.') : '') + ' (' + Math.round(el.getBoundingClientRect().right) + ' px)').join(', '));
+    hechas.push(s);
+  }
   const p = document.createElement('pre');
   p.id = 'informe-prueba';
   p.textContent = JSON.stringify({ hechas, fallos });
@@ -70,32 +183,65 @@ addEventListener('load', () => {
 """
 
 
+def chrome(tmp, url, presupuesto=15000):
+    r = subprocess.run([CHROME, "--headless", "--disable-gpu", "--user-data-dir=" + os.path.join(tmp, "perfil"),
+                        "--allow-file-access-from-files", "--virtual-time-budget=%d" % presupuesto,
+                        "--dump-dom", url], capture_output=True, text=True, timeout=180)
+    m = re.search(r'<pre id="informe-prueba">(.*?)</pre>', r.stdout, re.S)
+    if not m:
+        return None
+    return json.loads(m[1].replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", '"').replace("&amp;", "&"))
+
+
+def contar(nombre, inf):
+    if inf is None:
+        print("%s: la página no llega a pintarse" % nombre)
+        return 1
+    print("%s: %d pasos, %d fallos" % (nombre, len(inf["hechas"]), len(inf["fallos"])))
+    for f in inf["fallos"]:
+        print("   " + f)
+    return len(inf["fallos"])
+
+
 def main():
+    solo_movil = "--movil" in sys.argv
+    sys.argv = [a for a in sys.argv if a != "--movil"]
     docs = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else DOCS
     mal = 0
     with tempfile.TemporaryDirectory() as tmp:
         web = os.path.join(tmp, "docs")
         shutil.copytree(docs, web, ignore=shutil.ignore_patterns("img"))
-        for idioma in IDIOMAS:
+        with open(os.path.join(docs, "datos.js"), encoding="utf-8") as f:
+            ids = re.findall(r'^   "id": "([^"]+)",\n   "nombre"', f.read(), re.M)
+        for idioma in ([] if solo_movil else IDIOMAS):
             pagina = os.path.join(web, idioma, "index.html")
             with open(pagina, encoding="utf-8") as f:
                 html = f.read()
-            assert "</body>" in html, pagina
+            assert "</body>" in html and "<head>" in html, pagina
             with open(pagina, "w", encoding="utf-8") as f:
-                f.write(html.replace("</body>", RECORRE + "</body>"))
-            r = subprocess.run([CHROME, "--headless", "--disable-gpu", "--user-data-dir=" + os.path.join(tmp, "perfil"),
-                                "--virtual-time-budget=8000", "--dump-dom", "file://" + pagina],
-                               capture_output=True, text=True, timeout=120)
-            m = re.search(r'<pre id="informe-prueba">(.*?)</pre>', r.stdout, re.S)
-            if not m:
-                print("%s: la página no llega a pintarse" % (idioma or "es"))
-                mal += 1
-                continue
-            inf = json.loads(m[1].replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&"))
-            print("%s: %d secciones, %d fallos" % (idioma or "es", len(inf["hechas"]), len(inf["fallos"])))
-            for f in inf["fallos"]:
-                print("   " + f)
-            mal += len(inf["fallos"])
+                f.write(html.replace("<head>", "<head>\n" + ERRORES, 1).replace("</body>", RECORRE + "</body>"))
+            nombre = idioma or "es"
+            mal += contar(nombre, chrome(tmp, "file://" + pagina))
+            if idioma in ("", "zh"):
+                # Las páginas de sección (con la sección ya pintada para los buscadores).
+                for sec in sorted(os.listdir(os.path.join(web, idioma))):
+                    sub = os.path.join(web, idioma, sec, "index.html")
+                    if sec in ("i18n", "img", "fuentes") or not os.path.exists(sub) or len(sec) == 2:
+                        continue
+                    with open(sub, encoding="utf-8") as f:
+                        h = f.read()
+                    with open(sub, "w", encoding="utf-8") as f:
+                        f.write(h.replace("<head>", "<head>\n" + ERRORES, 1).replace("</body>", RECORRE + "</body>"))
+                    mal += contar("%s/%s/" % (nombre, sec), chrome(tmp, "file://" + sub))
+            if idioma in ("", "en") and len(ids) > 2:
+                # El último de la lista suele ser el recién llegado; el duelo, entre dos cualesquiera.
+                mal += contar(nombre + " ?lector=", chrome(tmp, "file://%s?lector=%s" % (pagina, ids[-1]), 5000))
+                mal += contar(nombre + " ?a=&b=", chrome(tmp, "file://%s?a=%s&b=%s#vs" % (pagina, ids[1], ids[3]), 5000))
+        for idioma in MOVIL:
+            marco = os.path.join(tmp, "movil-%s.html" % (idioma or "es"))
+            with open(marco, "w", encoding="utf-8") as f:
+                f.write(MOVIL_HTML % ("file://" + os.path.join(web, idioma, "index.html")))
+            mal += contar("%s a 390 px" % (idioma or "es"), chrome(tmp, "file://" + marco, 30000))
     sys.exit(1 if mal else 0)
 
 
