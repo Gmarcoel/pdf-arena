@@ -953,6 +953,7 @@
       smask_solape: "Two overlapping fills of the same color under a soft mask: they are two objects.",
       mascara_fina: "Images with a mask (/SMask and /Mask) much finer than themselves.",
       bm_lista: "/BM with a list of modes: the first known one counts.",
+      fusion_papel: "Difference where nothing is painted: the paper takes no part in the blending.",
       miniatura: "A thumbnail (/Thumb) in another colour: it isn't the page.",
       multiply_form: "Multiply in a Form with no /Group: it blends with what's already on the page.",
       sombra_tinta: "Axial shading in a /Separation space.",

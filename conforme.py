@@ -2514,6 +2514,21 @@ def _no_separable(modo, b, s):
     return tuple(round(255 * v) for v in r)
 
 
+_FL_FONDO, _FL_COLOR = (230, 40, 90), (40, 200, 30)
+
+
+def _diferencia(a, b):
+    return tuple(abs(x - y) for x, y in zip(a, b))
+
+
+def fusion_papel():
+    """Difference sobre media página pintada y media sin pintar. La página es un grupo aislado que empieza transparente y el
+    papel se pone al final (§11.4.7): donde no hay nada pintado, sale el color tal cual. Quien mezcla con el papel, como si
+    fuera un blanco pintado, saca ahí el color invertido (issue n.º 98)."""
+    c = _rect(_FL_FONDO, 0, 0, 100) + b" /D gs " + _rect(_FL_COLOR)
+    return pagina(c, recursos=b"/ExtGState << /D << /BM /Difference >> >>")
+
+
 _NS_MODOS = ("Hue", "Saturation", "Color", "Luminosity")
 
 
@@ -2741,7 +2756,7 @@ _GRUPOS = {
     "capa_xobject": ["_CX_FONDO", "_CX_FORM", "_CX_IMAGEN"], "glifos_opuestos": ["_GO_FONDO", "_GO_TINTA"],
     "glifo_opuesto": ["_GD_FONDO", "_GD_TINTA"], "smask_none": ["_SN_FONDO", "_SN_IZQ", "_SN_DER"],
     "mascara_fina": ["_MF_FONDO", "_MF_IMG"],
-    "type3_d0": ["_TD_PROPIO", "_TD_TEXTO", "_TD_FONDO"], "bm_lista": ["_BL_FONDO", "_BL_COLOR"], "bitshift": ["_BS"],
+    "type3_d0": ["_TD_PROPIO", "_TD_TEXTO", "_TD_FONDO"], "bm_lista": ["_BL_FONDO", "_BL_COLOR"], "fusion_papel": ["_FL_FONDO", "_FL_COLOR"], "bitshift": ["_BS"],
     "funcion_grande": ["_FG"], "contenido_trozos": ["_CZ_PRIMERO", "_CZ_ULTIMO"], "fusion_no_separable": ["_NS_FONDO", "_NS_COLOR"],
     "smask_solape": ["_SS_FONDO", "_SS_COLOR"], "puntos_nulos": ["_PN_FONDO", "_PN_TINTA"],
     "patron_anidado": ["_PA_FONDO", "_PA_HIJO"],
@@ -2823,6 +2838,9 @@ def _malos(nombre):
     if nombre == "recorte_patron":
         otros = (_RA_FONDO, _RA_UNO, _RA_DOS)
         return 25, [_media(a, b) for a in (_RA_PATRON, *otros) for b in (_RA_FIN, *otros) if (a, b) != (_RA_PATRON, _RA_FIN)]
+    if nombre == "fusion_papel":        # con el papel, sin fundir, o nada en la mitad sin pintar
+        d = _diferencia(_FL_FONDO, _FL_COLOR)
+        return 25, [_media(d, _diferencia((255,) * 3, _FL_COLOR)), _FL_COLOR, _media(d, (255,) * 3)]
     if nombre == "multiply_form":
         return 25, [_MX_FONDO, _MX_COLOR]
     if nombre == "sombra_tinta":
@@ -2976,6 +2994,7 @@ def _pruebas():
         "smask_solape":     ("transparencia", "Dos rellenos del mismo color que se pisan bajo una máscara suave: son dos objetos.", _mezcla(_SS_FONDO, _SS_COLOR, 0.75), smask_solape),
         "mascara_fina":     ("transparencia", "Imágenes con una máscara (/SMask y /Mask) mucho más fina que ellas.", _mezcla(_MF_FONDO, _MF_IMG, 0.75), mascara_fina),
         "bm_lista":         ("transparencia", "/BM con una lista de modos: vale el primero que se conozca.", _media(_multiplica(_BL_FONDO, _BL_COLOR), _BL_COLOR), bm_lista),
+        "fusion_papel":     ("transparencia", "Difference donde no hay nada pintado: el papel no entra en la mezcla.", _media(_diferencia(_FL_FONDO, _FL_COLOR), _FL_COLOR), fusion_papel),
         "fusion_no_separable":("transparencia", "Modos de fusión no separables (Hue, Saturation, Color y Luminosity).", _ns_objetivo(), fusion_no_separable),
         "fuente_type3":      ("fuente",    "Fuente Type3 (glifo con procedimiento propio).", _T3, fuente_type3),
         "fuente_truetype":   ("fuente",    "Fuente simple /TrueType embebida (FontFile2).", _TTF, fuente_truetype),

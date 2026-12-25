@@ -953,6 +953,7 @@
       smask_solape: "Dois preenchimentos da mesma cor que se pisam sob uma máscara suave: são dois objetos.",
       mascara_fina: "Imagens com uma máscara (/SMask e /Mask) muito mais fina do que elas.",
       bm_lista: "/BM com uma lista de modos: vale o primeiro que se conheça.",
+      fusion_papel: "Difference onde não há nada pintado: o papel não entra na mistura.",
       miniatura: "Uma miniatura (/Thumb) de outra cor: não é a página.",
       multiply_form: "Multiply num Form sem /Group: mistura-se com o que já está na página.",
       sombra_tinta: "Sombreado axial num espaço /Separation.",

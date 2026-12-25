@@ -963,6 +963,7 @@
       smask_solape: "软蒙版下两个颜色相同、互相重叠的填充：它们是两个对象。",
       mascara_fina: "蒙版（/SMask 和 /Mask）比图像本身精细得多的图像。",
       bm_lista: "/BM 给出模式列表：以第一个认识的为准。",
+      fusion_papel: "在没有画任何东西的地方使用 Difference：纸张不参与混合。",
       miniatura: "缩略图（/Thumb）用了另一种颜色：它不是页面本身。",
       multiply_form: "没有 /Group 的 Form 里的 Multiply：与页面上已有的内容混合。",
       sombra_tinta: "/Separation 色彩空间中的轴向渐变。",

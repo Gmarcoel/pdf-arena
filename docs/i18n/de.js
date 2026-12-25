@@ -953,6 +953,7 @@
       smask_solape: "Zwei überlappende gleichfarbige Füllungen unter einer weichen Maske: Es sind zwei Objekte.",
       mascara_fina: "Bilder, deren Maske (/SMask und /Mask) viel feiner ist als sie selbst.",
       bm_lista: "/BM mit einer Liste von Modi: Es gilt der erste bekannte.",
+      fusion_papel: "Difference, wo nichts gemalt ist: Das Papier mischt nicht mit.",
       miniatura: "Ein Vorschaubild (/Thumb) in einer anderen Farbe: Es ist nicht die Seite.",
       multiply_form: "Multiply in einem Form ohne /Group: Es mischt sich mit dem, was schon auf der Seite steht.",
       sombra_tinta: "Axialer Verlauf in einem /Separation-Farbraum.",

@@ -467,6 +467,10 @@ Idea del usuario: «¿no podemos seguir teniendo todos esos monstruos, pero inse
 
 - **La respuesta del infinito mezclaba con el papel** (25-12-2026; lo avisó el autor de KriptaPDF en el issue n.º 98): sus páginas no pintan el fondo, y la figura translúcida, donde asoma sobre el papel, se calculaba como si debajo hubiera un blanco opaco. Según la norma (§11.4.7), la página es un grupo aislado que empieza transparente y el papel se pone al final, así que ahí el modo de fusión no actúa. Con el ejemplo del issue, los siete maduros hacen lo que dice la norma y diecisiete lectores mezclan con el papel. Se corrigió la respuesta (`alfa`, en `figuras.poner` y `referencia.ref_infinito`) y no el PDF: pintar un blanco debajo, como proponía, le quitaba a la prueba justo eso. Son de 45 a 546 píxeles por página en las siete semillas publicadas (en una página, ninguno); en ellos, COBOL PDF, Centollo, Sangría, goPDF, PDFium, Poppler y Ghostscript pasan de estar a más de 120 niveles a menos de 3. Los demás monstruos y Páginas corrientes pintan su fondo, y no cambian.
 
+## Una prueba más en Conformidad: `fusion_papel` (25-12-2026)
+
+Sale del mismo issue (n.º 98) y con ella son 99. Difference sobre media página pintada y media sin pintar: donde no hay nada pintado sale el color tal cual, y quien mezcla con el papel lo invierte (queda a unos 100 niveles). La mitad pintada está para que no apruebe quien no hace caso del modo de fusión: es lo que le pasa a Thorpedf. Con cinco semillas da siempre lo mismo: los siete maduros la aprueban y la suspenden dieciocho, los diecisiete que mezclan con el papel y Thorpedf. BoquitaPDF, Colibrí, H1st0ry y Legio lo hacen bien si la página declara un `/Group`; aquí no lo declara, y la norma manda lo mismo con él o sin él.
+
 ## La carga media engañaba (24-12-2026)
 
 Al medir el PR n.º 87, la carga media no bajaba de 6 con el Mac aparentemente parado, y la medición se quedó un cuarto de hora esperando. Eran `mediaanalysisd` y `photoanalysisd`, que analizan la fototeca cuando el Mac está enchufado y sin nadie delante. No abren ningún fichero nuestro.

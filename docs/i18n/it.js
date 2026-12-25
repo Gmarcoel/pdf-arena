@@ -954,6 +954,7 @@
       smask_solape: "Due riempimenti dello stesso colore che si sovrappongono sotto una maschera morbida: sono due oggetti.",
       mascara_fina: "Immagini con una maschera (/SMask e /Mask) molto più fine di loro.",
       bm_lista: "/BM con una lista di modi: vale il primo che si conosce.",
+      fusion_papel: "Difference dove non c'è nulla di dipinto: la carta non entra nella fusione.",
       miniatura: "Una miniatura (/Thumb) di un altro colore: non è la pagina.",
       multiply_form: "Multiply in un Form senza /Group: si fonde con quello che c'è già sulla pagina.",
       sombra_tinta: "Sfumatura assiale in uno spazio /Separation.",
