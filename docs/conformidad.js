@@ -682,7 +682,7 @@ window.ARENA_CONFORMIDAD = {
   },
   {
    "id": "reader-core",
-   "nombre": "reader-core 0.4.0",
+   "nombre": "reader-core 0.5.1",
    "nota": "motor en Rust puro sobre Hayro y Vello CPU",
    "autor": "caviri",
    "emoji": null
@@ -35472,224 +35472,224 @@ window.ARENA_CONFORMIDAD = {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     174,
+     50,
      48,
-     210
+     240
     ],
     "objetivo": [
-     174,
+     50,
      48,
-     210
+     240
     ]
    },
    "union_inglete": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     218,
-     157,
-     182
+     188,
+     62,
+     166
     ],
     "objetivo": [
-     218,
-     157,
-     182
+     188,
+     62,
+     166
     ]
    },
    "inglete_largo": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     226,
-     39,
-     200
+     28,
+     26,
+     212
     ],
     "objetivo": [
-     226,
-     39,
-     200
+     28,
+     26,
+     212
     ]
    },
    "punto_remate": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     174,
-     57,
-     81
+     37,
+     213,
+     20
     ],
     "objetivo": [
-     174,
-     57,
-     81
+     37,
+     213,
+     20
     ]
    },
    "puntos_nulos": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     220,
-     87,
-     218
+     176,
+     98,
+     16
     ],
     "objetivo": [
-     220,
-     87,
-     218
+     176,
+     98,
+     16
     ]
    },
    "filtro_asciihex": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     38,
-     82,
-     197
+     196,
+     53,
+     33
     ],
     "objetivo": [
-     38,
-     82,
-     197
+     196,
+     53,
+     33
     ]
    },
    "filtro_ascii85": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     69,
-     25,
-     115
+     166,
+     203,
+     190
     ],
     "objetivo": [
-     69,
-     25,
-     115
+     166,
+     203,
+     190
     ]
    },
    "filtro_rle": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     157,
-     208,
-     158
+     50,
+     98,
+     173
     ],
     "objetivo": [
-     157,
-     208,
-     158
+     50,
+     98,
+     173
     ]
    },
    "filtro_lzw": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     206,
-     89,
-     191
+     209,
+     180,
+     55
     ],
     "objetivo": [
-     206,
-     89,
-     191
+     209,
+     180,
+     55
     ]
    },
    "filtro_flate_pred": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     54,
-     222,
-     173
+     204,
+     182,
+     140
     ],
     "objetivo": [
-     54,
-     222,
-     173
+     204,
+     182,
+     140
     ]
    },
    "filtro_ccitt": {
     "clase": "bien",
-    "dif": 0.4,
+    "dif": 0.3,
     "medio": [
-     173,
-     209,
-     212
+     165,
+     114,
+     44
     ],
     "objetivo": [
-     173,
-     209,
-     211
+     165,
+     113,
+     44
     ]
    },
    "filtro_dct": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     208,
-     208,
-     208
+     178,
+     178,
+     178
     ],
     "objetivo": [
-     208,
-     208,
-     208
+     178,
+     178,
+     178
     ]
    },
    "ccitt_g3": {
     "clase": "bien",
     "dif": 0.2,
     "medio": [
-     173,
-     209,
-     212
+     164,
+     112,
+     44
     ],
     "objetivo": [
-     173,
-     209,
-     212
+     164,
+     112,
+     44
     ]
    },
    "jpeg_progresivo": {
     "clase": "bien",
-    "dif": 0.1,
+    "dif": 0.3,
     "medio": [
-     198,
-     198,
-     198
+     190,
+     190,
+     190
     ],
     "objetivo": [
-     198,
-     198,
-     198
+     190,
+     190,
+     190
     ]
    },
    "jpeg_color": {
     "clase": "bien",
-    "dif": 0.3,
+    "dif": 0.2,
     "medio": [
-     212,
-     138,
-     179
+     91,
+     205,
+     78
     ],
     "objetivo": [
-     212,
-     138,
-     178
+     91,
+     205,
+     78
     ]
    },
    "jpeg_cmyk": {
     "clase": "bien",
-    "dif": 0.1,
+    "dif": 1.0,
     "medio": [
-     48,
-     48,
-     48
+     183,
+     182,
+     182
     ],
     "objetivo": [
-     48,
-     48,
-     48
+     183,
+     183,
+     183
     ]
    },
    "jbig2_generica": {
@@ -35766,220 +35766,224 @@ window.ARENA_CONFORMIDAD = {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     104,
-     147,
-     224
+     116,
+     33,
+     83
     ],
     "objetivo": [
-     104,
-     147,
-     224
+     116,
+     33,
+     83
     ]
    },
    "color_devicen": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     202,
-     115,
-     234
+     26,
+     35,
+     219
     ],
     "objetivo": [
-     202,
-     115,
-     234
+     26,
+     35,
+     219
     ]
    },
    "color_indexed": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     70,
-     35,
-     55
+     61,
+     53,
+     174
     ],
     "objetivo": [
-     70,
-     35,
-     55
+     61,
+     53,
+     174
     ]
    },
    "indexed_rango": {
     "clase": "bien",
     "dif": 0.2,
     "medio": [
-     85,
-     81,
-     120
+     75,
+     187,
+     114
     ],
     "objetivo": [
-     85,
-     81,
-     120
+     75,
+     187,
+     114
     ]
    },
    "color_lab": {
     "clase": "bien",
-    "dif": 1.0,
+    "dif": 0.3,
     "medio": [
-     184,
-     184,
-     184
+     72,
+     71,
+     71
     ],
     "objetivo": [
-     185,
-     185,
-     185
+     71,
+     71,
+     71
     ]
    },
    "recorte_patron": {
     "clase": "bien",
-    "dif": 0.0,
+    "dif": 0.2,
     "medio": [
-     105,
-     196,
-     193
+     66,
+     197,
+     91
     ],
     "objetivo": [
-     105,
-     196,
-     193
+     66,
+     197,
+     92
     ]
    },
    "miniatura": {
-    "clase": "mal",
-    "dif": 86.0,
+    "clase": "bien",
+    "dif": 0.0,
     "medio": [
-     147,
-     188,
-     146
+     198,
+     80,
+     21
     ],
     "objetivo": [
-     226,
-     16,
-     153
+     198,
+     80,
+     21
     ]
    },
    "multiply_form": {
-    "clase": "mal",
-    "dif": 53.7,
+    "clase": "bien",
+    "dif": 0.3,
     "medio": [
-     176,
-     51,
-     126
+     43,
+     27,
+     111
     ],
     "objetivo": [
-     79,
-     41,
-     72
+     42,
+     27,
+     111
     ]
    },
    "sombra_tinta": {
-    "clase": "mal",
-    "dif": 145.2,
+    "clase": "bien",
+    "dif": 0.5,
     "medio": [
-     128,
-     0,
-     0
+     192,
+     208,
+     156
     ],
     "objetivo": [
-     228,
-     194,
-     141
+     192,
+     208,
+     156
     ]
    },
    "forms_pagina": {
-    "clase": "sin_salida",
-    "dif": null,
-    "medio": null,
+    "clase": "bien",
+    "dif": 0.0,
+    "medio": [
+     76,
+     28,
+     158
+    ],
     "objetivo": [
-     170,
-     162,
-     237
+     76,
+     28,
+     158
     ]
    },
    "forms_sellos": {
-    "clase": "mal",
-    "dif": 51.3,
+    "clase": "bien",
+    "dif": 0.2,
     "medio": [
-     231,
-     238,
-     200
+     178,
+     105,
+     210
     ],
     "objetivo": [
-     125,
-     214,
-     176
+     178,
+     105,
+     210
     ]
    },
    "cajas_alfa": {
     "clase": "bien",
-    "dif": 0.6,
+    "dif": 0.3,
     "medio": [
-     109,
-     199,
-     69
+     146,
+     208,
+     164
     ],
     "objetivo": [
-     108,
-     200,
-     69
+     146,
+     208,
+     165
     ]
    },
    "cajas_trazo": {
     "clase": "bien",
     "dif": 0.3,
     "medio": [
-     223,
-     195,
-     135
+     112,
+     52,
+     184
     ],
     "objetivo": [
-     223,
-     196,
-     135
+     112,
+     51,
+     184
     ]
    },
    "fusion_declarada": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     128,
-     201,
-     46
+     217,
+     39,
+     186
     ],
     "objetivo": [
-     128,
-     201,
-     46
+     217,
+     39,
+     186
     ]
    },
    "patron_anidado": {
     "clase": "bien",
-    "dif": 0.3,
+    "dif": 0.2,
     "medio": [
-     188,
-     33,
-     125
+     58,
+     206,
+     122
     ],
     "objetivo": [
-     188,
-     33,
-     124
+     58,
+     206,
+     122
     ]
    },
    "color_inicial": {
     "clase": "bien",
     "dif": 3.4,
     "medio": [
-     67,
-     72,
-     114
+     185,
+     124,
+     57
     ],
     "objetivo": [
-     63,
-     68,
-     111
+     181,
+     121,
+     53
     ]
    },
    "bitshift": {
@@ -35987,825 +35991,825 @@ window.ARENA_CONFORMIDAD = {
     "dif": 0.0,
     "medio": [
      192,
-     88,
-     196
+     39,
+     204
     ],
     "objetivo": [
      192,
-     88,
-     196
+     39,
+     204
     ]
    },
    "funcion_grande": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     32,
-     198,
-     207
+     63,
+     17,
+     195
     ],
     "objetivo": [
-     32,
-     198,
-     207
+     63,
+     17,
+     195
     ]
    },
    "indexed_decode": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     230,
-     123,
-     77
+     212,
+     227,
+     59
     ],
     "objetivo": [
-     230,
-     123,
-     77
+     212,
+     227,
+     59
     ]
    },
    "costura_larga": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     200,
-     75,
-     51
+     36,
+     37,
+     231
     ],
     "objetivo": [
-     200,
-     75,
-     51
+     36,
+     37,
+     231
     ]
    },
    "sombra_axial": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     150,
-     17,
-     135
+     43,
+     174,
+     74
     ],
     "objetivo": [
-     150,
-     17,
-     135
+     43,
+     174,
+     74
     ]
    },
    "sombra_radial": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     211,
-     39,
-     35
+     141,
+     146,
+     233
     ],
     "objetivo": [
-     211,
-     39,
-     35
+     141,
+     146,
+     233
     ]
    },
    "patron_sombreado": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     17,
-     221,
-     187
+     156,
+     48,
+     26
     ],
     "objetivo": [
-     17,
-     221,
-     187
+     156,
+     48,
+     26
     ]
    },
    "fondo_patron": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     163,
-     28,
-     95
+     73,
+     73,
+     37
     ],
     "objetivo": [
-     163,
-     28,
-     95
+     73,
+     73,
+     37
     ]
    },
    "sombra_type1": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     219,
-     61,
-     218
+     72,
+     63,
+     103
     ],
     "objetivo": [
-     219,
-     61,
-     218
+     72,
+     63,
+     103
     ]
    },
    "sombra_type4": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     48,
-     185,
-     164
+     219,
+     201,
+     18
     ],
     "objetivo": [
-     48,
-     185,
-     164
+     219,
+     201,
+     18
     ]
    },
    "sombra_type5": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     146,
-     36,
-     101
+     109,
+     226,
+     154
     ],
     "objetivo": [
-     146,
-     36,
-     101
+     109,
+     226,
+     154
     ]
    },
    "sombra_type6": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     68,
-     230,
-     90
+     123,
+     29,
+     207
     ],
     "objetivo": [
-     68,
-     230,
-     90
+     123,
+     29,
+     207
     ]
    },
    "sombra_type7": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     46,
-     232,
-     158
+     52,
+     19,
+     184
     ],
     "objetivo": [
-     46,
-     232,
-     158
+     52,
+     19,
+     184
     ]
    },
    "trans_alpha": {
     "clase": "bien",
-    "dif": 0.0,
+    "dif": 0.3,
     "medio": [
-     219,
-     52,
-     131
+     179,
+     28,
+     86
     ],
     "objetivo": [
-     219,
-     52,
-     131
+     179,
+     27,
+     86
     ]
    },
    "trans_multiply": {
     "clase": "bien",
-    "dif": 0.3,
+    "dif": 0.0,
     "medio": [
-     49,
-     19,
-     70
+     94,
+     29,
+     55
     ],
     "objetivo": [
-     49,
-     18,
-     70
+     94,
+     29,
+     55
     ]
    },
    "relleno_trazo": {
     "clase": "bien",
-    "dif": 0.0,
+    "dif": 0.7,
     "medio": [
-     32,
-     146,
-     172
+     81,
+     85,
+     200
     ],
     "objetivo": [
-     32,
-     146,
-     172
+     80,
+     85,
+     199
     ]
    },
    "trans_grupo": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     223,
-     230,
-     127
+     36,
+     160,
+     181
     ],
     "objetivo": [
-     223,
-     230,
-     127
+     36,
+     160,
+     181
     ]
    },
    "trans_softmask": {
     "clase": "bien",
-    "dif": 0.7,
+    "dif": 0.3,
     "medio": [
-     205,
-     69,
-     156
+     86,
+     147,
+     41
     ],
     "objetivo": [
-     206,
-     69,
-     157
+     85,
+     147,
+     41
     ]
    },
    "imagen_smask": {
     "clase": "bien",
-    "dif": 0.7,
+    "dif": 0.3,
     "medio": [
-     200,
-     193,
-     160
+     75,
+     194,
+     104
     ],
     "objetivo": [
-     199,
+     75,
      193,
-     159
+     104
     ]
    },
    "imagen_mask_color": {
     "clase": "bien",
-    "dif": 0.3,
+    "dif": 0.2,
     "medio": [
-     90,
-     197,
-     194
+     198,
+     134,
+     215
     ],
     "objetivo": [
-     90,
-     197,
-     194
+     198,
+     134,
+     215
     ]
    },
    "grupo_knockout": {
     "clase": "bien",
-    "dif": 0.7,
+    "dif": 0.0,
     "medio": [
-     33,
-     168,
-     121
+     148,
+     223,
+     159
     ],
     "objetivo": [
-     32,
-     168,
-     120
+     148,
+     223,
+     159
     ]
    },
    "grupo_no_aislado": {
     "clase": "bien",
-    "dif": 0.0,
+    "dif": 0.7,
     "medio": [
-     48,
-     91,
-     22
+     30,
+     11,
+     100
     ],
     "objetivo": [
-     48,
-     91,
-     22
+     29,
+     10,
+     100
     ]
    },
    "smask_bc": {
     "clase": "bien",
-    "dif": 0.0,
+    "dif": 0.3,
     "medio": [
-     182,
-     48,
-     149
+     145,
+     176,
+     44
     ],
     "objetivo": [
-     182,
-     48,
-     149
+     145,
+     176,
+     44
     ]
    },
    "smask_tr": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     170,
-     199,
-     189
+     76,
+     230,
+     80
     ],
     "objetivo": [
-     170,
-     199,
-     189
+     76,
+     230,
+     80
     ]
    },
    "smask_none": {
     "clase": "bien",
     "dif": 0.5,
     "medio": [
+     199,
      148,
-     178,
-     58
+     72
     ],
     "objetivo": [
+     200,
      148,
-     178,
-     58
+     72
     ]
    },
    "smask_solape": {
     "clase": "bien",
-    "dif": 0.0,
+    "dif": 0.3,
     "medio": [
-     66,
-     48,
-     50
+     215,
+     200,
+     183
     ],
     "objetivo": [
-     66,
-     48,
-     50
+     215,
+     200,
+     184
     ]
    },
    "mascara_fina": {
     "clase": "bien",
-    "dif": 0.4,
+    "dif": 0.2,
     "medio": [
-     196,
-     77,
-     166
+     177,
+     93,
+     186
     ],
     "objetivo": [
-     196,
-     76,
-     166
+     177,
+     93,
+     186
     ]
    },
    "bm_lista": {
-    "clase": "mal",
-    "dif": 42.3,
+    "clase": "bien",
+    "dif": 0.0,
     "medio": [
-     62,
-     10,
-     27
+     124,
+     14,
+     75
     ],
     "objetivo": [
-     140,
-     54,
-     32
+     124,
+     14,
+     75
     ]
    },
    "fusion_no_separable": {
     "clase": "bien",
     "dif": 0.2,
     "medio": [
-     199,
-     162,
-     84
+     131,
+     81,
+     35
     ],
     "objetivo": [
-     199,
-     162,
-     84
+     131,
+     81,
+     35
     ]
    },
    "fuente_type3": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     22,
-     111,
-     240
+     184,
+     204,
+     236
     ],
     "objetivo": [
-     22,
-     111,
-     240
+     184,
+     204,
+     236
     ]
    },
    "fuente_truetype": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     86,
-     183,
-     79
+     238,
+     136,
+     98
     ],
     "objetivo": [
-     86,
-     183,
-     79
+     238,
+     136,
+     98
     ]
    },
    "fuente_type0": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     171,
-     191,
-     182
+     235,
+     118,
+     157
     ],
     "objetivo": [
-     171,
-     191,
-     182
+     235,
+     118,
+     157
     ]
    },
    "fuente_cff": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     221,
-     57,
-     180
+     35,
+     37,
+     98
     ],
     "objetivo": [
-     221,
-     57,
-     180
+     35,
+     37,
+     98
     ]
    },
    "fuente_type1": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     216,
-     212,
-     46
+     42,
+     145,
+     169
     ],
     "objetivo": [
-     216,
-     212,
-     46
+     42,
+     145,
+     169
     ]
    },
    "fuente_estandar": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     174,
-     70,
-     66
+     236,
+     213,
+     72
     ],
     "objetivo": [
-     174,
-     70,
-     66
+     236,
+     213,
+     72
     ]
    },
    "type0_cmap": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     58,
-     225,
-     128
+     95,
+     193,
+     69
     ],
     "objetivo": [
-     58,
-     225,
-     128
+     95,
+     193,
+     69
     ]
    },
    "identity_v": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     22,
-     186,
-     134
+     177,
+     43,
+     68
     ],
     "objetivo": [
-     22,
-     186,
-     134
+     177,
+     43,
+     68
     ]
    },
    "texto_recorte": {
     "clase": "bien",
-    "dif": 0.2,
+    "dif": 0.3,
     "medio": [
-     80,
-     62,
-     215
+     92,
+     64,
+     92
     ],
     "objetivo": [
-     80,
-     62,
-     215
+     92,
+     64,
+     92
     ]
    },
    "recorte_solapado": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     19,
-     70,
-     68
+     74,
+     107,
+     54
     ],
     "objetivo": [
-     19,
-     70,
-     68
+     74,
+     107,
+     54
     ]
    },
    "glifos_opuestos": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     171,
-     200,
-     214
+     229,
+     44,
+     160
     ],
     "objetivo": [
-     171,
-     200,
-     214
+     229,
+     44,
+     160
     ]
    },
    "glifo_opuesto": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     232,
-     59,
-     162
+     218,
+     185,
+     178
     ],
     "objetivo": [
-     232,
-     59,
-     162
+     218,
+     185,
+     178
     ]
    },
    "type3_d0": {
     "clase": "bien",
     "dif": 0.2,
     "medio": [
-     156,
-     194,
-     66
+     184,
+     102,
+     53
     ],
     "objetivo": [
-     156,
-     194,
-     66
+     184,
+     102,
+     53
     ]
    },
    "post_cambiada": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     208,
-     108,
-     190
+     188,
+     191,
+     210
     ],
     "objetivo": [
-     208,
-     108,
-     190
+     188,
+     191,
+     210
     ]
    },
    "tounicode_simbolica": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     85,
-     215,
-     88
+     49,
+     219,
+     107
     ],
     "objetivo": [
-     85,
-     215,
-     88
+     49,
+     219,
+     107
     ]
    },
    "vertical_tj": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     21,
-     186,
-     194
+     45,
+     218,
+     47
     ],
     "objetivo": [
-     21,
-     186,
-     194
+     45,
+     218,
+     47
     ]
    },
    "capa_oculta": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     187,
-     102,
-     42
+     213,
+     236,
+     35
     ],
     "objetivo": [
-     187,
-     102,
-     42
+     213,
+     236,
+     35
     ]
    },
    "ocmd": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     40,
-     88,
-     113
+     212,
+     238,
+     49
     ],
     "objetivo": [
-     40,
-     88,
-     113
+     212,
+     238,
+     49
     ]
    },
    "capa_texto": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     185,
-     35,
-     93
+     49,
+     153,
+     79
     ],
     "objetivo": [
-     185,
-     35,
-     93
+     49,
+     153,
+     79
     ]
    },
    "capa_xobject": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     48,
-     149,
-     19
+     182,
+     231,
+     16
     ],
     "objetivo": [
-     48,
-     149,
-     19
+     182,
+     231,
+     16
     ]
    },
    "imagen_inline": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     42,
-     90,
-     17
+     48,
+     203,
+     107
     ],
     "objetivo": [
-     42,
-     90,
-     17
+     48,
+     203,
+     107
     ]
    },
    "form_xobject": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     220,
-     51,
-     74
+     154,
+     198,
+     81
     ],
     "objetivo": [
-     220,
-     51,
-     74
+     154,
+     198,
+     81
     ]
    },
    "contenido_trozos": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     87,
-     40,
-     205
+     210,
+     163,
+     52
     ],
     "objetivo": [
-     87,
-     40,
-     205
+     210,
+     163,
+     52
     ]
    },
    "anotacion_ap": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     160,
-     53,
-     233
+     35,
+     197,
+     148
     ],
     "objetivo": [
-     160,
-     53,
-     233
+     35,
+     197,
+     148
     ]
    },
    "texto_patron": {
     "clase": "bien",
-    "dif": 0.2,
+    "dif": 0.0,
     "medio": [
-     169,
-     153,
-     39
+     210,
+     93,
+     36
     ],
     "objetivo": [
-     169,
-     153,
-     39
+     210,
+     93,
+     36
     ]
    },
    "patron_teselado": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     98,
-     60,
-     20
+     40,
+     158,
+     167
     ],
     "objetivo": [
-     98,
-     60,
-     20
+     40,
+     158,
+     167
     ]
    },
    "cropbox": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     30,
-     206,
-     110
+     93,
+     92,
+     19
     ],
     "objetivo": [
-     30,
-     206,
-     110
+     93,
+     92,
+     19
     ]
    },
    "bx_ex": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     57,
-     29,
-     122
+     227,
+     75,
+     41
     ],
     "objetivo": [
-     57,
-     29,
-     122
+     227,
+     75,
+     41
     ]
    },
    "cifrado_rc4": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     84,
-     180,
-     26
+     237,
+     137,
+     77
     ],
     "objetivo": [
-     84,
-     180,
-     26
+     237,
+     137,
+     77
     ]
    },
    "cifrado_aes": {
     "clase": "bien",
     "dif": 0.0,
     "medio": [
-     113,
-     46,
-     195
+     144,
+     87,
+     48
     ],
     "objetivo": [
-     113,
-     46,
-     195
+     144,
+     87,
+     48
     ]
    }
   },
