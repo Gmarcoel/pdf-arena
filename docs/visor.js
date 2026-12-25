@@ -1037,7 +1037,7 @@ function seccionInteractividad() {
 const VETERANOS = new Set(['pdfium', 'mupdf', 'sumatrapdf', 'pdfjs', 'pdfkit', 'poppler', 'ghostscript', 'xpdf', 'sioyek', 'onlyoffice']);
 const quieto = matchMedia('(prefers-reduced-motion: reduce)');
 const nf = (x, d = 0) => (d ? coma(x, d) : miles(Math.round(x)));
-const pc = (x, d = 0) => (x == null ? '—' : `${nf(x * 100, d)} %`);
+const pc = (x, d = 0) => (x == null ? '—' : `${nf(x * 100, d)}\u00a0%`);
 const fechaLarga = f => {
   const d = new Date(`${f}T12:00:00`);
   return isNaN(d) ? f : d.toLocaleDateString(L().locale, { day: 'numeric', month: 'long', year: 'numeric' });
