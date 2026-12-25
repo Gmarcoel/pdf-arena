@@ -415,6 +415,18 @@ Salen de los PRs n.º 41 a 91 y son ya 120. El comentario de cada caso en `hosti
 - **Los que tumban a algún maduro y se quedan**: `jpx_lado_enorme` (MuPDF, PDFium, Poppler), `mosaico_inmenso` (Xpdf, Poppler, Ghostscript), `mosaico_estirado` (PDFium, Poppler), `ps4_copia_doble` (Poppler, pdf.js), `sin_endstream` (PDFium, pdf.js), `tounicode_rango` (pdf.js, PDFKit), `imagen_cruzada` y `jpeg_progresivo_enorme` (pdf.js), `glifos_cadena` (PDFium, pdf.js, PDFKit) y `costura_pesada` (Ghostscript).
 - **Descartados**: expresiones de visibilidad anidadas (cuelgan a PDFium, Poppler, Xpdf y pdf.js), guiones que se acumulan en el mismo sitio (también cuelgan a los maduros), miles de textos con un glifo enorme, un Form con dos Flate seguidos que acaba en 30 GB (solo lo aguanta Xpdf) y un CCITT de 2^28 columnas sin `/Rows` (reader-core, para quien se pensó, lo aguanta, y se cuelgan PDFKit, Poppler y Ghostscript).
 
+## Siete casos hostiles más (25-12-2026)
+
+Salen de revisar H1st0ry 0.1.5, KriptaPDF «The Two Towers» y reader-core 0.5.1 (PRs n.º 92, 95 y 96), y son ya 127. La misma regla: al menos cuatro de los siete maduros. Los 120 de antes salen, sin semilla, byte a byte igual.
+
+- **`guiones_gruesos`** (H1st0ry): lo aguantan cinco de los siete (Poppler se queda sin memoria y Ghostscript se cuelga). Tumba también a BoquitaPDF, Quijote, OnlyOffice, Legio y Solstice.
+- **`resaltado_lista`** (KriptaPDF): los siete. Solo cae KriptaPDF. La primera versión no lo tumbaba, porque la semilla subía la lista por encima de 65.536 y con más la descarta entera; ahora la semilla solo la baja.
+- **`bbox_repetida`** (KriptaPDF): los siete. Caen también kret y BoquitaPDF.
+- **`funciones_listas`, `color_largo` y `guiones_mosaico`** (reader-core): los siete, y solo cae reader-core.
+- **`marcas_abiertas`** (reader-core): cuatro de los siete (caen PDFium, pdf.js y Poppler). Se cuelga también LaminaPDF.
+- **Con ASan y UBSan**, ningún informe en los motores que compilamos en C: lo que falla es el tiempo o la memoria.
+- **Descartados**: cuarenta mosaicos translúcidos anidados (se cuelgan Solstice, MuPDF, PDFium, Poppler y pdf.js) y 500 veces un grafo de formularios.
+
 ## Una página menos en PDFs reales (24-12-2026, PR n.º 78, de Nsttt)
 
 `perf_transparency_groups` lleva grupos knockout (`/K true`) y la juzgaban PDFium, Poppler y PDFKit, que no los hacen: sin esa marca la dibujan idéntica byte a byte. MuPDF, Ghostscript, Xpdf y Teseo sí la respetan y coinciden entre sí, y por eso la suspendían 19 de los 39 lectores. Entra en `EXCLUIDOS` con las `knockout*` y quedan 815. Lo propuso el autor de Sangría, que avisó de que era la única que fallaba; se comprobó aparte con nueve lectores. Los resultados guardados se corrigieron quitándoles esa página, y volver a medir Solstice y Teseo dio lo mismo.

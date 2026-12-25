@@ -58,6 +58,12 @@ def tamanos(semilla):
         "guiones_form": {"largo": mas(10 ** 9)},
         "cifrado_abanico": {"n": mas(1500)},
         "sin_endobj": {"n": mas(60000)},
+        "guiones_gruesos": {"n": mas(6600)},
+        "resaltado_lista": {"n": int(65536 * rnd.uniform(0.92, 1.0))},  # con más de 65.536, KriptaPDF la descarta
+        "bbox_repetida": {"n": mas(100000)},
+        "color_largo": {"mb": mas(8)},
+        "guiones_mosaico": {"largo": mas(10 ** 9)},
+        "marcas_abiertas": {"n": mas(3000000)},
         "longitud_cadena": {"n": mas(60000)},
         "contenido_inflado": {"mb": mas(300)},
         "puntos_grosor": {"n": mas(1000000)},
@@ -1627,6 +1633,77 @@ def form_rejilla(n=1500):
     return ensamblar(o, 1)
 
 
+def guiones_gruesos(n=6600):
+    """PDF válido: la misma línea, de dos páginas de grosor y con guiones de dos centésimas de punto, miles de veces en un
+    trazo. Cada guion toca todas las filas, y quien los guarda sueltos no acaba (H1st0ry PDF 0.1.5, stroke.rs)."""
+    o = pagina_simple(b"0 0 1 RG 1000 w [.016 .016] 0 d\n" + b"0 250 m 500 250 l\n" * n + b"S")
+    return ensamblar(o, 1)
+
+
+def resaltado_lista(n=65536):
+    """Una anotación Highlight sin /AP cuyos 65.536 /QuadPoints son la misma lista de 8.100 números. Quien lee la lista
+    entera cada vez y no suelta la copia pide decenas de GB (KriptaPDF «The Two Towers», kripta_anot_dibujadas.inc)."""
+    o = pagina_simple(b"0 0 1 rg 50 50 150 150 re f", extra_pagina=b"/Annots [5 0 R] ")
+    o[5] = (b"<< /Type /Annot /Subtype /Highlight /Rect [250 250 450 450] /C [1 1 0] /QuadPoints [" + b"6 0 R " * n + b"] >>")
+    o[6] = b"[" + b"0 " * 8100 + b"]"
+    return ensamblar(o, 1)
+
+
+def bbox_repetida(n=100000):
+    """Un Form con la /BBox en otro objeto, una lista de 8.100 números, usado cien mil veces (KriptaPDF «The Two Towers»,
+    bp_render.c: cada lectura se queda en memoria hasta el final de la página)."""
+    o = pagina_simple(b"", recursos=b"/XObject << /X 5 0 R >>")
+    o[4] = flujo_flate(zlib.compress(b"0 0 1 rg 50 50 150 150 re f\n" + b"/X Do " * n, 9))
+    o[5] = flujo(b"", b"/Type /XObject /Subtype /Form /BBox 6 0 R /Resources << >> ")
+    o[6] = b"[0 0 1 1 " + b"0 " * 8100 + b"]"
+    return ensamblar(o, 1)
+
+
+def funciones_listas(n=256):
+    """Un degradado cuya /Function es una lista de 256 veces la misma lista, y así cinco niveles: 256^5 visitas para quien
+    las cuenta una a una, aunque no se pinte (reader-core 0.5.1, work_limits.rs)."""
+    o = pagina_simple(b"0 0 1 rg 50 50 150 150 re f", recursos=b"/Shading << /S << /ShadingType 2 /ColorSpace /DeviceGray "
+                                                              b"/Coords [0 0 100 0] /Function 5 0 R >> >>")
+    for k in range(5):
+        o[5 + k] = b"[" + b"%d 0 R " % (6 + k) * n + b"]"
+    o[10] = b"<< /FunctionType 2 /Domain [0 1] /N 1 >>"
+    return ensamblar(o, 1)
+
+
+def color_largo(mb=8):
+    """PDF válido: un Form que pone un color con 8 MB de blancos antes del `scn` y luego guarda el estado 4.096 veces. Quien
+    guarda el texto del color y lo copia en cada `q` pide 32 GB (reader-core 0.5.1, graphics.rs). El sombreado de tipo 1, sin
+    usar, es lo que le hace ir por ahí."""
+    o = pagina_simple(b"0 0 1 rg 50 50 150 150 re f /X Do",
+                      recursos=b"/Shading << /S << /ShadingType 1 /ColorSpace /DeviceRGB /Matrix [50 0 0 50 0 0] /Function 5 0 R >> >> "
+                               b"/XObject << /X 6 0 R >>")
+    o[5] = flujo(b"{ pop pop 0 1 0 }", b"/FunctionType 4 /Domain [0 1 0 1] /Range [0 1 0 1 0 1] ")
+    c = b"/Cs cs 0 0 0" + b" " * (mb << 20) + b"scn\n" + b"q " * 4096 + b"Q " * 4096
+    o[6] = flujo_flate(zlib.compress(c, 9), b"/Type /XObject /Subtype /Form /BBox [0 0 500 500] "
+                                            b"/Resources << /ColorSpace << /Cs /DeviceRGB >> >> ")
+    return ensamblar(o, 1)
+
+
+def guiones_mosaico(largo=10 ** 9):
+    """PDF válido: `guion_lejano`, dentro de la celda de un mosaico y con un modo de fusión. Quien acota los guiones de la
+    página y de sus Forms no mira los de las celdas (reader-core 0.5.1, pdf_fast.rs, `needs_geometry_device`)."""
+    o = pagina_simple(b"/G gs /Pattern cs /P scn 0 0 100 100 re f",
+                      recursos=b"/ExtGState << /G << /BM /Multiply >> >> /Pattern << /P 5 0 R >>")
+    o[5] = flujo(b"[3 2] 0 d 1 w 0 40 m %d 60 l S" % largo,
+                 b"/Type /Pattern /PatternType 1 /PaintType 1 /TilingType 1 /BBox [0 0 100 100] /XStep 100 /YStep 100 "
+                 b"/Resources << >> ")
+    return ensamblar(o, 1)
+
+
+def marcas_abiertas(n=3000000):
+    """PDF válido: tres millones de `BMC` anidados y, dentro, tres millones de `n`. Quien repasa todas las marcas abiertas en
+    cada operador, por si alguna oculta, tarda el cuadrado (reader-core 0.5.1, graphics.rs, `is_hidden`)."""
+    o = pagina_simple(b"", recursos=b"/Shading << /S << /ShadingType 1 /ColorSpace /DeviceRGB /Matrix [50 0 0 50 0 0] /Function 5 0 R >> >>")
+    o[4] = flujo_flate(zlib.compress(b"0 0 1 rg 50 50 150 150 re f\n" + b"/a BMC " * n + b"n " * n + b"EMC " * n, 9))
+    o[5] = flujo(b"{ pop pop 0 1 0 }", b"/FunctionType 4 /Domain [0 1 0 1] /Range [0 1 0 1 0 1] ")
+    return ensamblar(o, 1)
+
+
 CASOS = {
     "arbol_ciclo":        ("estructura",   "El árbol de páginas se contiene a sí mismo (ciclo en /Kids).", arbol_ciclo),
     "arbol_hondo":        ("estructura",   "Árbol de páginas degenerado de 50.000 niveles (desborde de pila).", arbol_hondo),
@@ -1748,6 +1825,13 @@ CASOS = {
     "cifrado_abanico": ("estructura", "/Encrypt con miles de referencias en abanico (3.000 millones de copias; Centollo).", cifrado_abanico),
     "sin_endobj": ("estructura", "60.000 streams sin endobj ni longitud (tiempo cuadrático; Centollo).", sin_endobj),
     "form_rejilla": ("interprete", "PDF válido: un Form con 4.200 cuadraditos, usado mil quinientas veces (Centollo).", form_rejilla),
+    "guiones_gruesos": ("interprete", "PDF válido: 6.600 líneas repetidas, más gruesas que la página y con guiones de dos centésimas de punto (H1st0ry).", guiones_gruesos),
+    "resaltado_lista": ("interprete", "Un subrayado sin apariencia con 65.536 esquinas que son la misma lista larga (memoria sin tope; KriptaPDF).", resaltado_lista),
+    "bbox_repetida": ("interprete", "Un Form con la /BBox en otro objeto, larguísima, usado cien mil veces (memoria sin tope; KriptaPDF).", bbox_repetida),
+    "funciones_listas": ("interprete", "Un degradado con cinco niveles de listas de 256 funciones, todas la misma (256^5 visitas; reader-core).", funciones_listas),
+    "color_largo": ("interprete", "PDF válido: un color con 8 MB de blancos y 4.096 `q` (32 GB si se copia en cada uno; reader-core).", color_largo),
+    "guiones_mosaico": ("interprete", "PDF válido: guiones que acaban a mil millones de puntos, dentro de un mosaico (guiones sin recortar; reader-core).", guiones_mosaico),
+    "marcas_abiertas": ("interprete", "PDF válido: tres millones de marcas de contenido abiertas a la vez (tiempo cuadrático; reader-core).", marcas_abiertas),
 }
 
 
