@@ -280,6 +280,7 @@
     leyInter2: '<strong>scroll</strong> mediana per pagina · <strong>salto</strong> prima pagina fredda · <strong>zoom</strong> pergamena a ≈4000 px · <strong>gigante</strong> abisso a ≈1000 px',
     leyInter3: 'non ha disegnato, si è bloccato, ha finito la memoria o si è schiantato',
     interDibujoPagina: (p, d, u) => `Vale 0: disegna altro (la pagina ${p} della pergamena si discosta in media di ${d} dalla risposta calcolata; più di ${u})`,
+    interDibujoMedidas: p => `Vale 0: la pagina ${p} della pergamena esce con altre dimensioni, o non lascia un disegno da confrontare`,
     interDibujoTestigo: m => `Vale 0: disegna altro (${m})`,
     leyInter4: 'veloce, ma disegna altro: il sottotest vale 0 (le pagine della pergamena si confrontano con la risposta calcolata e l’abisso passa per i suoi testimoni)',
   },

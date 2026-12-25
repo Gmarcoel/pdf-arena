@@ -143,6 +143,7 @@ Rasgos nuevos en los monstruos, sacados de los PDFs con los que se vio quién so
   - **Ocho idiomas**, cada uno con su página por el SEO: español en la raíz y el resto en su carpeta. El original de la interfaz es `docs/i18n/es.js`. **Al cambiar o añadir un texto** (en `visor.js`, `MONSTRUOS`, `TEXTO_LECTORES`, las notas de los lectores, los veredictos, las notas de estabilidad, los casos o las pruebas), añadir su traducción en los siete ficheros; lo que falte sale en español. El tono es juguetón y burlón.
   - El idioma nunca cambia solo según el navegador: se sugiere con un aviso.
   - **Fidelidad** no tiene arnés: `fidBien`, en `visor.js`, suma `max(0, 1 - dif/16)` de las páginas dibujadas bien y divide por todas las que tienen respuesta (`SES_REF`, 14). **Lo que no se dibuja o se dibuja mal vale cero** (decidido por el usuario el 23-12-2026).
+  - **Antes de publicar, `python3 medir/test_web.py`**: pinta todas las secciones en los ocho idiomas y se para si alguna falla (25-12-2026).
   - Para revisarla: abrir `docs/index.html`, o Chrome headless con `--screenshot` y un `--user-data-dir` temporal.
 
 ## Los monstruos (valores por defecto actuales; pesos sin semilla, con ella varían un poco)

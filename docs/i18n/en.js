@@ -280,6 +280,7 @@
     leyInter2: '<strong>scroll</strong> median per page · <strong>jump</strong> first cold page · <strong>zoom</strong> parchment at ≈4000 px · <strong>giant</strong> abyss at ≈1000 px',
     leyInter3: `didn't draw, hung, ran out of memory or crashed`,
     interDibujoPagina: (p, d, u) => `Worth 0: it draws something else (page ${p} of the parchment is ${d} away on average from the computed answer; more than ${u})`,
+    interDibujoMedidas: p => `Worth 0: page ${p} of the parchment comes out with the wrong dimensions, or leaves no drawing to compare`,
     interDibujoTestigo: m => `Worth 0: it draws something else (${m})`,
     leyInter4: 'fast, but draws something else: the subtest is worth 0 (the parchment pages are compared with their computed answer and the abyss goes through its witnesses)',
   },
